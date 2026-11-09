@@ -1,0 +1,87 @@
+import {mountWechatLogin} from './adapters/wechat-login';
+import {mountStorage} from './adapters/storage';
+import {checkAppUpdate} from './adapters/updater';
+import './adapters/updater.css';
+import {imageUrl} from './adapters/image-url';
+import { invoke } from '@tauri-apps/api/core';
+import {listen} from '@tauri-apps/api/event';
+import { getCurrentWindow } from '@tauri-apps/api/window';
+import {createServerApi, installServerMedia, serverMode} from './adapters/server';
+import { createLocalApi } from './local/api';
+import { Repository } from './local/repository';
+import { fileUrl, installNativeBridge, native, notify } from './adapters/native';
+import { hydrateMedia, installLocalCos } from './local/media';
+import { installWorkspacePanel } from './workspace-panel';
+import './shell.css';
+
+async function start() {
+  window.__ONEFOLIO_IMAGE_URL__ = imageUrl;
+  window.__YINGJI_SMOKE__ = native ? await invoke<boolean>('smoke_mode') : false;
+  installNativeBridge();
+  if (native) await listen('check-app-update', () => void checkAppUpdate(true));
+  window.__ONEFOLIO_WECHAT_MOUNT__ = mountWechatLogin;
+  window.__ONEFOLIO_STORAGE_MOUNT__ = mountStorage;
+  const online = serverMode && !window.__YINGJI_SMOKE__;
+  window.__ONEFOLIO_SERVER__ = online;
+  if (online) installServerMedia();
+  else {await hydrateMedia(); installLocalCos();}
+  let backupQueue = Promise.resolve();
+  const repo = new Repository(localStorage, native ? state => {
+    const content = JSON.stringify(state);
+    backupQueue = backupQueue.then(() => invoke<void>('save_workspace', { content })).catch(error => notify(`工作区备份失败：${error}`));
+  } : undefined);
+  if (!online && !localStorage.getItem('yingji.session.disabled')) localStorage.setItem('LOGIN_TOKEN', 'yingji-local-session');
+  if (online && !/^[a-f0-9]{64}$/.test(localStorage.getItem('LOGIN_TOKEN') || '')) localStorage.removeItem('LOGIN_TOKEN');
+  const today = new Date();
+  localStorage.setItem('vipTipClosedDate', `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, '0')}-${String(today.getDate()).padStart(2, '0')}`);
+  window.__YINGJI_LOCAL_REQUEST__ = online ? createServerApi() : createLocalApi(repo, notify);
+  window.__YINGJI_LOCAL_STATE__ = repo;
+  installWorkspacePanel(repo, online);
+  if (!location.hash || location.hash === '#/') location.hash = '#/home/home-manage';
+  await new Promise<void>((resolve, reject) => {
+    const script = document.createElement('script');
+    script.type = 'module'; script.src = '/renderer/assets/index-H5P69xwE.js';
+    script.onload = () => resolve(); script.onerror = () => reject(new Error('原版界面资源加载失败。'));
+    document.head.append(script);
+  });
+  window.__YINGJI_READY__ = true;
+  if (native && !window.__YINGJI_SMOKE__) void checkAppUpdate(false);
+  if (window.__YINGJI_SMOKE__) {
+    setTimeout(async () => {
+      try {
+        const result = await invoke('native_smoke_test');
+        const output = (result as any).output;
+        const image = await window.ipcRenderer.invoke('get-image-info', output);
+        if (image.width !== 320 || image.height !== 240 || !(image.buffer instanceof Uint8Array)) throw new Error('原生图片 IPC 契约验证失败。');
+        const thumbnail = await window.ipcRenderer.invoke('generate-thumbnail', output);
+        const thumbnailResponse = await fetch(fileUrl(thumbnail));
+        if (!thumbnailResponse.ok || (await thumbnailResponse.arrayBuffer()).byteLength === 0) throw new Error('缩略图资源协议验证失败。');
+        const compressed = await window.ipcRenderer.invoke('compress-image', output, 160, 85);
+        if (Math.min(compressed.width, compressed.height) !== 160 || !(compressed.buffer instanceof Uint8Array)) throw new Error('原生压缩 IPC 契约验证失败。');
+        const win = getCurrentWindow();
+        const sizes = [];
+        for (const expected of [{ width: 1442, height: 900 }, { width: 480, height: 630 }, { width: 1442, height: 900 }]) {
+          await window.ipcRenderer.invoke('setWindowSize', expected);
+          let size = (await win.innerSize()).toLogical(await win.scaleFactor());
+          for (let i = 0; i < 20 && (Math.abs(size.width - expected.width) > 1 || Math.abs(size.height - expected.height) > 1); i++) {
+            await new Promise(resolve => setTimeout(resolve, 50));
+            size = (await win.innerSize()).toLogical(await win.scaleFactor());
+          }
+          if (Math.abs(size.width - expected.width) > 1 || Math.abs(size.height - expected.height) > 1 || await win.isVisible()) throw new Error('原生登录窗口尺寸或后台运行契约验证失败。');
+          sizes.push([size.width, size.height]);
+        }
+        await invoke('finish_smoke_test', { result: { native: result, bridge: { dimensions: [image.width, image.height], bytes: image.buffer.length, thumbnail: true, uploadShortSide: Math.min(compressed.width, compressed.height) }, hiddenWindowSizes: sizes, page: document.body.innerText, error: null } });
+      } catch (error) { await invoke('finish_smoke_test', { result: { error: String(error) } }); }
+    }, 2000);
+  }
+}
+start().catch(error => {
+  console.error('[Startup]', error);
+  const root = document.getElementById('app')!;
+  root.replaceChildren();
+  const title = document.createElement('h1'); title.textContent = '客户端启动失败';
+  const detail = document.createElement('p'); detail.textContent = String(error);
+  const retry = document.createElement('button'); retry.textContent = '重新加载'; retry.onclick = () => location.reload();
+  root.append(title, detail, retry);
+  if (native) void window.ipcRenderer?.invoke('window-ready');
+});
