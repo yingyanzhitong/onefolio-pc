@@ -1,0 +1,525 @@
+[
+  {
+    "channel": "business:check-update",
+    "mode": "handle",
+    "parameters": [],
+    "line": 1773
+  },
+  {
+    "channel": "business:start-update",
+    "mode": "handle",
+    "parameters": [
+      "_",
+      "versionInfo"
+    ],
+    "line": 1776
+  },
+  {
+    "channel": "business:cancel-update",
+    "mode": "on",
+    "parameters": [],
+    "line": 1779
+  },
+  {
+    "channel": "business:rollback",
+    "mode": "handle",
+    "parameters": [
+      "_",
+      "version"
+    ],
+    "line": 1783
+  },
+  {
+    "channel": "business:get-version",
+    "mode": "handle",
+    "parameters": [],
+    "line": 1786
+  },
+  {
+    "channel": "business:get-rollback-versions",
+    "mode": "handle",
+    "parameters": [],
+    "line": 1789
+  },
+  {
+    "channel": "business:restart",
+    "mode": "handle",
+    "parameters": [],
+    "line": 1792
+  },
+  {
+    "channel": "network:refresh",
+    "mode": "handle",
+    "parameters": [
+      "_event",
+      "reason"
+    ],
+    "line": 2589
+  },
+  {
+    "channel": "network:online",
+    "mode": "on",
+    "parameters": [
+      "_event",
+      "isOnline"
+    ],
+    "line": 2592
+  },
+  {
+    "channel": "business:skip-update",
+    "mode": "handle",
+    "parameters": [],
+    "line": 2654
+  },
+  {
+    "channel": "skip-update",
+    "mode": "on",
+    "parameters": [],
+    "line": 2657
+  },
+  {
+    "channel": "set-login-status",
+    "mode": "handle",
+    "parameters": [
+      "event",
+      "isLoggedIn",
+      "token"
+    ],
+    "line": 2661
+  },
+  {
+    "channel": "setWindowSize",
+    "mode": "handle",
+    "parameters": [
+      "event",
+      "{ width, height }",
+      "type"
+    ],
+    "line": 2681
+  },
+  {
+    "channel": "hide-main-window",
+    "mode": "handle",
+    "parameters": [],
+    "line": 2700
+  },
+  {
+    "channel": "show-main-window",
+    "mode": "handle",
+    "parameters": [],
+    "line": 2706
+  },
+  {
+    "channel": "closeCurrentwindow",
+    "mode": "handle",
+    "parameters": [
+      "event"
+    ],
+    "line": 2712
+  },
+  {
+    "channel": "save-txt-file",
+    "mode": "handle",
+    "parameters": [
+      "event",
+      "{ content, defaultFilename }"
+    ],
+    "line": 2720
+  },
+  {
+    "channel": "saveImage",
+    "mode": "handle",
+    "parameters": [
+      "event",
+      "url"
+    ],
+    "line": 2742
+  },
+  {
+    "channel": "copyImageToClipboard",
+    "mode": "handle",
+    "parameters": [
+      "event",
+      "dataUrl"
+    ],
+    "line": 2764
+  },
+  {
+    "channel": "getAppVersion",
+    "mode": "handle",
+    "parameters": [],
+    "line": 2785
+  },
+  {
+    "channel": "window-min",
+    "mode": "handle",
+    "parameters": [],
+    "line": 2788
+  },
+  {
+    "channel": "window-max",
+    "mode": "handle",
+    "parameters": [],
+    "line": 2794
+  },
+  {
+    "channel": "window-hide",
+    "mode": "handle",
+    "parameters": [],
+    "line": 2808
+  },
+  {
+    "channel": "window-show",
+    "mode": "handle",
+    "parameters": [],
+    "line": 2814
+  },
+  {
+    "channel": "window-ready",
+    "mode": "handle",
+    "parameters": [],
+    "line": 2820
+  },
+  {
+    "channel": "window-close",
+    "mode": "handle",
+    "parameters": [],
+    "line": 2838
+  },
+  {
+    "channel": "get-update-window-size",
+    "mode": "handle",
+    "parameters": [],
+    "line": 2845
+  },
+  {
+    "channel": "generate-thumbnail",
+    "mode": "handle",
+    "parameters": [
+      "_",
+      "imgPath2"
+    ],
+    "line": 2936
+  },
+  {
+    "channel": "cancel-all-thumbnails",
+    "mode": "on",
+    "parameters": [],
+    "line": 2953
+  },
+  {
+    "channel": "get-image-info",
+    "mode": "handle",
+    "parameters": [
+      "_",
+      "imgPath2"
+    ],
+    "line": 2987
+  },
+  {
+    "channel": "compress-image",
+    "mode": "handle",
+    "parameters": [
+      "_",
+      "imgPath2",
+      "fixedWidth",
+      "initialQuality"
+    ],
+    "line": 3039
+  },
+  {
+    "channel": "compress-buffer-image",
+    "mode": "handle",
+    "parameters": [
+      "_",
+      "buffer",
+      "name",
+      "fixedWidth",
+      "quality"
+    ],
+    "line": 3112
+  },
+  {
+    "channel": "get-exif-from-urls",
+    "mode": "handle",
+    "parameters": [
+      "event",
+      "urls"
+    ],
+    "line": 3158
+  },
+  {
+    "channel": "open-file-dialog",
+    "mode": "handle",
+    "parameters": [],
+    "line": 3233
+  },
+  {
+    "channel": "open-video-dialog",
+    "mode": "handle",
+    "parameters": [],
+    "line": 3258
+  },
+  {
+    "channel": "open-watermark-dialog",
+    "mode": "handle",
+    "parameters": [],
+    "line": 3282
+  },
+  {
+    "channel": "read-file-buffer",
+    "mode": "handle",
+    "parameters": [
+      "event",
+      "filePath"
+    ],
+    "line": 3303
+  },
+  {
+    "channel": "open-folder-dialog",
+    "mode": "handle",
+    "parameters": [],
+    "line": 3312
+  },
+  {
+    "channel": "open-file-or-folder-dialog",
+    "mode": "handle",
+    "parameters": [],
+    "line": 3349
+  },
+  {
+    "channel": "read-drag-folder",
+    "mode": "handle",
+    "parameters": [
+      "_",
+      "inputPath"
+    ],
+    "line": 3408
+  },
+  {
+    "channel": "open-folder",
+    "mode": "handle",
+    "parameters": [],
+    "line": 3465
+  },
+  {
+    "channel": "imageUrlToBuffer",
+    "mode": "handle",
+    "parameters": [
+      "event",
+      "url"
+    ],
+    "line": 3519
+  },
+  {
+    "channel": "base64ToBuffer",
+    "mode": "handle",
+    "parameters": [
+      "event",
+      "base64"
+    ],
+    "line": 3528
+  },
+  {
+    "channel": "compress-image-to-size",
+    "mode": "handle",
+    "parameters": [
+      "_",
+      "imgPath2",
+      "targetMB"
+    ],
+    "line": 3533
+  },
+  {
+    "channel": "copy-or-move-files",
+    "mode": "handle",
+    "parameters": [
+      "event",
+      "{ sourceFiles, sourceDir, targetDir, newFolderName, operationType = \"copy\" }"
+    ],
+    "line": 3630
+  },
+  {
+    "channel": "open-folder-path",
+    "mode": "handle",
+    "parameters": [
+      "event",
+      "folderPath"
+    ],
+    "line": 3838
+  },
+  {
+    "channel": "platform",
+    "mode": "handle",
+    "parameters": [],
+    "line": 3858
+  },
+  {
+    "channel": "main:set-user-context",
+    "mode": "handle",
+    "parameters": [
+      "_e",
+      "ctx"
+    ],
+    "line": 3861
+  },
+  {
+    "channel": "main:error-report-ack",
+    "mode": "on",
+    "parameters": [
+      "_e",
+      "info"
+    ],
+    "line": 3868
+  },
+  {
+    "channel": "check-architecture",
+    "mode": "handle",
+    "parameters": [],
+    "line": 3874
+  },
+  {
+    "channel": "prepare-image-for-drag",
+    "mode": "handle",
+    "parameters": [
+      "_",
+      "payload"
+    ],
+    "line": 3923
+  },
+  {
+    "channel": "cleanup-drag-temp",
+    "mode": "handle",
+    "parameters": [
+      "_",
+      "payload"
+    ],
+    "line": 3931
+  },
+  {
+    "channel": "native-drag-file",
+    "mode": "on",
+    "parameters": [
+      "event",
+      "filePath"
+    ],
+    "line": 3965
+  },
+  {
+    "channel": "download-architecture-package",
+    "mode": "on",
+    "parameters": [
+      "event",
+      "arch"
+    ],
+    "line": 3986
+  },
+  {
+    "channel": "start-package-download",
+    "mode": "handle",
+    "parameters": [
+      "event",
+      "{ architecture }"
+    ],
+    "line": 3997
+  },
+  {
+    "channel": "cancel-package-download",
+    "mode": "on",
+    "parameters": [],
+    "line": 4029
+  },
+  {
+    "channel": "test-download-with-auth",
+    "mode": "handle",
+    "parameters": [
+      "event",
+      "{ url, authKey }"
+    ],
+    "line": 4032
+  },
+  {
+    "channel": "install-downloaded-package",
+    "mode": "on",
+    "parameters": [],
+    "line": 4042
+  },
+  {
+    "channel": "open-url",
+    "mode": "handle",
+    "parameters": [
+      "event",
+      "url"
+    ],
+    "line": 4058
+  },
+  {
+    "channel": "open-win",
+    "mode": "handle",
+    "parameters": [
+      "_",
+      "arg",
+      "winStyle = {}",
+      "options = {}"
+    ],
+    "line": 4067
+  },
+  {
+    "channel": "lock-mouse",
+    "mode": "handle",
+    "parameters": [
+      "_",
+      "{ x, y, width, height }"
+    ],
+    "line": 4086
+  },
+  {
+    "channel": "unlock-mouse",
+    "mode": "handle",
+    "parameters": [],
+    "line": 4094
+  },
+  {
+    "channel": "app:check-update",
+    "mode": "handle",
+    "parameters": [],
+    "line": 4106
+  },
+  {
+    "channel": "check-update",
+    "mode": "handle",
+    "parameters": [
+      "e"
+    ],
+    "line": 4109
+  },
+  {
+    "channel": "update-install",
+    "mode": "on",
+    "parameters": [],
+    "line": 4113
+  },
+  {
+    "channel": "download-updates",
+    "mode": "on",
+    "parameters": [
+      "event"
+    ],
+    "line": 4116
+  },
+  {
+    "channel": "open-downloaded-package",
+    "mode": "on",
+    "parameters": [
+      "_",
+      "packagePath"
+    ],
+    "line": 4148
+  },
+  {
+    "channel": "get-system-arch",
+    "mode": "handle",
+    "parameters": [],
+    "line": 4185
+  }
+]

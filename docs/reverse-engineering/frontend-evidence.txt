@@ -1,0 +1,19 @@
+index-DPTUNiUQ.js: __vite__mapDeps
+newWorks-BOyF2wPX.js: __vite__mapDeps
+index-H5P69xwE.js: @vue/shared v3.5.40
+index-H5P69xwE.js: vue-router v4.6.4
+index-H5P69xwE.js: pinia v2.3.1
+index-H5P69xwE.js: __vite__mapDeps
+index-DcOBtAsL.js: Element Plus v2.14.3 */var Df={name:"zh-cn",el:{breadcrumb:{labe
+
+包内依赖实际版本：
+{
+  "element-plus": "2.14.3",
+  "pinia": "2.3.1",
+  "vue-router": "4.6.4",
+  "electron-updater": "6.8.9",
+  "tailwindcss": "3.4.19",
+  "sass": "1.102.0",
+  "cos-js-sdk-v5": "1.10.1",
+  "axios": "1.18.1"
+}

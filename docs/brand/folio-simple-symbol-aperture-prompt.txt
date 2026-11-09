@@ -1,0 +1,12 @@
+Use case: precise-object-edit.
+Edit target: the supplied Folio photography photo-aperture collage icon.
+Request: simplify THIS selected design into a clean, compact flat application mark. Preserve its identity: six photographic cards overlapping clockwise into a circular camera aperture, warm ivory central opening, blue/coral/ochre palette, and the three NON-HUMAN scene cues. Do not redesign into a generic shutter or add people.
+Simplification:
+- Keep exactly SIX broad overlapping photographic planes, same overall clockwise arrangement. Unify their borders into slim consistent ivory separators. Remove duplicate photo edges, outer circular rings, thin stray colored slivers and all extra paper layers.
+- TOP-LEFT WEDDING CARD: replace the detailed translucent veil, bow knot and folds with ONE generous flowing ivory ribbon / veil curve on a solid cobalt-blue field. Two broad sweeping curves at most, no bow loops or knots, no internal fabric lines.
+- RIGHT CIVIL-MARRIAGE CARD: exactly TWO slightly offset plain coral-red certificate rectangles on ivory, with one simple solid ivory diagonal gap between them. Remove the tied ribbon, bow, edges, highlights and fine lines. No symbols or writing on the red booklets.
+- LOWER-LEFT FAMILY/PLAY CARD: ONE ochre diamond kite and ONE broad short gently curving blue string on ivory. Remove the tiny second kite, cross braces, long looping string, all fine construction lines and background scenery.
+- The THREE OTHER blades become calm SOLID cobalt/navy, coral and warm ochre fields; no wavy stripes, secondary patterns or extra decorative shapes.
+Strict flat rendering: perfectly opaque solid colors, crisp smooth shapes, no texture, paper grain, shadows, gradients, glass, translucency, bevel, reflections or three-dimensional effect. Use a controlled four-color palette plus ivory: cobalt blue, deep navy, coral red, warm ochre, ivory.
+Composition: one centered compact circular photo-aperture emblem, clear central hexagonal ivory negative space, around 70 percent canvas width, generous clear margin on uniform full-bleed warm ivory background. Readable at 32–64px; retain clear photography/stacked-photo identity and three subtle scene cues.
+No text, letters, faces, people, hearts, rings, extra objects, sparkle, glow, mockup or board. ONE finished simplified app-icon concept only.

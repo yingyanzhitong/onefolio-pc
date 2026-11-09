@@ -1,0 +1,16 @@
+node_modules/
+dist/
+src-tauri/target/
+.DS_Store
+public/renderer/**/*.gz
+*.log
+reports/.browser-profile/
+
+.env
+.env.local
+.env.*.local
+*.key
+*.key.pub
+release-assets/
+normalized-release-assets/
+src-tauri/gen/

@@ -1,0 +1,75 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "片刻留光",
+  "version": "../package.json",
+  "identifier": "com.yingji.local",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "片刻留光",
+        "width": 1442,
+        "height": 900,
+        "minWidth": 1000,
+        "minHeight": 680,
+        "decorations": false,
+        "visible": false,
+        "dragDropEnabled": true
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' ipc: http://ipc.localhost; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' http://127.0.0.1:* https://*.myqcloud.com https://image.toshow.cc asset: http://asset.localhost data: blob:; media-src 'self' http://127.0.0.1:* https://*.myqcloud.com asset: http://asset.localhost data: blob:; connect-src 'self' http://127.0.0.1:* http://43.142.59.122 https://api.one-folio.cloud https://*.myqcloud.com ipc: http://ipc.localhost asset: http://asset.localhost; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-src 'self' blob:",
+      "assetProtocol": {
+        "enable": true,
+        "scope": [
+          "$APPCACHE/**",
+          "$APPDATA/**"
+        ]
+      }
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": [
+      "app",
+      "dmg"
+    ],
+    "icon": [
+      "icons/pianke-liuguang.png",
+      "icons/pianke-liuguang.icns",
+      "icons/pianke-liuguang.ico"
+    ],
+    "macOS": {
+      "signingIdentity": "-",
+      "minimumSystemVersion": "10.15"
+    },
+    "createUpdaterArtifacts": true,
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "SimpChinese"
+        ],
+        "displayLanguageSelector": false,
+        "installerIcon": "icons/pianke-liuguang.ico"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDFDNEIxMUE3NzMzMkI0OTEKUldTUnRESnpweEZMSEo2K0JvZ0daTDhrNHJCUTZWTFNQRUJNTm9zeVZ6c1VvRHdwUXZ1N2preFcK",
+      "endpoints": [
+        "https://gitee.com/masongzhi1/onefolio-pc-releases/raw/main/release/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "CFBundleDisplayName": "图秀主页",
+  "CFBundleExecutable": "图秀主页",
+  "CFBundleIconFile": "icon.icns",
+  "CFBundleIdentifier": "com.toshow.pcclient",
+  "CFBundleInfoDictionaryVersion": "6.0",
+  "CFBundleName": "图秀主页",
+  "CFBundlePackageType": "APPL",
+  "CFBundleShortVersionString": "1.2.8",
+  "CFBundleVersion": "1.2.8",
+  "DTCompiler": "com.apple.compilers.llvm.clang.1_0",
+  "DTSDKBuild": "23F73",
+  "DTSDKName": "macosx14.5",
+  "DTXcode": "1540",
+  "DTXcodeBuild": "15F31d",
+  "ElectronAsarIntegrity": {
+    "Resources/app.asar": {
+      "algorithm": "SHA256",
+      "hash": "df4481280559ebc51697623ca0e332af5d521134c6ebb6a932277e1f7ad05444"
+    }
+  },
+  "LSApplicationCategoryType": "public.app-category.productivity",
+  "LSEnvironment": {
+    "MallocNanoZone": "0"
+  },
+  "LSMinimumSystemVersion": "10.15",
+  "NSAppTransportSecurity": {
+    "NSAllowsArbitraryLoads": true,
+    "NSAllowsLocalNetworking": true,
+    "NSExceptionDomains": {
+      "127.0.0.1": {
+        "NSIncludesSubdomains": false,
+        "NSTemporaryExceptionAllowsInsecureHTTPLoads": true,
+        "NSTemporaryExceptionAllowsInsecureHTTPSLoads": false,
+        "NSTemporaryExceptionMinimumTLSVersion": "1.0",
+        "NSTemporaryExceptionRequiresForwardSecrecy": false
+      },
+      "localhost": {
+        "NSIncludesSubdomains": false,
+        "NSTemporaryExceptionAllowsInsecureHTTPLoads": true,
+        "NSTemporaryExceptionAllowsInsecureHTTPSLoads": false,
+        "NSTemporaryExceptionMinimumTLSVersion": "1.0",
+        "NSTemporaryExceptionRequiresForwardSecrecy": false
+      }
+    }
+  },
+  "NSBluetoothAlwaysUsageDescription": "This app needs access to Bluetooth",
+  "NSBluetoothPeripheralUsageDescription": "This app needs access to Bluetooth",
+  "NSCameraUsageDescription": "This app needs access to the camera",
+  "NSHighResolutionCapable": true,
+  "NSHumanReadableCopyright": "Copyright © 2026 toshow",
+  "NSMainNibFile": "MainMenu",
+  "NSMicrophoneUsageDescription": "This app needs access to the microphone",
+  "NSPrincipalClass": "AtomApplication",
+  "NSQuitAlwaysKeepsWindows": false,
+  "NSRequiresAquaSystemAppearance": false,
+  "NSSupportsAutomaticGraphicsSwitching": true
+}

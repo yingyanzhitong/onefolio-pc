@@ -1,0 +1,41 @@
+{
+  "name": "onefolio-pc",
+  "private": true,
+  "version": "0.1.1",
+  "type": "module",
+  "description": "片刻留光桌面影像工作区",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "tauri": "tauri",
+    "build:mac": "tauri build --bundles app,dmg",
+    "test": "tsx --test tests/*.test.ts",
+    "test:ui": "node scripts/smoke-test.mjs",
+    "test:fidelity": "tsx scripts/fidelity/compare.ts",
+    "test:fidelity:flows": "tsx scripts/fidelity/flows.ts",
+    "report:fidelity": "tsx scripts/fidelity/inventory.ts && tsx scripts/fidelity/report.ts",
+    "test:backend:flows": "tsx scripts/fidelity/backend-flows.ts",
+    "test:backend:fidelity": "FOLIO_BACKEND_VERIFY=1 tsx scripts/fidelity/compare.ts",
+    "report:backend": "node scripts/fidelity/backend-report.mjs",
+    "test:wechat": "tsx scripts/test-wechat-login.ts"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "2.12.4",
+    "@tauri-apps/plugin-clipboard-manager": "2.5.0",
+    "@tauri-apps/plugin-dialog": "2.8.4",
+    "@tauri-apps/plugin-opener": "2.7.2",
+    "@tauri-apps/plugin-process": "2.4.0",
+    "@tauri-apps/plugin-updater": "2.14.1"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.4",
+    "@types/node": "^24.0.0",
+    "playwright": "^1.58.0",
+    "prettier": "^3.8.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0",
+    "wakaru": "1.16.0"
+  }
+}

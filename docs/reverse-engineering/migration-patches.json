@@ -1,0 +1,503 @@
+[
+  {
+    "name": "UploadQueue-CJJSz4qY.js",
+    "edits": [
+      {
+        "start": 89182,
+        "end": 89204,
+        "reason": "local-media-url"
+      },
+      {
+        "start": 88022,
+        "end": 88216,
+        "reason": "local-media-store"
+      }
+    ]
+  },
+  {
+    "name": "delete-from-cos-B40PtnLp.js",
+    "edits": [
+      {
+        "start": 603,
+        "end": 804,
+        "reason": "local-media-store"
+      },
+      {
+        "start": 153,
+        "end": 354,
+        "reason": "local-media-store"
+      }
+    ]
+  },
+  {
+    "name": "detail-Clfbn2Ma.js",
+    "edits": [
+      {
+        "start": 21924,
+        "end": 21964,
+        "reason": "tauri-asset-url"
+      }
+    ]
+  },
+  {
+    "name": "index-H5P69xwE.js",
+    "edits": [
+      {
+        "start": 535713,
+        "end": 535738,
+        "reason": "local-data-boundary"
+      }
+    ]
+  },
+  {
+    "name": "newWorks-BOyF2wPX.js",
+    "edits": [
+      {
+        "start": 95213,
+        "end": 95416,
+        "reason": "local-media-store"
+      },
+      {
+        "start": 68409,
+        "end": 68449,
+        "reason": "tauri-asset-url"
+      },
+      {
+        "start": 49747,
+        "end": 49760,
+        "reason": "tauri-asset-url"
+      },
+      {
+        "start": 49732,
+        "end": 49746,
+        "reason": "tauri-asset-url"
+      },
+      {
+        "start": 40363,
+        "end": 40377,
+        "reason": "tauri-asset-url"
+      },
+      {
+        "start": 40349,
+        "end": 40362,
+        "reason": "tauri-asset-url"
+      }
+    ]
+  },
+  {
+    "name": "upload-CJtf3NzT.js",
+    "edits": [
+      {
+        "start": 169218,
+        "end": 169239,
+        "reason": "local-media-url"
+      },
+      {
+        "start": 168837,
+        "end": 168858,
+        "reason": "local-media-url"
+      },
+      {
+        "start": 167976,
+        "end": 168183,
+        "reason": "local-media-store"
+      }
+    ]
+  },
+  {
+    "name": "index-H5P69xwE.js",
+    "edits": [
+      {
+        "start": 903802,
+        "end": 903809,
+        "reason": "honest-local-mode-label"
+      },
+      {
+        "start": 642414,
+        "end": 642521,
+        "reason": "honest-local-mode-label"
+      }
+    ]
+  },
+  {
+    "name": "checkCapacity-Dfpk5eFm.js",
+    "edits": [
+      {
+        "start": 87,
+        "end": 525,
+        "reason": "remove-unconnected-cloud-quota-check"
+      }
+    ]
+  },
+  {
+    "name": "businessUpdate-Btw3WnEv.js",
+    "edits": [
+      {
+        "reason": "product-name-framefolio"
+      }
+    ]
+  },
+  {
+    "name": "detail-CUjkk3hn.js",
+    "edits": [
+      {
+        "reason": "product-name-framefolio"
+      }
+    ]
+  },
+  {
+    "name": "index-BA0bFVJc.js",
+    "edits": [
+      {
+        "reason": "product-name-framefolio"
+      }
+    ]
+  },
+  {
+    "name": "index-CX7t6bv2.js",
+    "edits": [
+      {
+        "reason": "product-name-framefolio"
+      }
+    ]
+  },
+  {
+    "name": "index-DWVYN1rR.js",
+    "edits": [
+      {
+        "reason": "product-name-framefolio"
+      }
+    ]
+  },
+  {
+    "name": "index-DlmJSvAP.js",
+    "edits": [
+      {
+        "reason": "product-name-framefolio"
+      }
+    ]
+  },
+  {
+    "name": "index-DruXd-x5.js",
+    "edits": [
+      {
+        "reason": "product-name-framefolio"
+      }
+    ]
+  },
+  {
+    "name": "index-H5P69xwE.js",
+    "edits": [
+      {
+        "reason": "product-name-framefolio"
+      }
+    ]
+  },
+  {
+    "name": "index.vue_vue_type_script_setup_true_lang-CxAEA_qR.js",
+    "edits": [
+      {
+        "reason": "product-name-framefolio"
+      }
+    ]
+  },
+  {
+    "name": "packageDownload-BOm5aoia.js",
+    "edits": [
+      {
+        "reason": "product-name-framefolio"
+      }
+    ]
+  },
+  {
+    "name": "statusPopover.vue_vue_type_script_setup_true_lang-DcxG4xa1.js",
+    "edits": [
+      {
+        "reason": "product-name-framefolio"
+      }
+    ]
+  },
+  {
+    "name": "waterMark-B0iEiCS6.js",
+    "edits": [
+      {
+        "reason": "product-name-framefolio"
+      }
+    ]
+  },
+  {
+    "name": "index-H5P69xwE.js",
+    "edits": [
+      {
+        "reason": "folio-photography-workflow-icon"
+      }
+    ]
+  },
+  {
+    "name": "index-H5P69xwE.js",
+    "edits": [
+      {
+        "reason": "folio-f-liquid-glass-icon"
+      }
+    ]
+  },
+  {
+    "name": "index-H5P69xwE.js",
+    "edits": [
+      {
+        "reason": "folio-f-abstract-icon"
+      }
+    ]
+  },
+  {
+    "name": "index-H5P69xwE.js",
+    "edits": [
+      {
+        "reason": "folio-gathered-light-icon"
+      }
+    ]
+  },
+  {
+    "name": "index-DlmJSvAP.js",
+    "edits": [
+      {
+        "start": 1383,
+        "end": 2383,
+        "reason": "folio-login-brand-icon"
+      }
+    ]
+  },
+  {
+    "name": "businessUpdate-Btw3WnEv.js",
+    "edits": [
+      {
+        "reason": "product-name-onefolio"
+      }
+    ]
+  },
+  {
+    "name": "detail-CUjkk3hn.js",
+    "edits": [
+      {
+        "reason": "product-name-onefolio"
+      }
+    ]
+  },
+  {
+    "name": "index-BA0bFVJc.js",
+    "edits": [
+      {
+        "reason": "product-name-onefolio"
+      }
+    ]
+  },
+  {
+    "name": "index-CX7t6bv2.js",
+    "edits": [
+      {
+        "reason": "product-name-onefolio"
+      }
+    ]
+  },
+  {
+    "name": "index-DWVYN1rR.js",
+    "edits": [
+      {
+        "reason": "product-name-onefolio"
+      }
+    ]
+  },
+  {
+    "name": "index-DlmJSvAP.js",
+    "edits": [
+      {
+        "reason": "product-name-onefolio"
+      }
+    ]
+  },
+  {
+    "name": "index-DruXd-x5.js",
+    "edits": [
+      {
+        "reason": "product-name-onefolio"
+      }
+    ]
+  },
+  {
+    "name": "index-H5P69xwE.js",
+    "edits": [
+      {
+        "reason": "product-name-onefolio"
+      }
+    ]
+  },
+  {
+    "name": "index.vue_vue_type_script_setup_true_lang-CxAEA_qR.js",
+    "edits": [
+      {
+        "reason": "product-name-onefolio"
+      }
+    ]
+  },
+  {
+    "name": "packageDownload-BOm5aoia.js",
+    "edits": [
+      {
+        "reason": "product-name-onefolio"
+      }
+    ]
+  },
+  {
+    "name": "statusPopover.vue_vue_type_script_setup_true_lang-DcxG4xa1.js",
+    "edits": [
+      {
+        "reason": "product-name-onefolio"
+      }
+    ]
+  },
+  {
+    "name": "waterMark-B0iEiCS6.js",
+    "edits": [
+      {
+        "reason": "product-name-onefolio"
+      }
+    ]
+  },
+  {
+    "name": "index-H5P69xwE.js",
+    "edits": [
+      {
+        "reason": "backend-aware-membership-and-quota"
+      }
+    ]
+  },
+  {
+    "name": "checkCapacity-Dfpk5eFm.js",
+    "edits": [
+      {
+        "reason": "backend-aware-membership-and-quota"
+      }
+    ]
+  },
+  {
+    "name": "index-DlmJSvAP.js",
+    "edits": [
+      {
+        "reason": "wechat-miniapp-confirmed-desktop-login",
+        "description": "Add dynamic login mount and cleanup, preserve mount on Vue updates, retain password login completion, remove token logging."
+      }
+    ]
+  },
+  {
+    "name": "businessUpdate-Btw3WnEv.js",
+    "edits": [
+      {
+        "reason": "product-name-pianke-liuguang"
+      }
+    ]
+  },
+  {
+    "name": "detail-CUjkk3hn.js",
+    "edits": [
+      {
+        "reason": "product-name-pianke-liuguang"
+      }
+    ]
+  },
+  {
+    "name": "index-BA0bFVJc.js",
+    "edits": [
+      {
+        "reason": "product-name-pianke-liuguang"
+      }
+    ]
+  },
+  {
+    "name": "index-CX7t6bv2.js",
+    "edits": [
+      {
+        "reason": "product-name-pianke-liuguang"
+      }
+    ]
+  },
+  {
+    "name": "index-DWVYN1rR.js",
+    "edits": [
+      {
+        "reason": "product-name-pianke-liuguang"
+      }
+    ]
+  },
+  {
+    "name": "index-DlmJSvAP.js",
+    "edits": [
+      {
+        "reason": "folio-gathered-light-icon"
+      },
+      {
+        "reason": "product-name-pianke-liuguang"
+      }
+    ]
+  },
+  {
+    "name": "index-DruXd-x5.js",
+    "edits": [
+      {
+        "reason": "product-name-pianke-liuguang"
+      }
+    ]
+  },
+  {
+    "name": "index-H5P69xwE.js",
+    "edits": [
+      {
+        "reason": "folio-gathered-light-icon"
+      },
+      {
+        "reason": "product-name-pianke-liuguang"
+      }
+    ]
+  },
+  {
+    "name": "index.vue_vue_type_script_setup_true_lang-CxAEA_qR.js",
+    "edits": [
+      {
+        "reason": "product-name-pianke-liuguang"
+      }
+    ]
+  },
+  {
+    "name": "packageDownload-BOm5aoia.js",
+    "edits": [
+      {
+        "reason": "product-name-pianke-liuguang"
+      }
+    ]
+  },
+  {
+    "name": "statusPopover.vue_vue_type_script_setup_true_lang-DcxG4xa1.js",
+    "edits": [
+      {
+        "reason": "product-name-pianke-liuguang"
+      }
+    ]
+  },
+  {
+    "name": "waterMark-B0iEiCS6.js",
+    "edits": [
+      {
+        "reason": "product-name-pianke-liuguang"
+      }
+    ]
+  },
+  {
+    "name": "index-DlmJSvAP.js",
+    "edits": [
+      {
+        "start": 11426,
+        "end": 11521,
+        "reason": "login-brand-visual-size"
+      }
+    ]
+  }
+]

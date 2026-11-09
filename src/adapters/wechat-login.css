@@ -1,0 +1,134 @@
+.wechat-login-panel {
+  text-align: center;
+  color: #eee;
+  font:
+    14px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "PingFang SC",
+    sans-serif;
+}
+.wechat-login-panel h2 {
+  font-size: 23px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+.wechat-description {
+  color: #aaa;
+  font-size: 12px;
+  margin: 0 0 18px;
+}
+.wechat-code {
+  width: 226px;
+  height: 226px;
+  box-sizing: border-box;
+  margin: auto;
+  background: #fff;
+  border: 8px solid #fff;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+}
+.wechat-code img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.wechat-code [hidden],
+.wechat-login-panel [hidden] {
+  display: none;
+}
+.wechat-status {
+  font-size: 12px;
+  min-height: 36px;
+  margin: 8px 0;
+  color: #bbb;
+}
+.wechat-agreement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #bbb;
+}
+.wechat-agreement input {
+  accent-color: #0067ff;
+  width: 14px;
+  height: 14px;
+}
+.wechat-login-panel button,
+.wechat-legal-dialog button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+}
+.wechat-back {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  background: none;
+  color: #bbb;
+  font-size: 12px !important;
+}
+.wechat-legal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.wechat-legal button {
+  background: none;
+  color: #7faeff;
+  padding: 0;
+}
+.wechat-refresh {
+  margin-top: 12px;
+  padding: 7px 16px;
+  border-radius: 5px;
+  background: #0067ff;
+  color: #fff;
+}
+.wechat-refresh:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.wechat-login-entry {
+  background: none;
+  border: 0;
+  color: #69c993;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+.wechat-legal-dialog {
+  max-width: 600px;
+  width: calc(100vw - 72px);
+  max-height: 70vh;
+  background: #232323;
+  color: #eee;
+  border: 1px solid #555;
+  border-radius: 8px;
+  font: 14px/1.8 sans-serif;
+}
+.wechat-legal-dialog::backdrop {
+  background: #0009;
+}
+.wechat-legal-dialog div {
+  white-space: pre-wrap;
+  overflow: auto;
+  max-height: 50vh;
+}
+.wechat-legal-dialog button {
+  margin-top: 16px;
+  padding: 6px 16px;
+}
+.wechat-login-panel button:focus-visible,
+.wechat-login-entry:focus-visible {
+  outline: 2px solid #7faeff;
+  outline-offset: 4px;
+}
