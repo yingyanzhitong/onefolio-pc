@@ -1,27 +1,23 @@
-.storage-expansion-dialog {position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); width: min(670px,calc(100vw - 48px)); max-height: calc(100vh - 64px); padding: 24px; box-sizing: border-box; overflow: auto; background: #202023; color: #fff; border-radius: 12px; font: 14px/1.65 "PingFang SC",sans-serif;}
-.storage-expansion-dialog header,.storage-expansion-dialog .storage-overview,.storage-expansion-dialog .storage-line {display: flex; justify-content: space-between; align-items: center; gap: 16px;}
-.storage-expansion-dialog h2 {font-size: 20px; font-weight: 600; margin: 0;}
-.storage-expansion-dialog h3 {font-size: 16px; font-weight: 600; margin: 28px 0 12px;}
-.storage-expansion-dialog p {margin: 12px 0;}
-.storage-expansion-dialog button {font: inherit; cursor: pointer; background: #333336; color: #fff; border: 1px solid #666; padding: 10px 18px; border-radius: 6px;}
-.storage-expansion-dialog button:focus-visible {outline: 2px solid #99c2ff; outline-offset: 3px;}
-.storage-expansion-dialog button:disabled {opacity: .55; cursor: default;}
-.storage-expansion-dialog .storage-close {padding: 6px 14px;}
-.storage-expansion-dialog .storage-remaining {font-size: 20px; font-weight: 600;}
-.storage-expansion-dialog .storage-muted {color: #b9b9be;}
-.storage-expansion-dialog .storage-line {padding: 7px 0;}
-.storage-expansion-dialog .storage-track {height: 7px; border-radius: 4px; background: #46464b; overflow: hidden;}
-.storage-expansion-dialog .storage-track>div {height: 100%; background: #99c2ff;}
-.storage-expansion-dialog .storage-offers {display: flex; gap: 12px;}
-.storage-expansion-dialog .storage-offers button {flex: 1; min-height: 60px; background: #1b1b1c; font-size: 18px;}
-.storage-expansion-dialog .storage-offers .selected {border-color: #99c2ff; color: #c4ddff;}
-.storage-expansion-dialog .storage-submit {background: #99c2ff; color: #16243b; border-color: #99c2ff; width: 100%; margin-top: 12px;}
-.storage-expansion-dialog .storage-record {padding: 10px 0; border-bottom: 1px solid #444;}
-.storage-expansion-dialog .storage-record p {margin: 0;}
-.storage-expansion-dialog .storage-error {color: #ffb5ae;}
-.storage-expansion-dialog .storage-pending {color: #f2d5a1;}
-.storage-expansion-dialog .storage-footer {font-size: 12px; margin-top: 24px;}
-
-.storage-expansion-dialog .storage-offer-price {font-size: 12px; margin: 4px 0 0; white-space: nowrap;}
-.storage-expansion-dialog button:hover:not(:disabled) {border-color: #99c2ff;}
-@media (max-width: 500px) {.storage-expansion-dialog .storage-offers {display: grid; grid-template-columns: repeat(2,minmax(0,1fr));}}
+.storage-content { font: 14px/1.65 var(--el-font-family); }
+.storage-content :is(.storage-overview, .storage-line) { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.storage-content h3 { font-size: 16px; font-weight: 600; margin: 24px 0 12px; }
+.storage-content p { margin: 12px 0; }
+.storage-content .storage-remaining { font-size: 20px; font-weight: 600; }
+.storage-content .storage-muted { color: var(--app-muted); }
+.storage-content .storage-line { padding: 7px 0; }
+.storage-content .storage-track { height: 6px; border-radius: 3px; background: var(--app-subtle); overflow: hidden; }
+.storage-content .storage-track > div { height: 100%; background: var(--app-accent); }
+.storage-content .storage-offers { display: flex; gap: 12px; }
+.storage-content .storage-offers .storage-control { flex: 1; min-width: 0; }
+#app-shell .storage-offers .el-button { width: 100%; height: auto; min-height: 64px; }
+#app-shell .storage-offers .el-button > span { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+#app-shell .storage-offers .el-button.selected { --el-button-text-color: var(--app-accent-text) !important; --el-button-bg-color: var(--app-accent-subtle) !important; --el-button-border-color: var(--app-accent) !important; }
+.storage-content .app-button-description { font-size: 12px; white-space: nowrap; }
+.storage-content .storage-control:has(.storage-submit) { display: block; margin-top: 12px; }
+#app-shell .storage-content .storage-submit { width: 100%; }
+.storage-content .storage-record { padding: 12px 0; border-bottom: 1px solid var(--app-border); }
+.storage-content .storage-record p { margin: 0; }
+.storage-content .storage-error { color: var(--el-color-danger); }
+.storage-content .storage-pending { color: var(--el-color-warning); }
+.storage-content .storage-footer { font-size: 12px; margin-top: 24px; }
+@media (max-width: 500px) { .storage-content .storage-offers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }

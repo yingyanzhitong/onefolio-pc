@@ -1,4 +1,5 @@
 import { invoke } from '@tauri-apps/api/core';
+import {randomId} from '../id';
 import { fileUrl, native, registerBrowserMedia } from '../adapters/native';
 
 const pendingUrls = new Map<string, string>();
@@ -17,7 +18,7 @@ export async function saveMedia(blob: Blob, name: string): Promise<string> {
     const path = await invoke<string>('store_media', { name, bytes: Array.from(new Uint8Array(await blob.arrayBuffer())) });
     return fileUrl(path);
   }
-  const key = crypto.randomUUID();
+  const key = randomId();
   const db = await openMediaDb();
   await new Promise<void>((resolve, reject) => {
     const tx = db.transaction('files', 'readwrite'); tx.objectStore('files').put(blob, key);
@@ -53,7 +54,7 @@ export function installLocalCos() {
   window.__YINGJI_COS__ = class LocalMediaStore {
     private canceled = new Set<string>();
     async uploadFile(options: any, callback?: (error: unknown, result?: any) => void) {
-      const id = crypto.randomUUID(); options.onTaskReady?.(id);
+      const id = randomId(); options.onTaskReady?.(id);
       options.onProgress?.({ percent: 0, loaded: 0, total: options.Body?.size ?? 0 });
       try {
         const blob = options.Body instanceof Blob ? options.Body : new Blob([options.Body]);

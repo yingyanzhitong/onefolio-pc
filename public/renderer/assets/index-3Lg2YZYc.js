@@ -2376,35 +2376,7 @@ const Yl =
                             },
                           ),
                           d("div", Ba, [
-                            d("div", Ja, [
-                              d(
-                                "span",
-                                {
-                                  class: ke({ current: r.value === 0 }),
-                                  onClick: c[1] || (c[1] = (B) => w(0)),
-                                },
-                                "基本信息",
-                                2,
-                              ),
-                              d(
-                                "span",
-                                {
-                                  class: ke({ current: r.value === 1 }),
-                                  onClick: c[2] || (c[2] = (B) => w(1)),
-                                },
-                                "服务信息",
-                                2,
-                              ),
-                              d(
-                                "span",
-                                {
-                                  class: ke({ current: r.value === 2 }),
-                                  onClick: c[3] || (c[3] = (B) => w(2)),
-                                },
-                                "其它详情",
-                                2,
-                              ),
-                            ]),
+                             e(window.__ONEFOLIO_UI__.ChoiceBar, {label: "配置分类", modelValue: r.value, options: [{label: "基本信息", value: 0}, {label: "服务信息", value: 1}, {label: "其它详情", value: 2}], onChange: w}, null, 8, ["modelValue"]),
                             Pe(
                               d(
                                 "div",

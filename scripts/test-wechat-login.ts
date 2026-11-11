@@ -9,11 +9,11 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
 const output = new URL("../reports/wechat-login/", import.meta.url);
 await mkdir(output, { recursive: true });
 const report: any = {
-  provider: "simulated WeChat responses; real HTTP routes and D1 SQL",
+  provider: "simulated WeChat responses; real HTTP routes, PostgreSQL and Redis",
   checks: [],
   passed: false,
 };
-const base = process.env.FOLIO_TEST_URL || "http://127.0.0.1:1430";
+const base = process.env.FOLIO_TEST_URL || "http://127.0.0.1:1432";
 async function api(path: string, data: unknown = {}, authenticated = false) {
   const response = await fetch(backend.url + path, {
     method: "POST",
@@ -29,7 +29,7 @@ async function api(path: string, data: unknown = {}, authenticated = false) {
 async function run(id: string, act: (page: any, ticket: any) => Promise<void>) {
   await backend.seed(workspace(false));
   const context = await browser.newContext({
-    viewport: { width: 480, height: 630 },
+    viewport: { width: 1442, height: 900 },
   });
   await context.addInitScript(
     ({ url }) => {
@@ -45,21 +45,31 @@ async function run(id: string, act: (page: any, ticket: any) => Promise<void>) {
   page.on("pageerror", (error) => errors.push(error.message));
   const result: any = { id, passed: false };
   try {
-    await page.goto(base + "/#/login");
-    await page
-      .getByRole("button", { name: "微信扫码登录", exact: true })
-      .click();
-    await page.getByText("同意协议后生成二维码", { exact: true }).waitFor();
     const created = page.waitForResponse(
-      (response) =>
-        response.url() === backend.url + "/v1/auth/desktop-wechat" &&
-        response.status() === 201,
+      (response) => response.url() === backend.url + "/v1/auth/desktop-wechat" && response.status() === 201,
     );
-    await page.locator(".wechat-agreement input").check();
+    await page.goto(base + "/#/login");
     const ticket = await (await created).json();
     assert.equal(ticket.verificationCode, undefined);
     assert.equal(await page.locator('.wechat-verification').count(), 0);
     await page.locator(".wechat-code img").waitFor({ state: "visible" });
+    assert.equal(await page.locator('input, .wechat-login-entry, .wechat-back').count(), 0);
+    assert.equal(await page.locator('.web-workspace-launcher, .local-panel').count(), 0);
+    assert.equal(await page.getByText('主账号', {exact: true}).count(), 0);
+    if (id === 'scan-confirm-login') {
+      for (const viewport of [{width: 1920, height: 1080}, {width: 1280, height: 800}, {width: 480, height: 630}, {width: 320, height: 640}]) {
+        await page.setViewportSize(viewport);
+        const code = await page.locator('.wechat-code').boundingBox();
+        const auth = await page.locator('.login-auth').boundingBox();
+        assert(code && auth && code.width <= 256 && Math.abs(code.x + code.width / 2 - auth.x - auth.width / 2) < 2);
+        assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        await page.screenshot({path: new URL(`login-${viewport.width}.png`, output).pathname});
+      }
+      await page.setViewportSize({width: 1442, height: 900});
+      await page.getByRole('button', {name: '用户条款', exact: true}).click();
+      await page.locator('.wechat-legal-dialog').waitFor();
+      await page.getByRole('button', {name: '关闭', exact: true}).click();
+    }
     await act(page, ticket);
     assert.deepEqual(errors, []);
     result.passed = true;
@@ -123,21 +133,16 @@ try {
         response.status() === 201,
     );
     await page
-      .getByRole("button", { name: "重新生成二维码", exact: true })
+      .getByRole("button", { name: "刷新二维码", exact: true })
       .click();
     const fresh = await (await created).json();
     assert.notEqual(fresh.id, ticket.id);
-    await page.getByRole("button", { name: "← 返回", exact: true }).click();
-    await page
-      .getByRole("button", { name: "微信扫码登录", exact: true })
-      .waitFor();
+    await page.evaluate(() => {location.hash = '#/newWorks';});
+    await page.locator('.wechat-login-panel').waitFor({state: 'detached'});
     for (let index = 0; index < 30; index++) {
       if (
         (
-          await backend.db
-            .prepare("SELECT status FROM desktop_wechat_logins WHERE id=?")
-            .bind(fresh.id)
-            .first()
+          await backend.state.get('desktop-login',fresh.id)
         ).status === "cancelled"
       )
         break;
@@ -145,10 +150,7 @@ try {
     }
     assert.equal(
       (
-        await backend.db
-          .prepare("SELECT status FROM desktop_wechat_logins WHERE id=?")
-          .bind(fresh.id)
-          .first()
+        await backend.state.get('desktop-login',fresh.id)
       ).status,
       "cancelled",
     );
@@ -158,10 +160,8 @@ try {
     );
   });
   await run("expired-code", async (page, ticket) => {
-    await backend.db
-      .prepare("UPDATE desktop_wechat_logins SET expires_at=0 WHERE id=?")
-      .bind(ticket.id)
-      .run();
+    const old=await backend.state.get('desktop-login',ticket.id);
+    await backend.state.put('desktop-login',ticket.id,{...old,expires_at:0},60);
     await page.getByText(/登录码已过期|二维码已过期/).waitFor();
     assert.equal(
       await page.evaluate(() => localStorage.getItem("LOGIN_TOKEN")),

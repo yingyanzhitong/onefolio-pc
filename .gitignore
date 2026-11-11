@@ -1,6 +1,8 @@
 node_modules/
 dist/
 src-tauri/target/
+crates/image-core/target/
+src/generated/image-core/
 .DS_Store
 public/renderer/**/*.gz
 *.log
@@ -14,3 +16,11 @@ reports/.browser-profile/
 release-assets/
 normalized-release-assets/
 src-tauri/gen/
+
+src/generated/theme-light.css
+__pycache__/
+
+# Local verification and generated release artifacts
+reports/
+releases/
+decompiled/
