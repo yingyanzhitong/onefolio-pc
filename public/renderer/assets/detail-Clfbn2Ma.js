@@ -155,7 +155,7 @@ const us =
   yo = { class: "h-[12px] w-[12px] mt-[2px]" },
   bo = ["src"],
   Io = { class: "ml-[9px]" },
-  So = { class: "absolute left-[24px] bottom-5 text-[12px] text-[#545455]" },
+  So = { class: "selection-project-id absolute left-[24px] bottom-5 text-[12px] text-[#545455]" },
   _o = ke({
     __name: "left",
     props: {
@@ -218,7 +218,7 @@ const us =
                   "div",
                   {
                     class:
-                      "text-[#fff] text-[15px] ml-[16px] mb-[16px] opacity-[0.25] mt-[24px]",
+                      "selection-folder-label text-[#fff] text-[15px] ml-[16px] mb-[16px] opacity-[0.25] mt-[24px]",
                   },
                   "项目文件夹",
                   -1,
@@ -251,11 +251,11 @@ const us =
                                 "img",
                                 {
                                   src: t(d) === Y.name ? Y.handleIcon : Y.icon,
-                                  class: "w-[100%] h-[100%]",
+                                  class: Xe(["selection-nav-icon w-[100%] h-[100%]", {"is-current": t(d) === Y.name}]),
                                   alt: "",
                                 },
                                 null,
-                                8,
+                                10,
                                 bo,
                               ),
                             ]),
@@ -1997,7 +1997,10 @@ const Hn = { class: "p-6 pt-0 pb-[50px] rounded-b-[8px]" },
       const o = Pe(),
         n = ut(),
         a = x({
-          url: re(() => o.projectInfo.shareUrl),
+          url: re(() => {
+            e.selectShareUrl;
+            return window.onefolioSelectionShares?.[String(o.projectInfo.id)]?.url ?? o.projectInfo.shareUrl ?? "";
+          }),
           pwd: re(() => o.projectInfo.password),
         }),
         i = x(),
@@ -2031,6 +2034,10 @@ const Hn = { class: "p-6 pt-0 pb-[50px] rounded-b-[8px]" },
           );
         }),
         P = async () => {
+          if (!a.value.url) {
+            W({message: "请分享小程序码，当前未提供外部链接"});
+            return;
+          }
           const C = a.value.url,
             F = a.value.pwd,
             I = g.value
@@ -8594,7 +8601,7 @@ const fs = ke({
       const C = async () => {
           (o.value && (await o.value.stopTaskToCos()),
             n.value && (await n.value.stopTaskToCos()),
-            Yt.go(-1),
+            window.__ONEFOLIO_BACK__(),
             to.$emit("updateTable", s.projectInfo));
         },
         F = async (X) => {
@@ -8826,18 +8833,7 @@ const fs = ke({
                         },
                         {
                           default: p(() => [
-                            l("div", { class: "goBack", onClick: C }, [
-                              ...(Q[5] ||
-                                (Q[5] = [
-                                  l(
-                                    "img",
-                                    { class: "home-icon", src: ql },
-                                    null,
-                                    -1,
-                                  ),
-                                  $("退出 ", -1),
-                                ])),
-                            ]),
+                            A(window.__ONEFOLIO_UI__.BackButton, {onClick: C}),
                             Q[7] ||
                               (Q[7] = l("div", { class: "dropBar" }, null, -1)),
                             l("div", ci, [

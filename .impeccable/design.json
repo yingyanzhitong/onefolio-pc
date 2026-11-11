@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-11T04:39:15.390Z",
+  "title": "片刻留光管理后台",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "图秀操作蓝",
+        "tonalRamp": [
+          "oklch(15% 0.03 260)",
+          "oklch(26% 0.08 260)",
+          "oklch(38% 0.14 260)",
+          "oklch(49% 0.2 260)",
+          "oklch(61% 0.23 260)",
+          "oklch(72% 0.16 260)",
+          "oklch(84% 0.09 260)",
+          "oklch(95% 0.025 260)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "内容墨黑",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "sidebar": {
+        "role": "neutral",
+        "displayName": "侧栏炭黑",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "浮层深灰",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "卡片深灰",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "control": {
+        "role": "neutral",
+        "displayName": "控件灰",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "action": {
+        "role": "neutral",
+        "displayName": "操作灰",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "secondary-button": {
+        "role": "neutral",
+        "displayName": "次按钮灰",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "分隔灰",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "button-border": {
+        "role": "neutral",
+        "displayName": "按钮边界灰",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "正文白",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "text-regular": {
+        "role": "neutral",
+        "displayName": "常规白",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "说明灰",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "placeholder": {
+        "role": "neutral",
+        "displayName": "占位白",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(49% 0 0)",
+          "oklch(61% 0 0)",
+          "oklch(72% 0 0)",
+          "oklch(84% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "浅蓝焦点",
+        "tonalRamp": [
+          "oklch(15% 0.03 260)",
+          "oklch(26% 0.08 260)",
+          "oklch(38% 0.14 260)",
+          "oklch(49% 0.2 260)",
+          "oklch(61% 0.23 260)",
+          "oklch(72% 0.16 260)",
+          "oklch(84% 0.09 260)",
+          "oklch(95% 0.025 260)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "body": {
+        "displayName": "业务正文",
+        "purpose": "导航、表单与业务内容。"
+      },
+      "label": {
+        "displayName": "辅助标签",
+        "purpose": "说明、状态与次要信息。"
+      },
+      "local-title": {
+        "displayName": "本地面板标题",
+        "purpose": "新增工作区主标题。"
+      },
+      "local-body": {
+        "displayName": "本地面板正文",
+        "purpose": "新增文件工具和数据操作。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "popover",
+        "value": "0 4px 16px rgb(0 0 0 / 12%)",
+        "purpose": "Element Plus 浮层。"
+      },
+      {
+        "name": "dialog",
+        "value": "0 16px 48px rgb(0 0 0 / 24%)",
+        "purpose": "模态弹窗。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "button",
+        "value": "all .1s",
+        "purpose": "原版 Element Plus 按钮状态过渡。"
+      },
+      {
+        "name": "element-duration",
+        "value": ".3s",
+        "purpose": "原版组件默认状态过渡时长。"
+      },
+      {
+        "name": "element-fast",
+        "value": ".2s",
+        "purpose": "原版组件快速状态过渡时长。"
+      },
+      {
+        "name": "element-easing",
+        "value": "cubic-bezier(.645, .045, .355, 1)",
+        "purpose": "原版 Element Plus 常规缓动。"
+      },
+      {
+        "name": "reduced-motion",
+        "value": ".01ms",
+        "purpose": "prefers-reduced-motion 时的动画与过渡时长；同时禁用平滑滚动。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "desktop-toolbar-release",
+        "value": "1399px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Element Plus主操作",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "创建及确认操作的统一紧凑按钮。",
+      "html": "<button class=\"ds-primary\">新建作品</button>",
+      "css": ".ds-primary{font:14px ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\";height:32px;padding:8px 15px;border:1px solid #0067ff;border-radius:6px;background:#0067ff;color:#fff;font-weight:500;line-height:1;cursor:pointer;transition:all .1s}.ds-primary:hover{background:#0067ff;border-color:#0067ff}.ds-primary:active{background:#0067ff}.ds-primary:focus-visible{outline:2px solid #91baff;outline-offset:3px;}.ds-primary:disabled{opacity:.5;cursor:not-allowed}"
+    },
+    {
+      "name": "Element Plus次操作",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "取消和非主要操作的灰色按钮。",
+      "html": "<button class=\"ds-secondary\">取消</button>",
+      "css": ".ds-secondary{font:14px ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\";height:32px;padding:8px 15px;border:1px solid #494949;border-radius:6px;background:#232323;color:#fff;font-weight:500;line-height:1;cursor:pointer;transition:all .1s}.ds-secondary:hover{border-color:#494949}.ds-secondary:focus-visible{outline:2px solid #91baff;outline-offset:3px;}"
+    },
+    {
+      "name": "业务输入",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "跟随亮暗主题的 32px 输入框。",
+      "html": "<input class=\"ds-input\" placeholder=\"输入名称\" aria-label=\"名称\">",
+      "css": ".ds-input{font:14px ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\";height:32px;padding:0 11px;border:1px solid #343436;border-radius:6px;background:#343436;color:#fff}.ds-input::placeholder{color:#aaa}.ds-input:hover{border-color:#343436}.ds-input:focus-visible{outline:2px solid #91baff;outline-offset:3px;}"
+    },
+    {
+      "name": "侧栏选中导航",
+      "kind": "nav",
+      "refersTo": "navigation-active",
+      "description": "40px 行高、缩进和蓝色选中状态。",
+      "html": "<nav class=\"ds-nav\" aria-label=\"我的主页\"><button class=\"ds-nav-item\" aria-current=\"page\">作品管理</button><button class=\"ds-nav-item\">套餐管理</button></nav>",
+      "css": ".ds-nav{width:160px;padding:16px 24px;background:#1b1b1c}.ds-nav-item{font:14px ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\";display:block;width:100%;height:40px;margin-top:8px;padding:0 0 0 40px;border:0;border-radius:6px;background:transparent;color:#fff;text-align:left;cursor:pointer}.ds-nav-item[aria-current]{background:#172b49;color:#91baff}.ds-nav-item:hover{color:#fff}.ds-nav-item:focus-visible{outline:2px solid #91baff;outline-offset:3px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "统一 Element Plus 业务界面",
+    "overview": "Vue 3 与 Element Plus 共用组件、布局和亮暗主题。当前规范见 DESIGN.md 和 src/ui/element-system.css。",
+    "keyCharacteristics": [
+      "208px 侧栏与 64px 工具栏",
+      "32px 常规控件与 6px 圆角",
+      "24px 页面留白",
+      "原生 Element Plus 弹窗和消息提示"
+    ],
+    "rules": [
+      "新控件复用 Element Plus 与语义主题变量",
+      "保持业务返回检查、焦点约束和滚动行为"
+    ],
+    "dos": [
+      "复用公共组件入口",
+      "覆盖亮暗主题与桌面尺寸"
+    ],
+    "donts": [
+      "新增重复的按钮或弹窗样式"
+    ]
+  }
+}

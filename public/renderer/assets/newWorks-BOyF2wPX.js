@@ -98,7 +98,6 @@ import {
   eT as po,
   af as vo,
   X as fo,
-  ae as mo,
   i as go,
   aW as ho,
   aX as yo,
@@ -139,13 +138,7 @@ import { E as zl, a as jl } from "./el-radio-B8vcGEdN.js";
 import { E as Wo, a as Vo } from "./el-select-Dbs4rbt-.js";
 import "./type-edit-CA_FYodf.js";
 import "./index-BcpYX-RA.js";
-const qo =
-    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAKnSURBVHic7ZvhkZswEIV3MymAEijhOghXQa6DXAkugQ6uBJfgdMB1kHQgUoHdwcsP6SZ4DwmBJNZM9M3wA4PE24e0ICETVSqVSqXy38KaFwfwSkTfiOgPM/eaWnYHQI97fgFotXUVB0ALwGCeK4CTtsZiADh5ApecATTaerPh7vo5MvgPDIBOW3syALpAk4/huF0CnxPdB1cAF/HbAJsI5xhwpASJcKIz7vir+P3syr4FTHvRjm0RF9jVE0QvzvtkgDsW6jZveMQEiXCiMxAJLWSAO97ANn1ffU+7BhgC4SZ/xkz/XTJgct4J/halnyARTnRegbEGuHOfAgYPcwYXx911X9Y2S6LWGODObxBOkF3O+BaBv3/2keVXGTAp9wJ/l2hTYlqF565HP6a2GuDKtp4b0G0KZgu4b46Xte6nGDCpYzq2MNj78Qj7vO42lk02wNXTrGl5kq9bCxIRMfN7SvkcMPONiH5uLf8lo5ZDUg3QFqBNNUBbgDbVAG0B2lQDtAVoUw3QFqBNNUBbgDZeA2BnXgyOMh8vcMPt7fpxP+1kCglMng8I1B+lP9QFprMrbTZl+xGlv+YAxWuPYv+mIcKLnG4tdI3e9dXsy2Ni9XsXSclCzKy6oGotsfprDtAWoE3IgLukhEf6HL3ATD4ZfeeGDPgt9g9jABF1Yn/0nbjGgO8bxWjwQ+zLWJaB/SYvabPIK4j7XCfptlZmREXZxwQ5gf1OKNcsDCkVygELkHnQkhPMr1HqSlQ6PFJ3gH+9wCVH5c1MVwDsK2yvaQT+rUybWzFiELFeIOr11gU5kH9YOU62PWgn2xwjET0z85jtioFm9mgMKNkqEV63p4mB/QdKeWDzwgnWbW0zBiQEnjzEhU00rdv2WqQ0EtGNmde/4VUqlcqEvwFnlPKrbFYHAAAAAElFTkSuQmCC",
-  zo =
-    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAFASURBVEiJ7VRRdcMwDDwPQSAYQiAEQhisEMJgLoK8IcgbgkIohIyBy6BjcPuovKfIipf97aP6SSyddGdZNvC0f2MkI8mVD7uSjH/MXZq5JGduLR8hkeLZ5C4esIAGUfEriSm+Si5J3j0wSVL+O9WutUFwVcU7W8clUECtLjn4qajVu2wR3CXWK9+giHWRXvkH0zKSzK3tjsY/2yTVvtlgR9vWFxX/lG+PrZ0B3ABEkkna1YvvbLDR1Nqwn8ocO7FRtaS0cnBwF4lNHkHpaz1ij/iiSC47mOocLSA31OldVAqbd8BRuRh/Z25rNSVqGGYb81TkneS8dzdaZ2NJSoETtodPERDVejKYev4dgh+weQCTwiTtt6KOkKzcmvdUJINx36ywQ9ABeJPlRwihvjhyZgBeAXwBeA8h3A7t4GnavgGVmbLiOVQvbAAAAABJRU5ErkJggg==",
-  jo =
-    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAADsSURBVEiJ7ZRbEcIwEEXPMgiohEpAQnGAA0ABoICioBKoA3BAJSABCaDg8pPMlADTps0MP9yfPCa5Z5NNFv76tcx3JBVAHm1gVncuklRouKrAK5NUuoCZuvnCtTvgHnGADbBw+7yObg6gmQYbzmZ26+suaQlkrXHbHIBJRLRdsApYAU1ygKQS2AI1sE4NyIE9cA1ykQTg7/8KzM3s7YGMBXjDrJ3slACvHLhIevuoKQA34OAh4UnCfzBIZlZKwiX7lBzwAfIVsJH0iPB9ufNvECTNRhS7bUiVtPIJb5frDJhFRO+jbnos++uHegIMIMjXmPAy4wAAAABJRU5ErkJggg==",
-  Ho = { class: "layout" },
+const Ho = { class: "layout" },
   Zo = { class: "image" },
   Ko = ["src"],
   Qo = { class: "footer" },
@@ -159,6 +152,7 @@ const qo =
         R = h,
         A = U(!0),
         v = U(""),
+        codeError = U(""),
         P = i,
         H = () => {
           R("close");
@@ -173,8 +167,9 @@ const qo =
           }
           R("resetForm");
         };
-      return (
-        pl(async () => {
+      const loadCode = async () => {
+          A.value = !0;
+          codeError.value = "";
           try {
             const N = {
                 bizType: 1,
@@ -183,11 +178,17 @@ const qo =
                 pagePath: "pages/common/detail/index",
               },
               { data: d } = await Ql(N);
-            ((v.value = d), (A.value = !1));
+            if (!d) throw new Error("二维码暂时无法生成，请重试");
+            v.value = d;
           } catch (N) {
-            ((A.value = !1), ne({ message: N.data.msg }));
+            v.value = "";
+            codeError.value = N?.data?.msg || N?.message || "二维码暂时无法生成，请重试";
+          } finally {
+            A.value = !1;
           }
-        }),
+        };
+      return (
+        pl(loadCode),
         (N, d) => {
           const k = nt,
             E = Ht,
@@ -225,12 +226,15 @@ const qo =
                                 ? (C(),
                                   F(
                                     "img",
-                                    { key: 0, src: p(v), alt: "分享码" },
+                                    { key: 0, src: p(v), alt: "分享码", onError: () => {v.value = ""; codeError.value = "二维码加载失败，请重试";} },
                                     null,
                                     8,
                                     Ko,
                                   ))
-                                : Y("", !0),
+                                : (C(), F("div", {key: 1, class: "work-share-placeholder", role: "status"}, [
+                                    n("span", null, p(A) ? "正在生成二维码…" : p(codeError), 1),
+                                    !p(A) ? (C(), _(window.__ONEFOLIO_UI__.Button, {key: 0, class: "work-share-retry", onClick: loadCode}, {default: L(() => ["重新获取二维码"])})) : Y("", !0),
+                                  ])),
                             ])),
                             [[M, p(A)]],
                           ),
@@ -715,9 +719,9 @@ const qo =
     "data:image/png;base64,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",
   cs = {
     class:
-      "h-[540px] w-[250px] rounded-[12px] !bg-[#fff] pt-[14px] overflow-hidden",
+      "program-preview flex flex-col h-[540px] w-[250px] rounded-[12px] !bg-[#fff] pt-[14px] overflow-hidden",
   },
-  us = { class: "pl-[12px] pr-[12px]" },
+  us = { class: "shrink-0 pl-[12px] pr-[12px]" },
   ds = {
     key: 0,
     class: "text-[8px] font-bold flex gap-[18px] pl-[2px] mt-[20px]",
@@ -729,6 +733,7 @@ const qo =
       tabs: { type: Array, default: () => [] },
       title: { type: String, default: "" },
       coverImage: { type: String, default: "" },
+      scrollable: { type: Boolean, default: !0 },
     },
     setup(i) {
       return (h, w) => (
@@ -737,7 +742,7 @@ const qo =
           w[0] ||
             (w[0] = n(
               "img",
-              { src: rs, class: "w-[50px] h-[19px] ml-auto mb-[4px] pr-[6px]" },
+              { src: rs, class: "shrink-0 w-[50px] h-[19px] ml-auto mb-[4px] pr-[6px]" },
               null,
               -1,
             )),
@@ -774,7 +779,13 @@ const qo =
                 ]))
               : Y("", !0),
           ]),
-          Yl(h.$slots, "content"),
+          i.scrollable
+            ? _(
+                ml,
+                { class: "preview-list-scroll flex-1 min-h-0" },
+                { default: L(() => [Yl(h.$slots, "content")]), _: 3 },
+              )
+            : Yl(h.$slots, "content"),
         ])
       );
     },
@@ -3290,7 +3301,7 @@ const Ma = { class: "bg-[#fff]" },
             F("div", null, [
               _(
                 Lt,
-                { class: "!bg-[#EBEBEB]" },
+                { class: "!bg-[#EBEBEB]", scrollable: !1 },
                 {
                   content: L(() => [
                     _(
@@ -3886,7 +3897,7 @@ const Ma = { class: "bg-[#fff]" },
   yn = { class: "flex justify-center" },
   wn = {
     class:
-      "w-[112px] h-[30px] rounded-[6px] bg-[#000] flex items-center mt-[15px] p-[2px]",
+      "work-preview-tabs w-[112px] h-[30px] rounded-[6px] bg-[#000] flex items-center mt-[15px] p-[2px]",
   },
   Cn = Ae({
     __name: "programPreView",
@@ -4135,26 +4146,12 @@ const Ma = { class: "bg-[#fff]" },
               [[Be, p(A) === 1]],
             ),
             n("div", yn, [
-              n("div", wn, [
-                n(
-                  "div",
-                  {
-                    class: Re(["default", p(A) === 1 ? "current" : ""]),
-                    onClick: V[2] || (V[2] = (I) => f(1)),
-                  },
-                  "详情",
-                  2,
-                ),
-                n(
-                  "div",
-                  {
-                    class: Re(["default", p(A) === 0 ? "current" : ""]),
-                    onClick: V[3] || (V[3] = (I) => f(0)),
-                  },
-                  "列表",
-                  2,
-                ),
-              ]),
+              _(window.__ONEFOLIO_UI__.ChoiceBar, {
+                class: "work-preview-tabs", label: "作品预览",
+                modelValue: p(A),
+                options: [{label: "详情", value: 1}, {label: "列表", value: 0}],
+                onChange: f,
+              }, null, 8, ["modelValue"]),
             ]),
             ke(
               _(ua, { visible: p(P), onClose: E, onConfirm: M }, null, 8, [
@@ -4856,6 +4853,13 @@ const Ma = { class: "bg-[#fff]" },
           co(e);
         },
         ge = new bo({
+          onProgress: (e) => {
+            for (const files of [I.value, V.value, x.value, y.value]) {
+              for (const file of files) {
+                if (ue(file, e.originFile)) file.progress = e.progress;
+              }
+            }
+          },
           onSuccess: (e) => {
             (J.value++,
               e.originFile.timestamp || (e.originFile.timestamp = Date.now()));
@@ -6112,6 +6116,12 @@ const Ma = { class: "bg-[#fff]" },
                                             ),
                                           ]))
                                         : Y("", !0),
+                                      m.progress !== undefined && m.progress !== 100
+                                        ? n("div", {class: "image-upload-progress", "data-filename": m.name}, [
+                                            n("progress", {max: 100, value: typeof m.progress === "number" ? m.progress : 0, "aria-label": `${m.name || "图片"}上传进度`}),
+                                            n("span", null, typeof m.progress !== "number" ? "上传失败" : m.progress === 0 ? "等待上传" : m.progress >= 99 ? "正在确认 99%" : `上传中 ${m.progress}%`),
+                                          ])
+                                        : Y("", !0),
                                       m.progress === "上传失败"
                                         ? (C(),
                                           pe(
@@ -6434,9 +6444,7 @@ async function fi(i) {
     ne({ message: "网络异常，请重试！" });
   }
 }
-const mi = { class: "upload-menu-wrapper" },
-  gi = { class: "custom-upload-menu" },
-  hi = { class: "upladList" },
+const hi = { class: "upladList" },
   yi = { class: "top" },
   wi = ["onClick"],
   Ci = ["onClick", "src"],
@@ -6545,13 +6553,7 @@ const mi = { class: "upload-menu-wrapper" },
         me = U(null),
         fe = U(null),
         ge = U({ form: {}, imgList: [], videoList: [] }),
-        we = U(!1),
-        _e = U(null),
-        Pe = () => {
-          we.value = !we.value;
-        },
         Ne = async () => {
-          we.value = !1;
           const r = v.vipInfo;
           if (r === le.UNOPEN || r === le.DATELINE) {
             await St(
@@ -6563,22 +6565,9 @@ const mi = { class: "upload-menu-wrapper" },
           }
           tt();
         },
-        Se = () => {
-          ((we.value = !1), It());
-        },
-        ue = (r) => {
-          _e.value && !_e.value.contains(r.target) && (we.value = !1);
-        };
-      (ie(we, (r) => {
-        r
-          ? document.addEventListener("click", ue)
-          : document.removeEventListener("click", ue);
-      }),
-        ql(() => {
-          (document.removeEventListener("click", ue),
-            N.value &&
-              N.value.startsWith("blob:") &&
-              URL.revokeObjectURL(N.value));
+        Se = () => It();
+      (ql(() => {
+          N.value && N.value.startsWith("blob:") && URL.revokeObjectURL(N.value);
         }),
         ie(
           () => f.value.isShowCreateTime,
@@ -7052,7 +7041,7 @@ const mi = { class: "upload-menu-wrapper" },
         },
         Le = () => {
           var r;
-          (wo.go(-1),
+          (window.__ONEFOLIO_BACK__(),
             (r = g.value) == null || r.delImageToCos(),
             b.value.forEach((e) => {
               e.id || Wt(e.url);
@@ -7754,16 +7743,7 @@ const mi = { class: "upload-menu-wrapper" },
                         { class: "header" },
                         {
                           default: L(() => [
-                            n("div", { class: "goBack", onClick: dt }, [
-                              _(
-                                t,
-                                { class: "home-icon", src: p(po), fit: "fill" },
-                                null,
-                                8,
-                                ["src"],
-                              ),
-                              e[8] || (e[8] = re("返回 ", -1)),
-                            ]),
+                            _(window.__ONEFOLIO_UI__.BackButton, {onClick: dt}),
                             e[10] ||
                               (e[10] = n(
                                 "div",
@@ -8018,142 +7998,13 @@ const mi = { class: "upload-menu-wrapper" },
                                           ),
                                           n(
                                             "div",
-                                            {
-                                              class: "upload",
-                                              ref_key: "uploadMenuRef",
-                                              ref: _e,
-                                            },
+                                            {class: "upload"},
                                             [
-                                              n("div", mi, [
-                                                _(
-                                                  l,
-                                                  {
-                                                    class: Re([
-                                                      "w-full upload-btn",
-                                                      {
-                                                        "upload-btn-disabled":
-                                                          p(b).length >= 1,
-                                                      },
-                                                    ]),
-                                                    onClick: Pe,
-                                                    disabled: p(b).length >= 1,
-                                                  },
-                                                  {
-                                                    default: L(() => [
-                                                      ...(e[11] ||
-                                                        (e[11] = [
-                                                          n(
-                                                            "img",
-                                                            {
-                                                              class:
-                                                                "w-[16px] mr-[5px]",
-                                                              src: qo,
-                                                            },
-                                                            null,
-                                                            -1,
-                                                          ),
-                                                          re(" 上传视频 ", -1),
-                                                        ])),
-                                                    ]),
-                                                    _: 1,
-                                                  },
-                                                  8,
-                                                  ["class", "disabled"],
-                                                ),
-                                                _(
-                                                  mo,
-                                                  { name: "menu-fade" },
-                                                  {
-                                                    default: L(() => [
-                                                      ke(
-                                                        n(
-                                                          "div",
-                                                          gi,
-                                                          [
-                                                            e[14] ||
-                                                              (e[14] = n(
-                                                                "div",
-                                                                {
-                                                                  class:
-                                                                    "menu-arrow",
-                                                                },
-                                                                null,
-                                                                -1,
-                                                              )),
-                                                            n(
-                                                              "div",
-                                                              {
-                                                                class:
-                                                                  "menu-item",
-                                                                onClick: Ne,
-                                                              },
-                                                              [
-                                                                ...(e[12] ||
-                                                                  (e[12] = [
-                                                                    n(
-                                                                      "img",
-                                                                      {
-                                                                        src: zo,
-                                                                        class:
-                                                                          "menu-icon",
-                                                                      },
-                                                                      null,
-                                                                      -1,
-                                                                    ),
-                                                                    n(
-                                                                      "span",
-                                                                      {
-                                                                        class:
-                                                                          "menu-text",
-                                                                      },
-                                                                      "视频号视频",
-                                                                      -1,
-                                                                    ),
-                                                                  ])),
-                                                              ],
-                                                            ),
-                                                            n(
-                                                              "div",
-                                                              {
-                                                                class:
-                                                                  "menu-item",
-                                                                onClick: Se,
-                                                              },
-                                                              [
-                                                                ...(e[13] ||
-                                                                  (e[13] = [
-                                                                    n(
-                                                                      "img",
-                                                                      {
-                                                                        src: jo,
-                                                                        class:
-                                                                          "menu-icon",
-                                                                      },
-                                                                      null,
-                                                                      -1,
-                                                                    ),
-                                                                    n(
-                                                                      "span",
-                                                                      {
-                                                                        class:
-                                                                          "menu-text",
-                                                                      },
-                                                                      "本地视频",
-                                                                      -1,
-                                                                    ),
-                                                                  ])),
-                                                              ],
-                                                            ),
-                                                          ],
-                                                          512,
-                                                        ),
-                                                        [[Be, p(we)]],
-                                                      ),
-                                                    ]),
-                                                    _: 1,
-                                                  },
-                                                ),
-                                              ]),
+                                              _(window.__ONEFOLIO_UI__.VideoUploadMenu, {
+                                                disabled: p(b).length >= 1,
+                                                onChannel: Ne,
+                                                onLocal: Se,
+                                              }, null, 8, ["disabled"]),
                                               n(
                                                 "input",
                                                 {

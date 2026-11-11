@@ -210,26 +210,6 @@ pub async fn save_export_bytes(
     Ok(true)
 }
 
-#[tauri::command]
-pub async fn choose_workspace_import(app: AppHandle) -> Result<Option<String>, String> {
-    let Some(file) = app
-        .dialog()
-        .file()
-        .set_title("导入本地工作区")
-        .add_filter("JSON", &["json"])
-        .blocking_pick_file()
-    else {
-        return Ok(None);
-    };
-    let path = local_path(file)?;
-    if fs::metadata(&path).map_err(|e| e.to_string())?.len() > 20 * 1024 * 1024 {
-        return Err("工作区文件超过 20 MB。".into());
-    }
-    fs::read_to_string(path)
-        .map(Some)
-        .map_err(|e| e.to_string())
-}
-
 pub fn atomic_write(path: &Path, bytes: &[u8]) -> Result<(), String> {
     let parent = path.parent().ok_or("目标目录无效。")?;
     fs::create_dir_all(parent).map_err(|e| e.to_string())?;

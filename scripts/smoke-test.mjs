@@ -31,6 +31,7 @@ const browser = await chromium.launch({ channel: process.env.YINGJI_BROWSER_CHAN
 const context = await browser.newContext({ viewport: { width: 1442, height: 900 }, timezoneId: 'Asia/Shanghai', acceptDownloads: true });
 await context.addInitScript({ content: `
   localStorage.setItem('onefolio.mode', 'local');
+  localStorage.setItem('onefolio.theme', ${JSON.stringify(process.env.YINGJI_TEST_THEME ?? 'dark')});
   window.__FLOW_FAILURES__ = [];
   let request;
   Object.defineProperty(window, '__YINGJI_LOCAL_REQUEST__', {
@@ -71,6 +72,7 @@ try {
   await shot('02-original-upload-preview');
   await page.getByText('立即上传', { exact: true }).click();
   await waitText('详情布局：单列');
+  await page.locator('.up-progress .el-badge__content').waitFor({ state: 'hidden', timeout: 15000 });
   await page.getByText('保存', { exact: true }).first().click();
   await waitText('保存成功！');
   await page.getByText('退出', { exact: true }).click();
@@ -125,24 +127,10 @@ try {
   await shot('07-schedule');
   await go('#/home/home-manage', '主页模版');
   await shot('08-home');
-  await go('#/home/front-screen', '打开网址');
-  await shot('09-front-screen');
-  checks.push('主页、日历档期与前台大屏原版页面加载');
-
+  assert.equal(await page.getByText('前台大屏', { exact: true }).count(), 0);
   await page.keyboard.press(`${process.platform === 'darwin' ? 'Meta' : 'Control'}+Shift+L`);
-  const toolsChooser = page.waitForEvent('filechooser');
-  await page.locator('[data-action=choose]').click();
-  await (await toolsChooser).setFiles(fixture);
-  await page.locator('.local-files img').waitFor();
-  await page.waitForFunction(() => Array.from(document.querySelectorAll('.local-files img')).every(image => image.complete && image.naturalWidth > 0));
-  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  await shot('10-local-tools');
-  const downloadEvent = page.waitForEvent('download');
-  await page.locator('[data-action=export]').click();
-  const download = await downloadEvent;
-  await download.saveAs(path.join(out, 'exported-workspace.json'));
-  checks.push('本地图片工具预览与工作区 JSON 导出');
-  await page.locator('.local-close').click();
+  assert.equal(await page.locator('.local-panel, .web-workspace-launcher').count(), 0);
+  checks.push('主页、日历档期加载，前台大屏与工作区入口已移除');
   await page.setViewportSize({ width: 1280, height: 800 });
   await go('#/home/work-manage', '新建作品');
   const createAction = await page.getByText('新建作品', { exact: true }).boundingBox();

@@ -24,6 +24,13 @@ fn smoke_mode() -> bool {
 }
 
 #[tauri::command]
+fn smoke_trace(message: String) -> Result<(), String> {
+    if !smoke_mode() { return Err("仅供 --smoke-test 使用。".into()); }
+    println!("Smoke trace: {message}");
+    Ok(())
+}
+
+#[tauri::command]
 async fn native_smoke_test(app: tauri::AppHandle) -> Result<Value, String> {
     if !smoke_mode() {
         return Err("仅供 --smoke-test 使用。".into());
@@ -41,8 +48,24 @@ async fn native_smoke_test(app: tauri::AppHandle) -> Result<Value, String> {
     let info = images::info(&source, false)?;
     let bytes = images::render_export(&source, 320, 90, None)?;
     let output = images::export_unique(&folder, "smoke-output", &bytes)?;
-    let result =
+    let mut result =
         json!({"image":info,"output":output,"compressed":images::compress(&source, 0.1)?["size"]});
+    if let Some(directory) = std::env::var_os("ONEFOLIO_BENCHMARK_FIXTURES") {
+        let directory = std::path::PathBuf::from(directory);
+        let inputs = folder.join("benchmark-inputs");
+        fs::create_dir_all(&inputs).map_err(|e| e.to_string())?;
+        let mut fixtures = Vec::new();
+        for name in ["small-jpeg.jpg", "medium-jpeg.jpg", "large-jpeg.jpg", "large-png.png", "huge-jpeg.jpg", "wide-jpeg.jpg"] {
+            if let Ok(selected) = std::env::var("ONEFOLIO_BENCHMARK_CASE") {
+                if selected != name { continue; }
+            }
+            let target = inputs.join(name);
+            fs::copy(directory.join(name), &target).map_err(|e| e.to_string())?;
+            fixtures.push(json!({"name":name,"path":target}));
+        }
+        result["benchmarkFixtures"] = json!(fixtures);
+        result["benchmarkSamples"] = json!(6);
+    }
     Ok(result)
 }
 
@@ -62,6 +85,10 @@ fn finish_smoke_test(app: tauri::AppHandle, result: Value) -> Result<(), String>
         serde_json::to_vec_pretty(&result).map_err(|e| e.to_string())?,
     )
     .map_err(|e| e.to_string())?;
+    if std::env::var_os("ONEFOLIO_BENCHMARK_FIXTURES").is_some() {
+        let inputs = path.parent().ok_or("缓存目录无效")?.join("smoke-test/benchmark-inputs");
+        if inputs.exists() { fs::remove_dir_all(inputs).map_err(|e| e.to_string())?; }
+    }
     println!("Native smoke result: {}", path.display());
     app.exit(if result["error"].is_null() { 0 } else { 1 });
     Ok(())
@@ -77,20 +104,13 @@ pub fn run() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_process::init())
         .setup(|app| {
-            let workspace = MenuItemBuilder::with_id("local-workspace", "本地工作区…")
-                .accelerator("CmdOrCtrl+Shift+L")
-                .build(app)?;
             let menu = Menu::default(app.handle())?;
             let updates = MenuItemBuilder::with_id("check-updates", "检查更新…").build(app)?;
-            menu.append(&Submenu::with_items(app, "工作区", true, &[&workspace])?)?;
             menu.append(&Submenu::with_items(app, "更新", true, &[&updates])?)?;
             app.set_menu(menu)?;
             Ok(())
         })
         .on_menu_event(|app, event| {
-            if event.id().as_ref() == "local-workspace" {
-                let _ = app.emit("open-local-workspace", ());
-            }
             if event.id().as_ref() == "check-updates" {
                 let _ = app.emit("check-app-update", ());
             }
@@ -107,6 +127,7 @@ pub fn run() {
             platform,
             system_arch,
             smoke_mode,
+            smoke_trace,
             native_smoke_test,
             finish_smoke_test,
             files::choose_files,
@@ -114,7 +135,6 @@ pub fn run() {
             files::read_selected_file,
             files::choose_matching_folder,
             files::save_export_bytes,
-            files::choose_workspace_import,
             files::save_workspace,
             files::store_media,
             files::open_media_directory,

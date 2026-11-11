@@ -1,0 +1,23 @@
+name: onefolio-web
+services:
+  web:
+    image: nginx:1.28-alpine@sha256:a8b39bd9cf0f83869a2162827a0caf6137ddf759d50a171451b335cecc87d236
+    restart: unless-stopped
+    command: [nginx, -c, /etc/onefolio/web-nginx.conf, -g, 'daemon off;']
+    ports: ['127.0.0.1:8081:8080']
+    volumes:
+      - ./config:/etc/onefolio:ro
+      - ./content:/srv/web:ro
+    networks:
+      application:
+        aliases: [web]
+    read_only: true
+    tmpfs: [/var/cache/nginx, /var/run, /tmp]
+    mem_limit: 64m
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: '3'}
+networks:
+  application:
+    external: true
+    name: onefolio_default

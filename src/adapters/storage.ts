@@ -1,23 +1,25 @@
 import {serverMode, serverRequest} from "./server";
 import "./storage.css";
+import {randomId} from '../id';
 
 type Expansion = {id: string; additionalGiB: number; status: "pending" | "applied" | "cancelled"; createdAt: number; quotaAfterBytes: number | null};
 type StorageInfo = {eligible: boolean; remainingMonths: number | null; quota: {totalBytes: number; usedBytes: number; reservedBytes: number; availableBytes: number; baseBytes: number; expansionBytes: number}; offers: {id: string; additionalGiB: number; monthlyPrice: number}[]; requests: Expansion[]};
 const amount = (bytes: number) => bytes === 0 ? "0G" : bytes < 1024 ** 3 ? `${(bytes / 1024 ** 2).toFixed(1)}M` : `${Number((bytes / 1024 ** 3).toFixed(2))}G`;
 
 export function mountStorage(host: HTMLElement, onClose: () => void, onUpdated: () => void) {
-  host.className = "storage-expansion-dialog";
-  host.setAttribute("role", "dialog"); host.setAttribute("aria-modal", "true"); host.setAttribute("aria-label", "扩容空间");
-  host.innerHTML = `<header><h2>扩容空间</h2><button type="button" class="storage-close">关闭</button></header>
-    <div class="storage-content"><p role="status">正在读取存储空间…</p></div>`;
-  const content = host.querySelector<HTMLDivElement>(".storage-content")!;
-  const close = host.querySelector<HTMLButtonElement>(".storage-close")!;
+  const content = document.createElement("div");
+  content.className = "storage-content";
+  content.innerHTML = '<p role="status">正在读取存储空间…</p>';
+  const panel = window.__ONEFOLIO_UI__.mountContentDialog(host, {title: "扩容空间", content, width: 670, className: "storage-expansion-dialog", onClose});
+  const controls: ReturnType<Window['__ONEFOLIO_UI__']['mountButton']>[] = [];
+  const clear = () => {for (const control of controls.splice(0)) control.dispose(); content.replaceChildren();};
   let active = true, loading = false, info: StorageInfo | undefined, selected = "20g", requestKey = "", generation = 0;
   const controller = new AbortController();
-  const previousFocus = document.activeElement;
-  close.onclick = onClose;
-  function button(label: string, action: () => void, className = "", disabled = false) {
-    const el = document.createElement("button"); el.type = "button"; el.textContent = label; el.className = className; el.disabled = disabled; el.onclick = action; return el;
+  function button(label: string, action: () => void, className = "", disabled = false, description?: string) {
+    const element = document.createElement("span");
+    element.className = "storage-control";
+    controls.push(window.__ONEFOLIO_UI__.mountButton(element, {label, description, pressed: description ? className === "selected" : undefined, class: className, disabled, type: className === "storage-submit" ? "primary" : "default", onClick: action}));
+    return element;
   }
   function line(label: string, value: string) {
     const row = document.createElement("div"); row.className = "storage-line";
@@ -33,7 +35,7 @@ export function mountStorage(host: HTMLElement, onClose: () => void, onUpdated: 
   function render() {
     if (!active || !info) return;
     const data = info, q = data.quota, pending = data.requests.find(item => item.status === "pending");
-    content.replaceChildren();
+    clear();
     const overview = document.createElement("div"); overview.className = "storage-overview";
     overview.append(paragraph(`剩余空间：${amount(q.availableBytes)}`, "storage-remaining"), button("刷新", () => void refresh(), "storage-refresh", loading));
     const track = document.createElement("div"), fill = document.createElement("div"); track.className = "storage-track"; fill.style.width = `${Math.min(100, (q.usedBytes + q.reservedBytes) / q.totalBytes * 100)}%`; track.append(fill);
@@ -41,9 +43,8 @@ export function mountStorage(host: HTMLElement, onClose: () => void, onUpdated: 
       line("套餐空间", amount(q.baseBytes)), line("已开通扩容", amount(q.expansionBytes)), line("上传预占", amount(q.reservedBytes)), heading("选择增加的容量"));
     const offers = document.createElement("div"); offers.className = "storage-offers";
     for (const offer of data.offers) {
-      const el = button(`+${offer.additionalGiB}G`, () => {selected = offer.id; requestKey = ""; render();}, selected === offer.id ? "selected" : "", loading || !!pending || !data.eligible);
-      el.append(paragraph(`参考 ¥${offer.monthlyPrice}/月`, "storage-offer-price"));
-      el.setAttribute("aria-pressed", String(selected === offer.id)); offers.append(el);
+      const el = button(`+${offer.additionalGiB}G`, () => {selected = offer.id; requestKey = ""; render();}, selected === offer.id ? "selected" : "", loading || !!pending || !data.eligible, `参考 ¥${offer.monthlyPrice}/月`);
+      offers.append(el);
     }
     const chosen = data.offers.find(item => item.id === selected);
     content.append(offers);
@@ -55,7 +56,7 @@ export function mountStorage(host: HTMLElement, onClose: () => void, onUpdated: 
       content.append(paragraph(`已申请增加 ${pending.additionalGiB}G，等待处理`, "storage-pending"));
       content.append(button(loading ? "处理中…" : "取消申请", () => void mutate(async () => {await serverRequest(`/v1/me/storage/requests/${pending.id}`, {method: "DELETE", signal: controller.signal});}), "storage-cancel", loading));
     } else content.append(button(loading ? "提交中…" : "提交扩容申请", () => void mutate(async () => {
-      requestKey ||= crypto.randomUUID();
+      requestKey ||= randomId();
       await serverRequest("/v1/me/storage/requests", {method: "POST", data: {offerId: selected, requestKey}, signal: controller.signal});
       requestKey = "";
     }), "storage-submit", loading || !chosen));
@@ -76,7 +77,7 @@ export function mountStorage(host: HTMLElement, onClose: () => void, onUpdated: 
       if (active && current === generation) {info = result; render(); onUpdated();}
     } catch (error) {
       if (!active || current !== generation) return;
-      info = undefined; content.replaceChildren(); content.append(button("重试", () => void refresh()));
+      info = undefined; clear(); content.append(button("重试", () => void refresh()));
       failure(error);
     }
   }
@@ -88,18 +89,7 @@ export function mountStorage(host: HTMLElement, onClose: () => void, onUpdated: 
     loading = false; await refresh();
     if (error) failure(error);
   }
-  const keydown = (event: KeyboardEvent) => {
-    if (event.key === "Escape") {event.preventDefault(); onClose();}
-    if (event.key === "Tab") {
-      const controls = [...host.querySelectorAll<HTMLButtonElement>("button:not(:disabled)")];
-      const first = controls[0], last = controls.at(-1);
-      if (!host.contains(document.activeElement)) {event.preventDefault(); first?.focus();}
-      else if (event.shiftKey && document.activeElement === first) {event.preventDefault(); last?.focus();}
-      else if (!event.shiftKey && document.activeElement === last) {event.preventDefault(); first?.focus();}
-    }
-  };
-  document.addEventListener("keydown", keydown); close.focus();
   if (serverMode) void refresh();
   else content.replaceChildren(paragraph("请登录线上账号后使用扩容功能。本地模式不会增加云端空间。"));
-  return () => {active = false; controller.abort(); document.removeEventListener("keydown", keydown); if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();};
+  return () => {active = false; controller.abort(); clear(); panel.dispose();};
 }

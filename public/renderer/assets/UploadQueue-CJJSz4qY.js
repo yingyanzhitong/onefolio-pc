@@ -5481,6 +5481,10 @@ const _0 = {
                   cn("div", A0, [
                     Xn(Un(Hd), {
                       class: "w-4 ml-auto text-white",
+                      role: "button",
+                      "aria-label": "关闭上传列表",
+                      tabindex: 0,
+                      onKeydown: ($) => { if ($.key === "Enter" || $.key === " ") { $.preventDefault(); w("close"); } },
                       onClick: F[0] || (F[0] = ($) => w("close")),
                     }),
                   ]),
@@ -5688,6 +5692,12 @@ const _0 = {
                                                             ]),
                                                           },
                                                           [
+                                                            cn("progress", {
+                                                              class: "queue-file-progress",
+                                                              max: 100,
+                                                              value: typeof $.progress === "number" ? $.progress : 0,
+                                                              "aria-label": `${$.name || "图片"}上传进度`,
+                                                            }),
                                                             yr(
                                                               be(Pt($)) + " ",
                                                               1,
@@ -6028,7 +6038,7 @@ class z0 {
             onProgress: (Z) => {
               var In, Bn;
               ((Bn = (In = this.options).onProgress) == null ||
-                Bn.call(In, { name: w, progress: Math.floor(Z.percent * 100) }),
+                Bn.call(In, { name: w, progress: Math.floor(Z.percent * 100), originFile: s }),
                 (s.progress = Math.floor(Z.percent * 100)));
             },
             onFileFinish: (Z, In) => {

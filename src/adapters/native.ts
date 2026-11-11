@@ -1,17 +1,54 @@
 import {approvedServerMedia, logoutServer, serverMode} from './server';
 import {checkAppUpdate} from './updater';
-import { convertFileSrc, invoke, isTauri } from '@tauri-apps/api/core';
+import { Channel, convertFileSrc, invoke, isTauri } from '@tauri-apps/api/core';
 import { getCurrentWindow, LogicalSize } from '@tauri-apps/api/window';
 import { getCurrentWebview } from '@tauri-apps/api/webview';
 import { openUrl, revealItemInDir } from '@tauri-apps/plugin-opener';
 import { writeImage } from '@tauri-apps/plugin-clipboard-manager';
+import { browserFile, browserFileUrl, chooseBrowserFiles, chooseMatchingFolder, downloadBlob, readDroppedEntry, registerBrowserFile, transferMatchedFiles } from './browser-files';
+import { processBrowserImage, type ImageOptions } from './wasm-images';
+export { registerBrowserMedia } from './browser-files';
 
 type Listener = (event: unknown, ...args: any[]) => void;
 const listeners = new Map<string, Set<Listener>>();
-const browserFiles = new Map<string, File>();
-const browserUrls = new Map<string, string>();
+const browserThumbnails = new Map<string, Promise<string>>();
 export const native = isTauri();
-export function registerBrowserMedia(path: string, url: string) { browserUrls.set(path, url); }
+
+function nativeImageResult(result: ArrayBuffer | Record<string, any>) {
+  if (!(result instanceof ArrayBuffer)) return { ...result, buffer: new Uint8Array(result.buffer) };
+  if (result.byteLength < 4) throw new Error('图片处理结果不完整。');
+  const length = new DataView(result).getUint32(0, true);
+  if (length > result.byteLength - 4) throw new Error('图片处理元数据不完整。');
+  const metadata = JSON.parse(new TextDecoder().decode(new Uint8Array(result, 4, length)));
+  return { ...metadata, buffer: new Uint8Array(result, 4 + length) };
+}
+
+async function invokeNativeImage(command: string, args: Record<string, unknown>) {
+  const chunks: Uint8Array[] = [];
+  let received = 0;
+  let expected = 0;
+  let complete: (() => void) | undefined;
+  const channel = new Channel<ArrayBuffer>(bytes => {
+    chunks.push(new Uint8Array(bytes)); received += bytes.byteLength;
+    if (expected && received >= expected) complete?.();
+  });
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const response = await invoke<ArrayBuffer | Record<string, any>>(command, { ...args, onChunk: channel });
+    if (response instanceof ArrayBuffer || !('binaryBytes' in response)) return nativeImageResult(response);
+    expected = response.binaryBytes;
+    if (!Number.isSafeInteger(expected) || expected < 4 || expected > 512 * 1024 * 1024) throw new Error('图片传输大小无效。');
+    if (received < expected) await new Promise<void>((resolve, reject) => {
+      complete = resolve;
+      timer = setTimeout(() => reject(new Error('图片传输超时，请重试。')), 120000);
+    });
+    if (received !== expected) throw new Error('图片传输长度不一致。');
+    const bytes = new Uint8Array(expected);
+    let offset = 0;
+    for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+    return nativeImageResult(bytes.buffer);
+  } finally { clearTimeout(timer); channel.onmessage = () => {}; }
+}
 
 export function emit(channel: string, ...args: any[]) {
   for (const fn of listeners.get(channel) ?? []) fn({}, ...args);
@@ -19,7 +56,7 @@ export function emit(channel: string, ...args: any[]) {
 export function fileUrl(path: string): string {
   if (!path) return '';
   if (/^(blob:|data:|https?:|asset:|\/renderer\/|\/brand\/)/.test(path)) return path;
-  return native ? convertFileSrc(path.replace(/^file:\/\//, '')) : browserUrls.get(path) ?? '';
+  return native ? convertFileSrc(path.replace(/^file:\/\//, '')) : browserFileUrl(path);
 }
 export function notify(message: string) {
   window.dispatchEvent(new CustomEvent('yingji:notice', { detail: message }));
@@ -27,28 +64,12 @@ export function notify(message: string) {
 
 export async function chooseFiles(kind: 'images' | 'folder' | 'video' | 'watermark' | 'mixed' = 'images'): Promise<any> {
   if (native) return invoke('choose_files', { kind });
-  return new Promise(resolve => {
-    const input = document.createElement('input');
-    input.type = 'file'; input.multiple = !['watermark', 'video'].includes(kind);
-    input.accept = kind === 'video' ? 'video/*' : kind === 'watermark' ? 'image/png' : 'image/*';
-    if (kind === 'folder') input.webkitdirectory = true;
-    input.addEventListener('cancel', () => resolve(kind === 'video' || kind === 'watermark' ? null : []), { once: true });
-    input.onchange = () => {
-      const files = Array.from(input.files ?? []);
-      const result = files.map(file => {
-        const path = `browser/${crypto.randomUUID()}/${file.name}`;
-        browserFiles.set(path, file); browserUrls.set(path, URL.createObjectURL(file));
-        return { path, size: file.size, name: file.name };
-      });
-      resolve(kind === 'video' || kind === 'watermark' ? result[0] ?? null : result);
-    };
-    input.click();
-  });
+  return chooseBrowserFiles(kind);
 }
 
 export async function bytesFromSource(source: string): Promise<Uint8Array> {
-  source = browserUrls.get(source.split('?')[0]) ?? source;
-  if (browserFiles.has(source)) return new Uint8Array(await browserFiles.get(source)!.arrayBuffer());
+  if (!native && source.startsWith('browser/')) return new Uint8Array(await browserFile(source).arrayBuffer());
+  source = browserFileUrl(source.split('?')[0]) || source;
   if (!/^(data:|blob:|https?:|asset:|\/)/.test(source) && native) return new Uint8Array(await invoke<number[]>('read_selected_file', { path: source }));
   if (source.startsWith('/') && native && !source.startsWith('/renderer/') && !source.startsWith('/brand/')) return new Uint8Array(await invoke<number[]>('read_selected_file', { path: source }));
   const url = new URL(source, location.href);
@@ -62,19 +83,25 @@ export async function saveBytes(bytes: Uint8Array, defaultName: string) {
   if (native) {
     return invoke<boolean>('save_export_bytes', { defaultName, bytes: Array.from(bytes) });
   } else {
-    const url = URL.createObjectURL(new Blob([bytes as BlobPart]));
-    const link = document.createElement('a'); link.href = url; link.download = defaultName; link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    downloadBlob(new Blob([bytes as BlobPart]), defaultName);
   }
   return true;
 }
 
 async function browserImageInfo(path: string) {
-  const file = browserFiles.get(path);
-  if (!file) throw new Error('浏览器预览中的文件已失效，请重新导入。');
-  const bitmap = await createImageBitmap(file);
-  const result = { name: file.name, size: file.size, lastModified: file.lastModified, width: bitmap.width, height: bitmap.height, buffer: new Uint8Array(await file.arrayBuffer()), format: file.name.split('.').pop(), shootingTime: '' };
-  bitmap.close(); return result;
+  const file = browserFile(path);
+  const info = await processBrowserImage(file, { operation: 'info' });
+  return { ...info, name: file.name, lastModified: file.lastModified, buffer: new Uint8Array(await file.arrayBuffer()), format: file.name.split('.').pop()?.toLowerCase() };
+}
+
+async function browserThumbnail(path: string): Promise<string> {
+  let pending = browserThumbnails.get(path);
+  if (!pending) {
+    pending = processBrowserImage(async () => browserFile(path), { operation: 'thumbnail' }).then(result => URL.createObjectURL(new Blob([result.buffer! as BlobPart], { type: 'image/jpeg' })));
+    browserThumbnails.set(path, pending);
+    pending.catch(() => browserThumbnails.delete(path));
+  }
+  return pending;
 }
 
 async function nativeInvoke(channel: string, ...args: any[]): Promise<any> {
@@ -110,52 +137,48 @@ async function nativeInvoke(channel: string, ...args: any[]): Promise<any> {
     case 'open-watermark-dialog': return chooseFiles('watermark');
     case 'open-folder-dialog': return chooseFiles('folder');
     case 'open-file-or-folder-dialog': return chooseFiles('mixed');
-    case 'read-drag-folder': return native ? invoke('scan_selected_paths', { paths: Array.isArray(args[0]) ? args[0] : [args[0]] }) : browserFiles.has(args[0]) ? [{ path: args[0], size: browserFiles.get(args[0])!.size }] : [];
+    case 'read-drag-folder': {
+      const paths: string[] = Array.isArray(args[0]) ? args[0] : [args[0]];
+      if (native) return invoke('scan_selected_paths', { paths });
+      return paths.filter(path => path?.startsWith('browser/')).map(path => {
+        const file = browserFile(path);
+        return { path, name: file.name, size: file.size };
+      });
+    }
     case 'read-file-buffer': return bytesFromSource(args[0]);
     case 'get-image-info': {
       if (!native) return browserImageInfo(args[0]);
-      const result = await invoke<any>('image_info', { path: args[0], includeBuffer: true });
-      return { ...result, buffer: new Uint8Array(result.buffer) };
+      return invokeNativeImage('image_info', { path: args[0], includeBuffer: true });
     }
-    case 'generate-thumbnail': return native ? invoke('create_thumbnail', { path: args[0] }) : fileUrl(args[0]);
+    case 'generate-thumbnail': return native ? invoke('create_thumbnail', { path: args[0] }) : browserThumbnail(args[0]);
     case 'cancel-all-thumbnails': return;
     case 'compress-image': case 'compress-image-to-size': {
       if (native) {
-        const result = await invoke<any>('compress_image', channel === 'compress-image'
+        return invokeNativeImage('compress_image', channel === 'compress-image'
           ? { path: args[0], targetMb: null, fixedWidth: Number(args[1] ?? 2000), quality: Number(args[2] ?? 90) }
           : { path: args[0], targetMb: Number(args[1] ?? 30), fixedWidth: null, quality: null });
-        return { ...result, buffer: new Uint8Array(result.buffer) };
       }
-      const info = await browserImageInfo(args[0]);
-      const target = (channel === 'compress-image' ? 30 : Number(args[1] ?? 30)) * 1024 * 1024;
-      const image = await createImageBitmap(browserFiles.get(args[0])!);
-      const ratio = channel === 'compress-image' ? Math.min(1, Number(args[1] ?? 2000) / Math.min(image.width, image.height)) : 1;
-      const canvas = document.createElement('canvas'); canvas.width = Math.round(image.width * ratio); canvas.height = Math.round(image.height * ratio);
-      canvas.getContext('2d')!.drawImage(image, 0, 0, canvas.width, canvas.height); image.close();
-      let blob: Blob | null = null;
-      for (let q = .95; q >= .3; q -= .1) { blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', q)); if (blob && blob.size <= target) break; }
-      if (!blob || blob.size > target) throw new Error('图片无法压缩到指定大小，请提高目标大小。');
-      return { ...info, width: canvas.width, height: canvas.height, size: blob.size, buffer: new Uint8Array(await blob.arrayBuffer()), format: 'jpeg', compressed: true };
+      const file = browserFile(args[0]);
+      const options: ImageOptions = channel === 'compress-image'
+        ? { operation: 'resize', short_side: Number(args[1] ?? 2000), quality: Number(args[2] ?? 90) }
+        : { operation: 'compress', target_mb: Number(args[1] ?? 30) };
+      const result = await processBrowserImage(file, options);
+      const name = result.compressed ? file.name.replace(/\.[^.]+$/, '') + '.jpg' : file.name;
+      return { ...result, name, lastModified: file.lastModified, compressed: true };
     }
     case 'compress-buffer-image': {
       const bytes = args[0] instanceof Uint8Array ? args[0] : new Uint8Array(args[0].data ?? args[0]);
       if (native) {
-        const result = await invoke<any>('compress_buffer', { bytes: Array.from(bytes), name: args[1], fixedWidth: Number(args[2] ?? 2000), quality: Number(args[3] ?? 90) });
-        return { ...result, buffer: new Uint8Array(result.buffer) };
+        return invokeNativeImage('compress_buffer', { bytes: Array.from(bytes), name: args[1], fixedWidth: Number(args[2] ?? 2000), quality: Number(args[3] ?? 90) });
       }
-      const image = await createImageBitmap(new Blob([bytes as BlobPart]));
-      const ratio = Math.min(1, Number(args[2] ?? 2000) / Math.min(image.width, image.height));
-      const canvas = document.createElement('canvas'); canvas.width = Math.round(image.width * ratio); canvas.height = Math.round(image.height * ratio);
-      canvas.getContext('2d')!.drawImage(image, 0, 0, canvas.width, canvas.height); image.close();
-      const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', Number(args[3] ?? 90) / 100));
-      if (!blob) throw new Error('图片处理失败。');
-      return { name: args[1], width: canvas.width, height: canvas.height, size: blob.size, buffer: new Uint8Array(await blob.arrayBuffer()), format: 'jpeg', shootingTime: '' };
+      const result = await processBrowserImage(new Blob([bytes as BlobPart]), { operation: 'resize', short_side: Number(args[2] ?? 2000), quality: Number(args[3] ?? 90) });
+      return { ...result, name: args[1] };
     }
     case 'get-exif-from-urls':
       return Promise.all((args[0] as string[]).map(async url => {
         try {
           const path = /^(asset:|http:\/\/asset\.localhost)/.test(url) ? decodeURIComponent(new URL(url).pathname) : url;
-          const exifData = native ? await invoke('image_info', { path, includeBuffer: false }) : {};
+          const exifData = native ? await invoke('image_info', { path, includeBuffer: false, onChunk: new Channel<ArrayBuffer>() }) : await processBrowserImage(async () => new Blob([await bytesFromSource(path) as BlobPart]), { operation: 'info' });
           return { url, exifData, success: true };
         } catch (error) { return { url, exifData: {}, success: false, error: String(error) }; }
       }));
@@ -165,9 +188,9 @@ async function nativeInvoke(channel: string, ...args: any[]): Promise<any> {
     case 'copyImageToClipboard':
       if (native) { await writeImage(await bytesFromSource(args[0])); return 'success'; }
       await navigator.clipboard.write([new ClipboardItem({ 'image/png': new Blob([await bytesFromSource(args[0]) as BlobPart], { type: 'image/png' }) })]); return 'success';
-    case 'open-folder': return native ? invoke('choose_matching_folder') : { success: false, message: '文件夹匹配请在桌面客户端中使用。' };
+    case 'open-folder': return native ? invoke('choose_matching_folder') : chooseMatchingFolder();
     case 'copy-or-move-files': {
-      if (!native) throw new Error('文件匹配与复制/移动请在桌面客户端中使用。');
+      if (!native) return transferMatchedFiles(args[0]);
       return invoke('transfer_matched_files', args[0]);
     }
     case 'prepare-image-for-drag': return null;
@@ -193,6 +216,7 @@ async function nativeInvoke(channel: string, ...args: any[]): Promise<any> {
 }
 
 export function installNativeBridge() {
+  document.documentElement.dataset.runtime = native ? 'desktop' : 'browser';
   window.__YINGJI_FILE_URL__ = fileUrl;
   window.ipcRenderer = {
     on(channel: string, listener: Listener) { if (!listeners.has(channel)) listeners.set(channel, new Set()); listeners.get(channel)!.add(listener); },
@@ -246,27 +270,28 @@ export function installNativeBridge() {
     });
   } else {
     document.addEventListener('drop', event => {
+      const entries = Array.from(event.dataTransfer?.items ?? []).map(item => item.webkitGetAsEntry?.());
+      if (entries.some(entry => entry?.isDirectory)) {
+        event.preventDefault(); event.stopImmediatePropagation();
+        const target = event.target;
+        void (async () => {
+          const files: File[] = [];
+          for (const entry of entries) if (entry) files.push(...await readDroppedEntry(entry));
+          const transfer = new DataTransfer();
+          for (const file of files) {
+            const { path } = registerBrowserFile(file);
+            Object.defineProperty(file, 'path', { value: path });
+            transfer.items.add(file);
+          }
+          target?.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: transfer, clientX: event.clientX, clientY: event.clientY }));
+        })().catch(error => notify(`拖入文件夹失败：${error}`));
+        return;
+      }
       for (const file of Array.from(event.dataTransfer?.files ?? [])) {
         if ((file as any).path) continue;
-        const path = `browser/${crypto.randomUUID()}/${file.name}`;
-        browserFiles.set(path, file); browserUrls.set(path, URL.createObjectURL(file));
+        const { path } = registerBrowserFile(file);
         Object.defineProperty(file, 'path', { value: path });
       }
     }, true);
   }
-}
-
-export async function chooseJson(): Promise<any | null> {
-  if (native) {
-    const text = await invoke<string | null>('choose_workspace_import');
-    return text ? JSON.parse(text) : null;
-  }
-  return new Promise((resolve, reject) => {
-    const input = document.createElement('input'); input.type = 'file'; input.accept = 'application/json';
-    input.oncancel = () => resolve(null);
-    input.onchange = async () => {
-      try { const file = input.files?.[0]; resolve(file ? JSON.parse(await file.text()) : null); }
-      catch { reject(new Error('工作区 JSON 无法解析，请检查文件格式。')); }
-    }; input.click();
-  });
 }

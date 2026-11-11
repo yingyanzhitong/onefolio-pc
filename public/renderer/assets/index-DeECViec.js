@@ -11900,7 +11900,7 @@ const Ha =
                                             src: R.active
                                               ? R.lightIcon
                                               : R.greyIcon,
-                                            class: "h-4 w-4 cursor-pointer",
+                                            class: "homepage-social-icon h-4 w-4 cursor-pointer",
                                             alt: "",
                                             onClick: m,
                                           },
@@ -11938,32 +11938,12 @@ const Ha =
                         ]),
                       ]),
                       l("div", rb, [
-                        l("div", cb, [
-                          (v(),
-                          y(
-                            ol,
-                            null,
-                            dl(B, (R) =>
-                              l(
-                                "div",
-                                {
-                                  key: R.key,
-                                  class: Al([
-                                    "flex h-[46px] min-w-[148px] cursor-pointer items-center justify-center rounded-t-[10px] px-6 text-[15px] transition-colors",
-                                    S.value === R.key
-                                      ? "bg-[#272729] font-medium text-white"
-                                      : "text-[#808080] hover:text-white",
-                                  ]),
-                                  onClick: (n) => (S.value = R.key),
-                                },
-                                al(R.label),
-                                11,
-                                db,
-                              ),
-                            ),
-                            64,
-                          )),
-                        ]),
+                        w(window.__ONEFOLIO_UI__.ChoiceBar, {
+                          class: "homepage-choice-bar", label: "主页配置",
+                          modelValue: S.value,
+                          options: B.map(item => ({label: item.label, value: item.key})),
+                          onChange: value => {S.value = value;},
+                        }, null, 8, ["modelValue"]),
                         l(
                           "div",
                           {

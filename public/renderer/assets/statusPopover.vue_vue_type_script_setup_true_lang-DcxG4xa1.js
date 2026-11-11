@@ -911,44 +911,7 @@ const Mt =
                                     },
                                   )),
                               s("div", Qt, [
-                                s("div", Yt, [
-                                  s(
-                                    "span",
-                                    {
-                                      class: te({ current: t(R) === 0 }),
-                                      onClick: e[2] || (e[2] = (r) => ee(0)),
-                                    },
-                                    "选片设置",
-                                    2,
-                                  ),
-                                  s(
-                                    "span",
-                                    {
-                                      class: te({ current: t(R) === 1 }),
-                                      onClick: e[3] || (e[3] = (r) => ee(1)),
-                                    },
-                                    "下载设置",
-                                    2,
-                                  ),
-                                  s(
-                                    "span",
-                                    {
-                                      class: te({ current: t(R) === 3 }),
-                                      onClick: e[4] || (e[4] = (r) => ee(3)),
-                                    },
-                                    "备注标签",
-                                    2,
-                                  ),
-                                  s(
-                                    "span",
-                                    {
-                                      class: te({ current: t(R) === 2 }),
-                                      onClick: e[5] || (e[5] = (r) => ee(2)),
-                                    },
-                                    "版权保护",
-                                    2,
-                                  ),
-                                ]),
+                                 i(window.__ONEFOLIO_UI__.ChoiceBar, {label: "配置分类", modelValue: t(R), options: [{label: "选片设置", value: 0}, {label: "下载设置", value: 1}, {label: "备注标签", value: 3}, {label: "版权保护", value: 2}], onChange: ee}, null, 8, ["modelValue"]),
                                 le(
                                   s(
                                     "div",

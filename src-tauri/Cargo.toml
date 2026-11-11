@@ -1,6 +1,6 @@
 [package]
 name = "onefolio-pc"
-version = "0.1.1"
+version = "0.1.6"
 description = "片刻留光桌面影像工作区"
 edition = "2021"
 
@@ -21,7 +21,7 @@ serde_json = "1"
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "tiff", "bmp", "gif"] }
 base64 = "0.22"
 walkdir = "2"
-kamadak-exif = "0.6"
+onefolio-image-core = { path = "../crates/image-core" }
 tauri-plugin-updater = "2"
 tauri-plugin-process = "2"
 
