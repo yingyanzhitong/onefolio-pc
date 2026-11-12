@@ -1,0 +1,37 @@
+src/ui/element-system.css
+  s_ef33bce7565949::t_e352a371fcea8a 447-449
+package.json
+  s_ef33bce7565949::t_b5936a20e0936d 4
+tests/upload-compression.test.ts
+  s_ef33bce7565949::t_12af3171e8b8f7 97,99-101
+src-tauri/Cargo.toml
+  s_ef33bce7565949::t_b5936a20e0936d 3
+public/renderer/assets/newWorks-BOyF2wPX.js
+  s_ef33bce7565949::t_12af3171e8b8f7 4541,5264,5500
+  s_ef33bce7565949::t_e352a371fcea8a 4750,4769-4775,5827-5839,8184-8186,8189-8190
+CHANGELOG.md
+  s_ef33bce7565949::t_b5936a20e0936d 1-6
+package-lock.json
+  s_ef33bce7565949::t_3436f21b6e9e81 3,9
+src-tauri/Cargo.lock
+  s_ef33bce7565949::t_b4950f88896afa 2668
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b2889095900d3d6cb9d96c19bbd3a601159d4845",
+  "prompts": {},
+  "logical_commit_id": "b2889095900d3d6cb9d96c19bbd3a601159d4845",
+  "sessions": {
+    "s_ef33bce7565949": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c455-617d-7cb3-aedd-be98ee01c235",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "masongzhi <angel001ma@gmail.com>",
+      "total_additions": 43493,
+      "total_deletions": 4029
+    }
+  }
+}
