@@ -94,8 +94,9 @@ test('确认上传时为每张图片记录本批选择，后续切换不影响�
   assert.equal(Object.hasOwn(file, 'compress'), false);
 });
 
-test('作品图片大小校验与后端 30 MB 限制保持一致', () => {
+test('作品图片允许恰好 100 MB，超过 1 字节即拒绝', () => {
   const tooLarge = vm.runInNewContext(initializer('Rt', initializer('di')).getText(source));
-  assert.equal(tooLarge(30_720_000), false);
-  assert.equal(tooLarge(30_720_001), true);
+  assert.equal(tooLarge(30_720_001), false);
+  assert.equal(tooLarge(100 * 1024 * 1024), false);
+  assert.equal(tooLarge(100 * 1024 * 1024 + 1), true);
 });
