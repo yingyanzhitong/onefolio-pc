@@ -150,6 +150,7 @@ import { l as El } from "./vue-draggable-plus-BfExMZG1.js";
 } from "./clipboard-BZbhJHaV.js";
 import { _ as Bl } from "./pic-del-Cy9CBxfk.js";
 import { a as $l, d as Ul } from "./delete-from-cos-B40PtnLp.js";
+import { E as ScheduleSwitch } from "./el-switch-CzX65GcR.js";
 const Fl = [
     "year",
     "years",
@@ -7337,7 +7338,6 @@ const Xo = ya(Go),
                 visible: a.visible,
                 "class-name": "w-[400px]",
                 onClose: x[3] || (x[3] = (v) => f("close")),
-                zIndex: 2004,
               },
               {
                 title: E(() => [
@@ -7375,7 +7375,7 @@ const Xo = ya(Go),
                                     "onUpdate:modelValue":
                                       x[0] ||
                                       (x[0] = (v) => (A.value.name = v)),
-                                    maxlength: "12",
+                                    maxlength: "8",
                                   },
                                   null,
                                   8,
@@ -7475,11 +7475,11 @@ const Xo = ya(Go),
             }));
         },
         x = async (u) => {
-          await zt.confirm({
+          const confirmed = await zt.confirm({
             title: "删除类型",
             message: "是否删除该类型？",
-            zIndex: 2003,
-          });
+          }).catch(() => false);
+          if (!confirmed) return;
           try {
             (await nl({ id: u.id }),
               (r.confirmDialog = !1),
@@ -7539,7 +7539,6 @@ const Xo = ya(Go),
                     visible: a.visible,
                     "class-name": "w-[572px]",
                     onClose: c[7] || (c[7] = (y) => s("close")),
-                    "z-index": 2002,
                   },
                   {
                     title: E(() => [
@@ -7931,7 +7930,6 @@ const Xo = ya(Go),
                 visible: a.visible,
                 "class-name": "w-[378px]",
                 onClose: y[5] || (y[5] = (z) => f("close")),
-                "z-index": 2002,
               },
               {
                 title: E(() => [
@@ -10838,6 +10836,14 @@ const Xo = ya(Go),
     },
   }),
   lu = Vt(Ni, [["__scopeId", "data-v-021a4fa8"]]);
+const scheduleComponents = window.__ONEFOLIO_UI__.createScheduleComponents({
+  ref: j, computed: B, useStore: Ca, useUserStore: wa, permissions: Aa,
+  Input: it, Form: Ga, FormItem: qa, Select: Al, Option: Cl,
+  DatePicker: Xo, TimePicker: hs, Switch: ScheduleSwitch,
+  Image: an, TypeManager: yr, CustomerPicker: Er,
+});
+Object.assign(di, scheduleComponents.Editor);
+Object.assign(Ni, scheduleComponents.Detail);
 export {
   Ot as D,
   hs as E,

@@ -1,0 +1,158 @@
+#app-shell .schedule-dialog .app-modal-body {
+  max-height: min(76vh, 820px);
+  overflow-y: auto;
+}
+#app-shell .schedule-form-section + .schedule-form-section {
+  border-top: 1px solid var(--app-border);
+  margin-top: 24px;
+  padding-top: 24px;
+}
+#app-shell .schedule-form-section h3 {
+  margin: 0 0 16px;
+  color: var(--app-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+#app-shell .schedule-form .app-choice-bar {
+  margin: 0;
+}
+#app-shell .schedule-form-grid,
+#app-shell .schedule-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 20px;
+}
+#app-shell .schedule-form .el-select,
+#app-shell .schedule-form .el-date-editor {
+  width: 100%;
+}
+#app-shell .schedule-contact-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 1.3fr auto;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+#app-shell .schedule-muted,
+#app-shell .schedule-detail-entry dt {
+  color: var(--app-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+#app-shell .schedule-muted {
+  margin: 8px 0 0;
+}
+#app-shell .schedule-dialog-footer,
+#app-shell .schedule-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+#app-shell .schedule-dialog-footer {
+  padding-top: 20px;
+  border-top: 1px solid var(--app-border);
+}
+#app-shell .schedule-dialog-footer .el-button,
+#app-shell .schedule-detail-actions .el-button {
+  margin-left: 0;
+}
+#app-shell .schedule-form-error {
+  color: var(--el-color-danger, #c0342e);
+  margin: 16px 0 0;
+}
+#app-shell .schedule-detail-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+#app-shell .schedule-status {
+  display: inline-flex;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: var(--app-accent-subtle);
+  color: var(--app-accent-text);
+  font-size: 12px;
+}
+#app-shell .schedule-status-reserved {
+  color: #a36a12;
+  background: #b7791f1a;
+}
+#app-shell .schedule-status-blocked {
+  color: var(--app-muted);
+  background: var(--app-subtle);
+}
+#app-shell .schedule-detail-entry {
+  min-width: 0;
+  margin-bottom: 20px;
+}
+#app-shell .schedule-detail-entry dd {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--app-text);
+}
+#app-shell .schedule-card-meta {
+  margin-top: 8px;
+  color: var(--app-muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+#app-shell .schedule-calendar-row {
+  line-height: 16px;
+}
+#app-shell .schedule-calendar-customer {
+  flex: 1;
+  min-width: 0;
+  padding-right: 4px;
+}
+#app-shell .schedule-calendar-title {
+  flex: 1;
+  min-width: 0;
+}
+#app-shell .schedule-calendar-time {
+  width: 36px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+#app-shell .left-bar {
+  background: var(--app-panel) !important;
+  color: var(--app-text);
+  border-radius: 6px;
+}
+#app-shell .left-bar:hover {
+  background: var(--app-subtle) !important;
+}
+#app-shell .schedule-detail-remark {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#app-shell .schedule-remark-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+#app-shell .schedule-remark-image {
+  width: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#app-shell .schedule-remark-image .el-image {
+  width: 88px;
+  height: 88px;
+  border: 1px solid var(--app-border);
+  border-radius: 6px;
+}
+@media (max-width: 600px) {
+  #app-shell .schedule-form-grid,
+  #app-shell .schedule-detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #app-shell .schedule-contact-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}

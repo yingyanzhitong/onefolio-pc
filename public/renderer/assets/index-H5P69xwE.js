@@ -29660,7 +29660,7 @@ const jB = L({
                                 ref_key: "inputSchedultRef",
                                 ref: y,
                                 class: "search",
-                                placeholder: "搜索档期名称、手机号",
+                                placeholder: "搜索联系人、公司、地点或备注",
                                 "prefix-icon": A(Vs),
                                 onKeydown: go($, ["enter"]),
                               },
@@ -32216,26 +32216,11 @@ const WN = (e, t) => {
     return `${t[n.getDay()]}`;
   },
   bU = (e) => {
-    if (e.status === 1) return "#555555";
-    if (!e.paidAmount && e.isSettle === 0) return "#F4A738";
-    if (e.paidAmount && e.isSettle === 0) return "#4099FF";
-    if (e.isSettle === 1) return "#9AD122";
+    return window.__ONEFOLIO_SCHEDULE__.scheduleStatus(e).color;
   },
   wU = (e) => {
-    if (e.status === 0)
-      return {
-        text: "待服务",
-        bgColor: "#FF963A",
-        textColor: "#111111",
-        type: "pending",
-      };
-    if (e.status === 1)
-      return {
-        text: "已完成",
-        bgColor: "#555555",
-        textColor: "#111111",
-        type: "completed",
-      };
+    const status = window.__ONEFOLIO_SCHEDULE__.scheduleStatus(e);
+    return {text: status.label, bgColor: status.color, textColor: "#ffffff", type: status.value};
   },
   AU = (e) => {
     const t = new Date(e),

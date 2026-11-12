@@ -444,6 +444,25 @@ html[data-theme='light'] #app-shell .app-modal-mask {
 #app-shell .app-choice-bar .el-button {
   min-width: 96px;
 }
+#app-shell .upload-compression-choice .app-choice-bar {
+  display: flex;
+  margin-bottom: 12px;
+}
+#app-shell .upload-compression-choice .el-button {
+  flex: 1;
+  min-width: 0;
+}
+#app-shell .upload-compression-label {
+  margin-bottom: 12px;
+  font-weight: 500;
+  color: var(--el-text-color-primary);
+}
+#app-shell .upload-compression-hint {
+  margin: 0;
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
 #app-shell #app .homepage-choice-bar {
   margin: 0 0 16px;
   align-self: flex-start;
