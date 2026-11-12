@@ -1,6 +1,6 @@
 [package]
 name = "onefolio-pc"
-version = "0.1.7"
+version = "0.1.8"
 description = "片刻留光桌面影像工作区"
 edition = "2021"
 

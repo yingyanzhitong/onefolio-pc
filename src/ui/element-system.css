@@ -444,6 +444,9 @@ html[data-theme='light'] #app-shell .app-modal-mask {
 #app-shell .app-choice-bar .el-button {
   min-width: 96px;
 }
+#app-shell #app .work-upload-toolbar {
+  flex-wrap: wrap;
+}
 #app-shell .upload-compression-choice .app-choice-bar {
   display: flex;
   margin-bottom: 12px;
