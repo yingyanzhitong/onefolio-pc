@@ -444,12 +444,16 @@ const ne = {
         i && s.phone && e.push(`电话: ${s.phone}`),
         i && s.wechatNumber && e.push(`微信: ${s.wechatNumber}`));
     return (
+      e.push(`档期状态 ${window.__ONEFOLIO_SCHEDULE__.scheduleStatus(s).label}`),
+      e.push(`时段 ${window.__ONEFOLIO_SCHEDULE__.scheduleTime(s)}`),
+      s.company && e.push(`公司 ${s.company}`),
+      (s.contacts || []).forEach((contact) => e.push([contact.role, contact.name, i && contact.phone].filter(Boolean).join(" "))),
       e.length > 0 && e.push(""),
       e.push(`服务时间: ${se(s.startTime) || "无"}`),
       e.push(`服务套餐: ${s.servicePackageName || "无"}`),
       e.push(`服务价格: ￥${s.amount || "0.00"}`),
-      e.push(`已付金额: ￥${s.paidAmount || "0.00"}`),
-      e.push(`未付金额: ￥${s.unpaidAmount || "0.00"}`),
+      e.push(`已付金额: ￥${(s.isSettle ? s.amount : s.paidAmount) || "0.00"}`),
+      e.push(`未付金额: ￥${(s.isSettle ? 0 : s.unpaidAmount) || "0.00"}`),
       s.typeName && e.push(`档期类型: ${s.typeName}`),
       e.push(`服务地点: ${s.servicePlace || "无"}`),
       e.push(`备注: ${s.remark || "无"}`),

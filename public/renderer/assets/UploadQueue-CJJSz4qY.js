@@ -6027,6 +6027,7 @@ class z0 {
             Region: A.region,
             Key: A.Key,
             Body: I,
+            purpose: A.purpose,
             onTaskReady: (Z) => {
               ((s.taskId = Z),
                 (s.toCosName = w),

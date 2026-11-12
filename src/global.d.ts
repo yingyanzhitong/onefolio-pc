@@ -4,6 +4,7 @@ declare global {
   interface Window {
     __ONEFOLIO_INSTALL_UI__: typeof import("./ui/element-system").installElementSystem;
     __ONEFOLIO_UI__: import("./ui/element-system").ElementSystem;
+    __ONEFOLIO_SCHEDULE__: typeof import('./domain/schedule');
     __ONEFOLIO_THEME_MOUNT__: typeof import("./theme").mountThemeSwitch;
     __ONEFOLIO_BACK__: () => void;
     __ONEFOLIO_NAVIGATION__: typeof import("./shell").installNavigation;

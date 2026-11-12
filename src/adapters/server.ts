@@ -209,7 +209,10 @@ export function installServerMedia() {
         const reserve = await serverRequest("/v1/me/uploads", {
           method: "POST",
           signal,
-          data: { name, mime, size: blob.size, requestKey: id },
+          data: {
+            name, mime, size: blob.size, requestKey: id,
+            ...(options.purpose ? { purpose: options.purpose } : {}),
+          },
         });
         let complete = reserve;
         if (reserve.status !== "complete") {

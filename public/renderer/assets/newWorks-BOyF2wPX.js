@@ -4198,7 +4198,6 @@ const Ma = { class: "bg-[#fff]" },
   Dn = { class: "image-stacked" },
   Rn = { class: "file-stats" },
   Nn = { class: "item" },
-  Fn = { class: "tips-item" },
   Tn = { class: "footer-style" },
   Bn = Ae({
     __name: "uploadPreview",
@@ -4213,7 +4212,7 @@ const Ma = { class: "bg-[#fff]" },
         D = U([]),
         R = h,
         A = U(""),
-        v = U(`${Vl}px`),
+        uploadMode = U("compressed"),
         P = Je();
       gl().then((y) => (A.value = y));
       const H = (y) => {
@@ -4307,7 +4306,10 @@ const Ma = { class: "bg-[#fff]" },
                 },
               );
             }),
-            R("fileUpload", f),
+            R("fileUpload", f.map((file) => ({
+                ...file,
+                compress: uploadMode.value === "compressed",
+              }))),
             window.ipcRenderer.send("cancel-all-thumbnails"));
         },
         M = () => {
@@ -4352,8 +4354,6 @@ const Ma = { class: "bg-[#fff]" },
             q = Ht,
             Q = Ol,
             g = hl,
-            z = vl,
-            x = fl,
             b = nt,
             V = Wl;
           return (
@@ -4524,45 +4524,24 @@ const Ma = { class: "bg-[#fff]" },
                             null,
                             -1,
                           )),
-                        n("div", Fn, [
-                          f[6] || (f[6] = re("照片尺寸 ", -1)),
-                          _(
-                            z,
-                            {
-                              content: `照片上传后短边将压缩至${v.value}`,
-                              placement: "top",
-                            },
-                            {
-                              default: L(() => [
-                                ...(f[5] ||
-                                  (f[5] = [
-                                    n(
-                                      "img",
-                                      { class: "item-icon", src: Ul },
-                                      null,
-                                      -1,
-                                    ),
-                                  ])),
-                              ]),
-                              _: 1,
-                            },
-                            8,
-                            ["content"],
+                        n("div", { class: "upload-compression-choice" }, [
+                          n("div", { class: "upload-compression-label" }, "上传方式"),
+                          _(window.__ONEFOLIO_UI__.ChoiceBar, {
+                            modelValue: uploadMode.value,
+                            "onUpdate:modelValue": (mode) => (uploadMode.value = mode),
+                            label: "图片上传方式",
+                            options: [
+                              { label: "压缩上传", value: "compressed" },
+                              { label: "原图上传", value: "original" },
+                            ],
+                          }, null, 8, ["modelValue"]),
+                          n("p", { class: "upload-compression-hint" },
+                            uploadMode.value === "compressed"
+                              ? `短边最多 ${Vl} px，JPEG 质量 90%`
+                              : "保留原始文件，支持 JPG、PNG、WebP，单张不超过 30 MB",
+                            1,
                           ),
                         ]),
-                        _(
-                          x,
-                          {
-                            modelValue: v.value,
-                            "onUpdate:modelValue":
-                              f[0] || (f[0] = (I) => (v.value = I)),
-                            class: "reset-el-style",
-                            readonly: "",
-                          },
-                          null,
-                          8,
-                          ["modelValue"],
-                        ),
                         n("div", Tn, [
                           _(
                             b,
@@ -5277,7 +5256,7 @@ const Ma = { class: "bg-[#fff]" },
               ));
           }
         },
-        Rt = (e) => e > 31457280,
+        Rt = (e) => e > 30_720_000,
         wt = [
           ".jpg",
           ".jpeg",
@@ -5506,7 +5485,7 @@ const Ma = { class: "bg-[#fff]" },
               (e.width = a.width),
               (e.height = a.height),
               (e.aspectRatio = a.width && a.height ? a.width / a.height : 1));
-            const s = Me(e.name);
+            const s = Me(a.name || e.name);
             if (u) {
               (J.value++, (e.isLoading = !1), (e.error = !0), (e.isCover = 0));
               const T = x.value.find((j) => !j.error && !j.type);
@@ -5525,6 +5504,7 @@ const Ma = { class: "bg-[#fff]" },
                   size: ro(a.size),
                   isBig: u,
                   file: a,
+                  purpose: "work-image",
                   Key: `/${O.userInfo.id}/${Ke.opusPic}/${s}`,
                 },
                 e,
@@ -5555,8 +5535,26 @@ const Ma = { class: "bg-[#fff]" },
             );
           }
         },
-        xt = async (e) =>
-          await window.ipcRenderer.invoke("compress-image", e.file, Vl, 90),
+        xt = async (e) => {
+          if (e.compress !== false) {
+            const image = await window.ipcRenderer.invoke("compress-image", e.file, Vl, 90);
+            return {
+              ...image,
+              name: e.name.replace(/\.[^.]+$/, "") + ".jpg",
+              type: "image/jpeg",
+            };
+          }
+          const extension = e.name.split(".").pop().toLowerCase();
+          const type = {
+            jpg: "image/jpeg",
+            jpeg: "image/jpeg",
+            png: "image/png",
+            webp: "image/webp",
+          }[extension];
+          if (!type) throw new Error("原图上传支持 JPG、PNG、WebP，请切换压缩上传。");
+          const image = await window.ipcRenderer.invoke("get-image-info", e.file);
+          return { ...image, name: e.name, type };
+        },
         Ut = async (e) => {
           const t = x.value.filter((u) => !u.type),
             l = Array.isArray(t) && e.newIndex != null ? t[e.newIndex] : null;

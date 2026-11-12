@@ -1,3 +1,6 @@
+import {createScheduleComponents} from './schedule';
+import './schedule.css';
+
 interface NavigationItem {
   name: string;
   path: string;
@@ -377,6 +380,11 @@ export function installElementSystem(runtime: ElementRuntime) {
     Dialog,
     Navigation,
     ChoiceBar,
+    createScheduleComponents(components: Record<string, any>) {
+      return createScheduleComponents({...runtime, ...components, Dialog, ChoiceBar,
+        confirm: (options: Record<string, any>) => window.__ONEFOLIO_UI__.confirm(options),
+      });
+    },
     message(message: string) {
       return runtime.Message({
         message,

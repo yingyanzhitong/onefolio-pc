@@ -6,6 +6,7 @@ import ts from 'typescript';
 
 function setup() {
   const requests: any[] = [];
+  const reservations: any[] = [];
   const confirmations: ((value: Response) => void)[] = [];
   let nextId = 0;
   class UploadRequest {
@@ -16,7 +17,8 @@ function setup() {
     onabort: any;
     aborted = false;
     open() {}
-    send() {requests.push(this);}
+    body: FormData | undefined;
+    send(body: FormData) {this.body = body; requests.push(this);}
     abort() {this.aborted = true; this.onabort?.();}
   }
   const source = readFileSync(new URL('../src/adapters/server.ts',import.meta.url),'utf8').replaceAll('import.meta.env','({})');
@@ -29,12 +31,14 @@ function setup() {
     CustomEvent:class {},
     localStorage:{getItem:(key:string)=>key==='LOGIN_TOKEN'?'a'.repeat(64):null},
     require:(name:string)=>name==='../id'?{randomId:()=>String(++nextId)}:{installSizedImages() {}},
-    fetch:async(url:string)=>url.endsWith('/complete')
-      ?new Promise<Response>(resolve=>confirmations.push(resolve))
-      :Response.json({id:'reserved-'+nextId,status:'reserved',upload:{url:'http://upload.test',formData:{key:'file'}}}),
+    fetch:async(url:string, options:any)=>{
+      if (url.endsWith('/complete')) return new Promise<Response>(resolve=>confirmations.push(resolve));
+      reservations.push(JSON.parse(options.body));
+      return Response.json({id:'reserved-'+nextId,status:'reserved',upload:{url:'http://upload.test',formData:{key:'file'}}});
+    },
   });
   exports.installServerMedia();
-  return {requests,confirmations,store:new window.__YINGJI_COS__()};
+  return {requests,reservations,confirmations,store:new window.__YINGJI_COS__()};
 }
 async function waitFor(predicate:()=>boolean) {
   for(let index=0;index<50;index++) {
@@ -43,6 +47,22 @@ async function waitFor(predicate:()=>boolean) {
   }
   assert.fail('上传事件未发生');
 }
+test('作品原图传递专用大小限制用途，上传正文保持原始字节和格式',async()=>{
+  const {store,requests,reservations,confirmations}=setup();
+  const bytes = new Uint8Array([137,80,78,71,13,10]);
+  const upload = store.uploadFile({Body:new Blob([bytes],{type:'image/png'}),Key:'original.png',purpose:'work-image'});
+  await waitFor(()=>requests.length===1);
+  assert.equal(reservations[0].purpose,'work-image');
+  assert.equal(reservations[0].mime,'image/png');
+  assert.equal(reservations[0].size,bytes.length);
+  const file = requests[0].body.get('file') as File;
+  assert.equal(file.name,'original.png');
+  assert.deepEqual(new Uint8Array(await file.arrayBuffer()),bytes);
+  requests[0].onload();
+  await waitFor(()=>confirmations.length===1);
+  confirmations[0](Response.json({url:'https://media.test/original.png'}));
+  await upload;
+});
 test('每张图片独立报告中间进度，后端确认前最多99%，确认成功才100%',async()=>{
   const {store,requests,confirmations}=setup();
   const first:number[]=[],second:number[]=[];

@@ -1,4 +1,5 @@
 import { Repository, type Row } from './repository';
+import {filterSchedules, scheduleTotals} from '../domain/schedule';
 
 export type RequestOptions = { data?: Row | Row[]; params?: Row; method?: string };
 export type ApiReply = { code: 200; data: any; msg: string };
@@ -197,19 +198,9 @@ export function createLocalApi(repo: Repository, notify: (message: string) => vo
       case 'selectPhoto/queryTriggerProtect': data = { triggerProtect: !!repo.rows('selectPhoto').find(row => String(row.id) === String(input.id))?.triggerProtect }; break;
       case 'selectPhoto/updateTriggerProtect': data = repo.upsert('selectPhoto', input); break;
       case 'schedule/list': {
-        const filter = input.param ?? input;
-        data = repo.rows('schedule').filter(row => {
-          if (filter.userCustomerId && String(row.userCustomerId) !== String(filter.userCustomerId) && !(row.userCustomerInfos ?? []).some((customer: Row) => String(customer.id) === String(filter.userCustomerId))) return false;
-          if (filter.isPending != null && Number(row.isPending) !== Number(filter.isPending)) return false;
-          if (filter.nameOrPhone && !(row.userCustomerInfos ?? []).some((customer: Row) => [customer.name, customer.phone].some(value => String(value ?? '').includes(filter.nameOrPhone)))) return false;
-          const start = filter.startTime ?? filter.startDateStr;
-          const end = filter.endTime ?? filter.endDateStr;
-          if (start && (!row.startTime || row.startTime < start)) return false;
-          if (end && (!row.startTime || row.startTime > end)) return false;
-          return true;
-        }).map(row => ({ ...row, customerName: row.userCustomerInfos?.map((customer: Row) => customer.name).filter(Boolean).join('、') || row.customerName || '', phone: row.userCustomerInfos?.[0]?.phone ?? row.phone ?? '' })); break;
+        data = filterSchedules(repo.rows('schedule'), input.param ?? input); break;
       }
-      case 'schedule/getScheduleTotal': data = { total: repo.rows('schedule').length, pendingTotal: repo.rows('schedule').filter(row => Number(row.isPending) === 1).length, todo: repo.rows('schedule').filter(row => Number(row.status ?? 0) === 0).length, completed: repo.rows('schedule').filter(row => Number(row.status) === 1).length }; break;
+      case 'schedule/getScheduleTotal': data = scheduleTotals(repo.rows('schedule')); break;
       case 'scheduleSetting/getCurrentLogin': data = setting('schedule', { id: 1, isOpen: 1, startTime: '09:00', endTime: '18:00', sessionInfos: [], weekSettings: [], cusSessions: [], scheduleSettingDetails: [] }); break;
       case 'scheduleSetting/add': case 'scheduleSetting/edit': data = writeSetting('schedule', input); break;
       case 'scheduleSetting/addCusSession': case 'scheduleSetting/editCusSession': case 'scheduleSetting/removeCusSession': {
