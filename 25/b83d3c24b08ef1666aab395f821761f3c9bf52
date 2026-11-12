@@ -1,0 +1,100 @@
+src/ui/schedule.css
+  s_ef33bce7565949::t_c8b0bb58ea93ce 97-102
+  s_ef33bce7565949::t_ff2ce90c588fbf 1-96,128-158
+  s_ef33bce7565949::t_cebffec738643f 103-119
+  s_ef33bce7565949::t_bb67da3c71300c 120-127
+CHANGELOG.md
+  s_ef33bce7565949::t_ce406db86796d5 1-10
+src/ui/element-system.css
+  s_ef33bce7565949::t_8c4a109719893d 447-465
+public/renderer/assets/index-DcOBtAsL.js
+  s_ef33bce7565949::t_cebffec738643f 20627,20629-20632
+  s_ef33bce7565949::t_e5ee49ceb3cf0c 1649,1698-1699,1893,1944-1945
+  s_ef33bce7565949::t_bb67da3c71300c 21927
+  s_ef33bce7565949::t_36039f92bf33a3 20655,21684
+  s_ef33bce7565949::t_3c5c6bd3ccef49 1842
+  s_ef33bce7565949::t_0445fefc42a2b4 20953,21014-21018,21031-21032,21035-21038,21673,21828,21838,21841
+  s_ef33bce7565949::t_c8b0bb58ea93ce 21033-21034,21751,21779,21864-21868
+  s_ef33bce7565949::t_518da25582d1ee 1596,20952
+package.json
+  s_ef33bce7565949::t_2ea7e581bc7c7f 4
+src-tauri/Cargo.toml
+  s_ef33bce7565949::t_ce406db86796d5 3
+src/local/api.ts
+  s_ef33bce7565949::t_7998f713a6090a 2,201,203
+src/main.ts
+  s_ef33bce7565949::t_7998f713a6090a 10-12,46-47
+public/renderer/assets/clipboard-BZbhJHaV.js
+  s_ef33bce7565949::t_c8b0bb58ea93ce 455-456
+  s_ef33bce7565949::t_e5ee49ceb3cf0c 447-450
+src/ui/schedule.ts
+  s_ef33bce7565949::t_32b5cc617faff4 111
+  s_ef33bce7565949::t_ff2ce90c588fbf 8,160-162,203-205
+  s_ef33bce7565949::t_b76481d3124e0e 1-7,9-23,25-43,48-56,58-73,89-110,112-132,134-159,163-185,190-202,206-226,230-250,252-259,261-268,271-278,280-288,291-311
+  s_ef33bce7565949::t_bb67da3c71300c 44-47,269-270,289-290
+  s_ef33bce7565949::t_52221a8ba42bca 133,279
+  s_ef33bce7565949::t_e5ee49ceb3cf0c 24
+  s_ef33bce7565949::t_8f2a8b263e65a8 57,74-88,186-189,227-229,251,260
+src/ui/element-system.ts
+  s_ef33bce7565949::t_ff2ce90c588fbf 1-3,383-387
+src/adapters/schedules.ts
+  s_ef33bce7565949::t_58f554c1f9cc90 1-11,13,16-43,56-63
+  s_ef33bce7565949::t_419b132ad87259 12,14-15,44-55
+public/renderer/assets/UploadQueue-CJJSz4qY.js
+  s_ef33bce7565949::t_8c4a109719893d 6030
+src/global.d.ts
+  s_ef33bce7565949::t_7998f713a6090a 7
+tests/upload-compression.test.ts
+  s_ef33bce7565949::t_a6337f76785df0 96-101
+  s_ef33bce7565949::t_28b245f9495775 1-27,29-95
+  s_ef33bce7565949::t_b40436a884387e 28
+tests/server-upload-progress.test.ts
+  s_ef33bce7565949::t_28b245f9495775 9,20-21,34-38,41,50-65
+public/renderer/assets/newWorks-BOyF2wPX.js
+  s_ef33bce7565949::t_8c4a109719893d 4215,4309,4527-4536,4538-4541,5259,5488,5507,5536-5545,5547,5554-5556
+  s_ef33bce7565949::t_60e3793b8b54ef 4537,4542
+  s_ef33bce7565949::t_a6337f76785df0 4310-4312,5548-5553
+src/domain/schedule.ts
+  s_ef33bce7565949::t_bb67da3c71300c 35-36,78-82
+  s_ef33bce7565949::t_58f554c1f9cc90 1-17,19-22,25,30-34,37-77,83-111
+  s_ef33bce7565949::t_3c5c6bd3ccef49 18,23-24,26-29
+src/adapters/server.ts
+  s_ef33bce7565949::t_8c4a109719893d 212-215
+tests/schedule.test.ts
+  s_ef33bce7565949::t_bb67da3c71300c 62-63
+  s_ef33bce7565949::t_e5001a1f04ab7d 84
+  s_ef33bce7565949::t_419b132ad87259 100-105
+  s_ef33bce7565949::t_3c5c6bd3ccef49 47-52
+  s_ef33bce7565949::t_518da25582d1ee 1-46,53-61,64-83,85-99,106-122
+public/renderer/assets/scheduleDetail-CIy_t1f-.js
+  s_ef33bce7565949::t_85f16e54da1a90 7478,7481-7482,10845-10846
+  s_ef33bce7565949::t_ff2ce90c588fbf 153,10839,10841-10842,10844
+  s_ef33bce7565949::t_8f2a8b263e65a8 10840,10843
+  s_ef33bce7565949::t_419b132ad87259 7378
+public/renderer/assets/index-H5P69xwE.js
+  s_ef33bce7565949::t_518da25582d1ee 29663
+  s_ef33bce7565949::t_0445fefc42a2b4 32219,32222-32223
+package-lock.json
+  s_ef33bce7565949::t_4b2a957c2f168d 3,9
+src-tauri/Cargo.lock
+  s_ef33bce7565949::t_bfcc006b263047 2668
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "25b83d3c24b08ef1666aab395f821761f3c9bf52",
+  "prompts": {},
+  "logical_commit_id": "25b83d3c24b08ef1666aab395f821761f3c9bf52",
+  "sessions": {
+    "s_ef33bce7565949": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c455-617d-7cb3-aedd-be98ee01c235",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "masongzhi <angel001ma@gmail.com>",
+      "total_additions": 43449,
+      "total_deletions": 3998
+    }
+  }
+}
