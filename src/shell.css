@@ -11,7 +11,7 @@ html[data-runtime=browser] div[class~="h-[56px]"] > div[class~="gap-[13px]"] { d
 
 .app-subpage-back { position: fixed; top: 16px; left: 24px; z-index: 50; }
 .app-subpage-back[hidden] { display: none; }
-body[data-subpage=nested] .app-subpage-back { left: 232px; }
+body[data-subpage=nested] .app-subpage-back { left: 248px; }
 .preview-list-scroll .el-scrollbar__wrap { overscroll-behavior-y: contain; touch-action: pan-y; }
 
 .app-brand { gap: 10px; flex-shrink: 0; }

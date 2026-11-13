@@ -3,18 +3,18 @@
   --el-font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --el-font-size-base: 14px;
   --el-font-size-small: 12px;
-  --el-border-radius-base: 6px;
+  --el-border-radius-base: 4px;
   --el-border-radius-small: 4px;
   --el-component-size: 32px;
   --el-component-size-small: 24px;
   --el-component-size-large: 40px;
-  --el-color-primary: #0067ff;
-  --el-color-primary-light-3: #4d95ff;
-  --el-color-primary-light-5: #80b3ff;
-  --el-color-primary-light-7: #b3d1ff;
-  --el-color-primary-light-8: #cce1ff;
+  --el-color-primary: #409eff;
+  --el-color-primary-light-3: #79bbff;
+  --el-color-primary-light-5: #a0cfff;
+  --el-color-primary-light-7: #c6e2ff;
+  --el-color-primary-light-8: #d9ecff;
   --el-color-primary-light-9: var(--app-accent-subtle);
-  --el-color-primary-dark-2: #0055d4;
+  --el-color-primary-dark-2: #337ecc;
   --el-bg-color: var(--app-panel);
   --el-bg-color-page: var(--app-canvas);
   --el-bg-color-overlay: var(--app-panel);
@@ -24,9 +24,9 @@
   --el-fill-color-extra-light: var(--app-canvas);
   --el-fill-color-blank: var(--app-panel);
   --el-text-color-primary: var(--app-text);
-  --el-text-color-regular: var(--app-text);
-  --el-text-color-secondary: var(--app-muted);
-  --el-text-color-placeholder: var(--app-muted);
+  --el-text-color-regular: var(--app-muted);
+  --el-text-color-secondary: #909399;
+  --el-text-color-placeholder: #909399;
   --el-text-color-disabled: var(--app-muted);
   --el-border-color: var(--app-border);
   --el-border-color-light: var(--app-border);
@@ -99,8 +99,8 @@ html[data-theme='light'] {
   --el-button-bg-color: var(--app-accent) !important;
   --el-button-border-color: var(--app-accent) !important;
   --el-button-hover-text-color: #fff !important;
-  --el-button-hover-bg-color: #0055d4 !important;
-  --el-button-hover-border-color: #0055d4 !important;
+  --el-button-hover-bg-color: #79bbff !important;
+  --el-button-hover-border-color: #79bbff !important;
 }
 #app-shell .el-button--danger {
   --el-button-text-color: #fff !important;
@@ -177,7 +177,7 @@ html[data-theme='light'] {
   background: var(--app-panel) !important;
   color: var(--app-text) !important;
   border: 0 !important;
-  border-radius: 6px !important;
+  border-radius: var(--el-border-radius-base) !important;
   box-shadow: inset 0 0 0 1px var(--app-border) !important;
   font-family: var(--el-font-family);
 }
@@ -272,16 +272,18 @@ html[data-theme='light'] {
 #app-shell #app .app-navigation {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  margin-top: 24px;
+  gap: 0;
+  margin-top: 12px;
 }
 #app-shell #app .app-nav-button {
   display: flex;
   width: 100%;
-  height: 40px;
+  height: 48px;
   margin: 0;
-  padding: 0 16px;
+  padding: 0 24px;
   border: 0 !important;
+  border-radius: 0;
+  font-weight: 400;
   --el-button-text-color: var(--app-text) !important;
 }
 #app-shell #app .app-nav-button > span {
@@ -292,7 +294,7 @@ html[data-theme='light'] {
   text-align: left;
 }
 #app-shell #app .app-nav-button.is-child {
-  padding-left: 44px;
+  padding-left: 56px;
 }
 #app-shell #app .app-nav-button.is-current {
   --el-button-text-color: var(--app-accent-text) !important;
@@ -316,8 +318,8 @@ html[data-theme='light'] #app-shell .app-nav-icon {
 }
 #app-shell #app .app-nav-children {
   display: grid;
-  gap: 4px;
-  margin: 4px 0 8px;
+  gap: 0;
+  margin: 0;
 }
 
 #app-shell .el-popper {
@@ -545,14 +547,14 @@ html[data-theme='light'] #app-shell .app-modal-mask {
   min-width: 0;
 }
 #app-shell #app .el-container.h-screen > .el-aside {
-  width: 208px;
+  width: 224px;
   flex-shrink: 0;
 }
 #app-shell #app .el-aside > .app-brand {
   height: 64px;
   min-height: 64px;
 }
-#app-shell #app .el-main[class~='min-w-[1192px]'] {
+#app-shell #app .app-business-main {
   padding: 0;
   min-height: 0;
 }
@@ -875,4 +877,95 @@ html[data-theme='light'] {
 }
 #app-shell .video-upload-menu .el-dropdown-menu__item:is(:hover, :focus) > .el-icon {
   color: inherit;
+}
+
+#app-shell #app .account-card {
+  max-height: none;
+}
+#app-shell .account-avatar {
+  flex-shrink: 0;
+}
+#app-shell .account-meta {
+  min-width: 0;
+}
+#app-shell .account-trigger .nameStyle {
+  width: auto;
+  max-width: 100%;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 18px;
+}
+
+#app-shell #app .app-sidebar {
+  padding: 0;
+  overflow: hidden;
+}
+#app-shell #app .app-sidebar > .app-brand {
+  width: 100%;
+  padding: 0 24px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--el-border-color-lighter);
+}
+#app-shell #app .app-sidebar-body {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 0;
+}
+#app-shell #app .app-sidebar-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  padding-top: 8px;
+}
+#app-shell #app .app-sidebar .account-card {
+  width: auto;
+  margin: 0 12px 12px;
+  padding: 12px;
+  border: 0;
+  border-radius: var(--el-border-radius-base);
+  background: transparent !important;
+}
+#app-shell #app .app-sidebar .account-trigger {min-height: 40px;}
+#app-shell #app .app-sidebar .account-avatar {width: 36px; height: 36px;}
+#app-shell #app .app-sidebar .account-trigger .nameStyle {font-size: 14px; line-height: 20px; font-weight: 500;}
+#app-shell #app .app-sidebar .account-membership {
+  margin-top: 12px;
+  background: var(--el-fill-color-light) !important;
+  color: var(--el-text-color-secondary) !important;
+  border-radius: var(--el-border-radius-base);
+}
+#app-shell #app .app-sidebar .sidebar-storage {
+  flex-shrink: 0;
+  width: 100%;
+  margin: 0;
+  padding: 20px 24px;
+  box-sizing: border-box;
+  border-top: 1px solid var(--el-border-color-lighter);
+}
+#app-shell #app .app-header {padding: 0 24px; gap: 16px;}
+#app-shell .app-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--el-text-color-regular);
+}
+#app-shell .app-location a {color: var(--el-text-color-secondary); cursor: pointer;}
+#app-shell .app-location a:hover {color: var(--el-color-primary);}
+#app-shell .app-location [aria-current] {overflow: hidden; text-overflow: ellipsis; color: var(--el-text-color-primary);}
+#app-shell .app-location-separator {color: var(--el-text-color-placeholder);}
+#app-shell .app-header .collection-btn {margin-left: 0 !important;}
+#app-shell .app-header .reset-el-style {width: 220px; min-width: 140px;}
+#app-shell .app-header-theme {margin-left: 0;}
+body[data-subpage=nested] .app-location {padding-left: 96px;}
+@media (max-width: 1200px) {
+  #app-shell .app-location {gap: 6px;}
+  #app-shell .app-location-parent, #app-shell .app-location-separator {display: none;}
+  #app-shell .app-header .reset-el-style {width: 180px;}
 }
