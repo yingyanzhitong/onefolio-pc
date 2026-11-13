@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 
-export async function prepareReference(root: string) {
+export async function prepareReference(root: string, compareVisualResources = true) {
   const zip = process.env.FOLIO_REFERENCE_ZIP ?? '/Volumes/图秀主页 1.2.8-arm64/图秀主页.app/Contents/Resources/business/business_v1.2.8.zip';
   try { await access(zip); } catch {
     throw new Error('未找到原版业务 ZIP。请只读挂载 toshow.dmg，或设置 FOLIO_REFERENCE_ZIP / FOLIO_REFERENCE_DIR。');
@@ -41,6 +41,6 @@ print(json.dumps({'allReferenceFilesVerified':checked,'matchesBusinessZip':True}
   }
   await mkdir(path.join(root, 'reports/fidelity'), { recursive: true });
   await writeFile(path.join(root, 'reports/fidelity/resource-manifest.json'), JSON.stringify({ originalBusinessZipSha256: sha256, ...integrity, files: manifest, identical: manifest.filter(row => row.identical).length, total: manifest.length }, null, 2));
-  if (manifest.some(row => !row.identical && !row.intentionalBranding)) throw new Error('原版视觉资源存在未登记的变化，请检查 resource-manifest.json。');
+  if (compareVisualResources && manifest.some(row => !row.identical && !row.intentionalBranding)) throw new Error('原版视觉资源存在未登记的变化，请检查 resource-manifest.json。');
   return directory;
 }

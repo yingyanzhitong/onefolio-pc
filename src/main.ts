@@ -3,7 +3,9 @@ import {mountWechatLogin} from './adapters/wechat-login';
 import {mountStorage} from './adapters/storage';
 import {checkAppUpdate} from './adapters/updater';
 import './adapters/updater.css';
+import {isRawFile, WORK_IMAGE_ACCEPT} from './adapters/raw-formats';
 import {imageUrl} from './adapters/image-url';
+import {installSelection} from './adapters/selection';
 import { invoke } from '@tauri-apps/api/core';
 import {listen} from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
@@ -17,11 +19,17 @@ import { hydrateMedia, installLocalCos } from './local/media';
 import { installNotices, installNavigation } from './shell';
 import './shell.css';
 import {installElementSystem} from './ui/element-system';
+import './ui/element-message-box.css';
+import './ui/element-message.css';
 import './ui/element-system.css';
+import './ui/page-layout.css';
+import './ui/selection-reference.css';
 
 async function start() {
   window.__ONEFOLIO_INSTALL_UI__ = installElementSystem;
   window.__ONEFOLIO_IMAGE_URL__ = imageUrl;
+  window.__ONEFOLIO_RAW__ = {isRawFile, accept: WORK_IMAGE_ACCEPT};
+  installSelection();
   window.__YINGJI_SMOKE__ = native ? await invoke<boolean>('smoke_mode') : false;
   if (window.__YINGJI_SMOKE__) await invoke('smoke_trace', { message: 'startup' });
   installTheme();

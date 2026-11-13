@@ -6,11 +6,14 @@ import { getCurrentWebview } from '@tauri-apps/api/webview';
 import { openUrl, revealItemInDir } from '@tauri-apps/plugin-opener';
 import { writeImage } from '@tauri-apps/plugin-clipboard-manager';
 import { browserFile, browserFileUrl, chooseBrowserFiles, chooseMatchingFolder, downloadBlob, readDroppedEntry, registerBrowserFile, transferMatchedFiles } from './browser-files';
+import {isRawFile} from './raw-formats';
+import {processRawImage} from './raw-images';
 import { processBrowserImage, type ImageOptions } from './wasm-images';
 export { registerBrowserMedia } from './browser-files';
 
 type Listener = (event: unknown, ...args: any[]) => void;
 const listeners = new Map<string, Set<Listener>>();
+let rawPreviewController = new AbortController();
 const browserThumbnails = new Map<string, Promise<string>>();
 export const native = isTauri();
 
@@ -62,7 +65,7 @@ export function notify(message: string) {
   window.dispatchEvent(new CustomEvent('yingji:notice', { detail: message }));
 }
 
-export async function chooseFiles(kind: 'images' | 'folder' | 'video' | 'watermark' | 'mixed' = 'images'): Promise<any> {
+export async function chooseFiles(kind: 'images' | 'folder' | 'video' | 'watermark' | 'mixed' | 'work-images' | 'work-folder' = 'images'): Promise<any> {
   if (native) return invoke('choose_files', { kind });
   return chooseBrowserFiles(kind);
 }
@@ -86,6 +89,20 @@ export async function saveBytes(bytes: Uint8Array, defaultName: string) {
     downloadBlob(new Blob([bytes as BlobPart]), defaultName);
   }
   return true;
+}
+
+async function rawBlob(path: string): Promise<Blob> {
+  return native ? new Blob([await bytesFromSource(path) as BlobPart]) : browserFile(path);
+}
+async function rawThumbnail(path: string): Promise<string> {
+  let pending = browserThumbnails.get(path);
+  if (!pending) {
+    pending = processRawImage(() => rawBlob(path), {preview: true, signal: rawPreviewController.signal})
+      .then(result => URL.createObjectURL(new Blob([result.buffer! as BlobPart], {type: 'image/png'})));
+    browserThumbnails.set(path, pending);
+    pending.catch(() => browserThumbnails.delete(path));
+  }
+  return pending;
 }
 
 async function browserImageInfo(path: string) {
@@ -132,6 +149,8 @@ async function nativeInvoke(channel: string, ...args: any[]): Promise<any> {
       return true;
     case 'main:set-user-context': return true;
     case 'get-update-window-size': return { width: 520, height: 640 };
+    case 'open-work-file-dialog': return chooseFiles('work-images');
+    case 'open-work-folder-dialog': return chooseFiles('work-folder');
     case 'open-file-dialog': return chooseFiles('images');
     case 'open-video-dialog': return chooseFiles('video');
     case 'open-watermark-dialog': return chooseFiles('watermark');
@@ -147,12 +166,15 @@ async function nativeInvoke(channel: string, ...args: any[]): Promise<any> {
     }
     case 'read-file-buffer': return bytesFromSource(args[0]);
     case 'get-image-info': {
+      if (isRawFile(args[0])) return processRawImage(() => rawBlob(args[0]));
       if (!native) return browserImageInfo(args[0]);
       return invokeNativeImage('image_info', { path: args[0], includeBuffer: true });
     }
-    case 'generate-thumbnail': return native ? invoke('create_thumbnail', { path: args[0] }) : browserThumbnail(args[0]);
-    case 'cancel-all-thumbnails': return;
+    case 'generate-thumbnail': return isRawFile(args[0]) ? rawThumbnail(args[0]) : native ? invoke('create_thumbnail', { path: args[0] }) : browserThumbnail(args[0]);
+    case 'cancel-all-thumbnails': rawPreviewController.abort(); rawPreviewController = new AbortController(); return;
     case 'compress-image': case 'compress-image-to-size': {
+      if (isRawFile(args[0]) && channel === 'compress-image')
+        return processRawImage(() => rawBlob(args[0]), {shortSide: Number(args[1] ?? 2000), quality: Number(args[2] ?? 90)});
       if (native) {
         return invokeNativeImage('compress_image', channel === 'compress-image'
           ? { path: args[0], targetMb: null, fixedWidth: Number(args[1] ?? 2000), quality: Number(args[2] ?? 90) }

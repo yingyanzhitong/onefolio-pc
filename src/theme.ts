@@ -50,4 +50,5 @@ export function mountThemeSwitch(host: HTMLElement | null) {
   host.classList.add('theme-switch');
   hosts.add(host);
   renderSwitch(host);
+  return () => {hosts.delete(host); window.__ONEFOLIO_UI__.unmount(host);};
 }

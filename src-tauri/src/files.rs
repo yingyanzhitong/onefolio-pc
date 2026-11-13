@@ -68,6 +68,9 @@ fn is_image(path: &Path) -> bool {
             .to_ascii_lowercase()
             .as_str(),
         "jpg" | "jpeg" | "png" | "webp" | "gif" | "bmp" | "tif" | "tiff"
+            | "raw" | "dng" | "cr2" | "cr3" | "crw" | "nef" | "nrw" | "arw" | "srf" | "sr2"
+            | "raf" | "orf" | "rw2" | "rwl" | "pef" | "ptx" | "srw" | "3fr" | "fff" | "iiq"
+            | "kdc" | "dcr" | "mos" | "mrw" | "x3f"
     )
 }
 pub fn scan(paths: &[PathBuf]) -> Vec<Value> {
@@ -104,7 +107,7 @@ pub async fn choose_files(
     kind: String,
 ) -> Result<Value, String> {
     let dialog = app.dialog().file().set_title("选择本地文件");
-    if kind == "folder" {
+    if kind == "folder" || kind == "work-folder" {
         let Some(folder) = dialog.blocking_pick_folder() else {
             return Ok(json!([]));
         };
@@ -126,11 +129,17 @@ pub async fn choose_files(
         }
         return file_entry(&path);
     }
+    let image_extensions: &[&str] = if kind == "work-images" {
+        &[
+            "jpg", "jpeg", "png", "webp", "gif", "bmp", "tif", "tiff", "raw", "dng", "cr2", "cr3",
+            "crw", "nef", "nrw", "arw", "srf", "sr2", "raf", "orf", "rw2", "rwl", "pef", "ptx",
+            "srw", "3fr", "fff", "iiq", "kdc", "dcr", "mos", "mrw", "x3f",
+        ]
+    } else {
+        &["jpg", "jpeg", "png", "webp", "gif", "bmp", "tif", "tiff"]
+    };
     let Some(files) = dialog
-        .add_filter(
-            "图片",
-            &["jpg", "jpeg", "png", "webp", "gif", "bmp", "tif", "tiff"],
-        )
+        .add_filter("图片", image_extensions)
         .blocking_pick_files()
     else {
         return Ok(json!([]));
@@ -407,6 +416,14 @@ mod tests {
             scan(&[dir.path().into(), dir.path().join("IMG_2.JPG")]).len(),
             1
         );
+    }
+    #[test]
+    fn scan_keeps_raw_images_for_work_uploads() {
+        let dir = tempfile::tempdir().unwrap();
+        for name in ["a.ARW", "b.CR3", "c.NEF", "d.DNG", "notes.txt"] {
+            fs::write(dir.path().join(name), b"fixture").unwrap();
+        }
+        assert_eq!(scan(&[dir.path().into()]).len(), 4);
     }
     #[test]
     fn atomic_workspace_write_replaces_only_destination() {

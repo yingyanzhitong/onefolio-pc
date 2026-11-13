@@ -4,6 +4,10 @@
     <AllowedOrigin>http://43.142.59.122</AllowedOrigin>
     <AllowedOrigin>https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com</AllowedOrigin>
     <AllowedOrigin>https://folio-web.xyyamsz.cn</AllowedOrigin>
+    <AllowedOrigin>http://127.0.0.1:1420</AllowedOrigin>
+    <AllowedOrigin>http://127.0.0.1:1432</AllowedOrigin>
+    <AllowedOrigin>http://localhost:1420</AllowedOrigin>
+    <AllowedOrigin>http://localhost:1432</AllowedOrigin>
     <AllowedMethod>GET</AllowedMethod>
     <AllowedMethod>HEAD</AllowedMethod>
     <AllowedMethod>POST</AllowedMethod>

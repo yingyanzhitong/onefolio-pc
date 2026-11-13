@@ -20176,25 +20176,11 @@ const wp = (e, r, t = "data.xlsx") => {
                         null,
                         Vt(
                           h.value,
-                          (Ee, Ve) => (
-                            ne(),
-                            ue(
-                              "div",
-                              {
-                                key: Ve,
-                                onClick: (Ge) => v(Ee),
-                                class: vt([
-                                  "flex items-center justify-center cursor-pointer border-[2px] bg-[#303030] text-[#fffc] w-[70px] h-[30px] rounded-[22px] border-[#303030] text-[14px]",
-                                  Ee.checked
-                                    ? "!border-[#00A8FF] !text-[#00A8FF]"
-                                    : "",
-                                ]),
-                              },
-                              Te(Ee.name),
-                              11,
-                              Bp,
-                            )
-                          ),
+                          (Ee, Ve) => Q(window.__ONEFOLIO_UI__.Button, {
+                            key: Ve, type: Ee.checked ? "primary" : undefined, plain: true,
+                            class: "schedule-week-button", "aria-pressed": Ee.checked,
+                            onClick: () => v(Ee),
+                          }, {default: le(() => [Fe(Te(Ee.name), 1)])}, 8, ["type", "aria-pressed"]),
                         ),
                         128,
                       )),

@@ -64,9 +64,8 @@ try {
   await shot('01-original-work-empty');
   await page.getByText('新建作品', { exact: true }).click();
   await page.getByPlaceholder('输入作品名称').fill('客户端验收作品');
-  await page.getByText('点击或拖拽图片/文件夹到此处上传', { exact: true }).click();
   const fileChooser = page.waitForEvent('filechooser');
-  await page.getByText('选择照片', { exact: true }).click();
+  await page.getByRole('button', {name: '选择照片', exact: true}).click();
   await (await fileChooser).setFiles(fixture);
   await waitText('立即上传');
   await shot('02-original-upload-preview');

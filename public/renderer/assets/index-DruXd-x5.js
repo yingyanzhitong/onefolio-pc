@@ -86,6 +86,7 @@ import {
           );
         };
       return (t, e) => {
+        if (document.documentElement.dataset.runtime === "browser") return r(window.__ONEFOLIO_UI__.UpdateScreen);
         var g;
         const s = $,
           N = q,

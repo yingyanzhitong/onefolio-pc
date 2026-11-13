@@ -1,7 +1,7 @@
 {
   "name": "onefolio-pc",
   "private": true,
-  "version": "0.1.9",
+  "version": "0.1.10",
   "type": "module",
   "description": "片刻留光桌面影像工作区",
   "scripts": {
@@ -18,6 +18,9 @@
     "build:mac": "tauri build --bundles app,dmg",
     "test": "tsx --test tests/*.test.ts",
     "test:ui": "node scripts/smoke-test.mjs",
+    "test:page-layout": "tsx scripts/test-page-layout.ts",
+    "test:confirm-dialog": "tsx scripts/test-confirm-dialog.ts",
+    "test:selection": "tsx scripts/test-selection-flow.ts",
     "test:web-images": "node scripts/test-web-images.mjs",
     "bench:web-images": "cargo build --manifest-path crates/image-core/Cargo.toml --release --example image_benchmark --locked && node scripts/benchmark-web-images.mjs",
     "bench:tauri-images": "node scripts/benchmark-tauri-images.mjs",
@@ -30,9 +33,11 @@
     "report:backend": "node scripts/fidelity/backend-report.mjs",
     "test:wechat": "tsx scripts/test-wechat-login.ts",
     "test:web-navigation": "node scripts/test-web-navigation.mjs",
-    "test:wechat:ui": "node scripts/test-wechat-login-ui.mjs"
+    "test:wechat:ui": "node scripts/test-wechat-login-ui.mjs",
+    "test:raw-images": "node scripts/test-raw-images.mjs"
   },
   "dependencies": {
+    "@colorhythm/libraw-wasm": "1.1.1",
     "@tauri-apps/api": "2.12.4",
     "@tauri-apps/plugin-clipboard-manager": "2.5.0",
     "@tauri-apps/plugin-dialog": "2.8.4",

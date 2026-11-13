@@ -119,7 +119,7 @@ const Mt =
           d(),
           b(
             pe,
-            { visible: U.visible, "class-name": "w-[400px]", onClose: E },
+            { visible: U.visible, "class-name": "w-[400px] selection-dialog", onClose: E },
             {
               title: n(() => [
                 s("div", Ot, [
@@ -751,7 +751,7 @@ const Mt =
                   pe,
                   {
                     visible: U.visible,
-                    "class-name": "w-[668px]",
+                    "class-name": "w-[668px] selection-dialog selection-settings-dialog",
                     onClose: we,
                   },
                   {
@@ -2473,7 +2473,7 @@ const Mt =
             [
               i(
                 pe,
-                { visible: U.visible, "class-name": "w-[668px]", onClose: I },
+                { visible: U.visible, "class-name": "w-[668px] selection-dialog", onClose: I },
                 {
                   title: n(() => [
                     ...(u[1] ||

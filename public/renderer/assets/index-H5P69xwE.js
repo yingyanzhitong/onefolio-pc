@@ -29527,7 +29527,7 @@ const jB = L({
           );
         },
         te = () => {
-          eo.back();
+          window.__ONEFOLIO_BACK__();
         };
       return (
         _s(async () => {
@@ -29565,35 +29565,9 @@ const jB = L({
               null,
               [
                 W(i9, KB, {default: Z(() => [
+                  ["ScheduleSet", "ScheduleOrder", "CustomerDetail"].includes(w.value)
+                    ? W(window.__ONEFOLIO_UI__.BackButton, {onClick: te}) : ne("", !0),
                   W(window.__ONEFOLIO_UI__.LocationTrail),
-                  ["ScheduleSet", "ScheduleOrder", "CustomerDetail"].includes(
-                    w.value,
-                  )
-                    ? (C(),
-                      H(
-                        "div",
-                        {
-                          key: 0,
-                          class:
-                            "flex items-center justify-center mt-[14px] mb-[14px] w-[66px] h-[28px] rounded-[2px] text-[14px] text-[rgba(255,255,225,0.85)] transition-all duration-300 cursor-pointer hover:bg-[#303030] ml-[20px]",
-                          onClick: te,
-                        },
-                        [
-                          W(
-                            Te,
-                            {
-                              class: "w-[14px] mr-[4px]",
-                              src: A(zB),
-                              fit: "fill",
-                            },
-                            null,
-                            8,
-                            ["src"],
-                          ),
-                          re[12] || (re[12] = $e("返回 ", -1)),
-                        ],
-                      ))
-                    : ne("", !0),
                   w.value === "WorkManage"
                     ? (C(),
                       ce(
@@ -36288,7 +36262,7 @@ async function yF() {
   window.dispatchEvent(new Event("onefolio:ui-ready"));
   nL();
   const e = window.location.hash,
-    t = e === "#/business-update" || e === "#/updateApp",
+    t = e === "#/business-update" || e === "#/updateApp" || e.startsWith("#/selection/"),
     n = Tl(ie({
       name: "ElementSystemRoot",
       setup: () => () => Yn(t9, {

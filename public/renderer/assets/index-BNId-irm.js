@@ -208,7 +208,7 @@ const ct = { class: "bg-[#17181A] p-6 rounded-b-[8px]" },
         K = async (o) => {
           const { data: n } = await ze({ id: o });
           (g.setProjectInfo(n),
-            fe.push({ path: "/selectInfo", query: { menuName: "全部底片" } }));
+            fe.push({ path: "/selectInfo", query: { menuName: "全部底片", id: n.id } }));
         };
       return (
         C({ form: l }),
@@ -234,7 +234,7 @@ const ct = { class: "bg-[#17181A] p-6 rounded-b-[8px]" },
                   Te,
                   {
                     visible: oe.visible,
-                    "class-name": "w-[400px]",
+                    "class-name": "w-[400px] selection-dialog",
                     onClose: _,
                   },
                   {
@@ -912,7 +912,7 @@ const ct = { class: "bg-[#17181A] p-6 rounded-b-[8px]" },
                     ee,
                     {
                       data: i(b),
-                      border: "",
+                      border: !1,
                       size: "large",
                       "max-height": i(N),
                       "empty-text": "暂无数据",
