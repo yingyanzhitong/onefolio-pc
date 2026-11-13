@@ -527,7 +527,7 @@ const Ca =
                       Ne,
                       {
                         data: V.value,
-                        border: "",
+                        border: !1,
                         size: "large",
                         "max-height": K.value,
                         "empty-text": "暂无数据",

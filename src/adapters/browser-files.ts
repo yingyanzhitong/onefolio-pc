@@ -1,4 +1,5 @@
 import { Zip, ZipPassThrough } from 'fflate';
+import {isImageFile, WORK_IMAGE_ACCEPT} from './raw-formats';
 import {randomId} from '../id';
 
 export interface BrowserFileEntry { path: string; name: string; size: number }
@@ -35,7 +36,7 @@ export function registerBrowserFile(file: File): BrowserFileEntry {
 export async function readDroppedEntry(entry: FileSystemEntry): Promise<File[]> {
   if (entry.isFile) {
     const file = await new Promise<File>((resolve, reject) => (entry as FileSystemFileEntry).file(resolve, reject));
-    return /\.(jpe?g|png|webp|gif|bmp|tiff?)$/i.test(file.name) ? [file] : [];
+    return isImageFile(file.name, true) ? [file] : [];
   }
   const reader = (entry as FileSystemDirectoryEntry).createReader();
   const result: File[] = [];
@@ -48,18 +49,34 @@ export async function readDroppedEntry(entry: FileSystemEntry): Promise<File[]> 
 
 export async function chooseBrowserFiles(kind: string): Promise<BrowserFileEntry[] | BrowserFileEntry | null> {
   const single = kind === 'video' || kind === 'watermark';
+  const folder = kind === 'folder' || kind === 'work-folder';
+  const picker = (window as Window & {showDirectoryPicker?: (options: {mode: 'read'}) => Promise<DirectoryHandle>}).showDirectoryPicker;
+  if (folder && picker) {
+    let directory: DirectoryHandle;
+    try {directory = await picker.call(window, {mode: 'read'});}
+    catch (error) {if ((error as DOMException).name === 'AbortError') return []; throw error;}
+    const selected: File[] = [];
+    async function collect(current: DirectoryHandle) {
+      for await (const entry of current.values()) {
+        if (entry.kind === 'directory') await collect(entry);
+        else if (isImageFile(entry.name, kind === 'work-folder')) selected.push(await entry.getFile());
+      }
+    }
+    await collect(directory);
+    return selected.map(registerBrowserFile);
+  }
   return new Promise(resolve => {
     const input = document.createElement('input'); input.type = 'file'; input.multiple = !single;
     const finish = (result: BrowserFileEntry[] | BrowserFileEntry | null) => {
       input.value = ''; input.onchange = null; input.oncancel = null; input.remove();
       resolve(result);
     };
-    input.accept = kind === 'video' ? 'video/*' : kind === 'watermark' ? 'image/png' : '.jpg,.jpeg,.png,.webp,.gif,.bmp,.tif,.tiff';
-    if (kind === 'folder') input.webkitdirectory = true;
+    input.accept = kind === 'video' ? 'video/*' : kind === 'watermark' ? 'image/png' : kind.startsWith('work-') ? WORK_IMAGE_ACCEPT : '.jpg,.jpeg,.png,.webp,.gif,.bmp,.tif,.tiff';
+    if (folder) input.webkitdirectory = true;
     input.oncancel = () => finish(single ? null : []);
     input.onchange = () => {
       const selected = Array.from(input.files ?? []);
-      const filtered = kind === 'folder' ? selected.filter(file => /\.(jpe?g|png|webp|gif|bmp|tiff?)$/i.test(file.name)) : selected;
+      const filtered = kind.endsWith('folder') ? selected.filter(file => isImageFile(file.name, kind === 'work-folder')) : selected;
       const result = filtered.map(registerBrowserFile);
       finish(single ? result[0] ?? null : result);
     };

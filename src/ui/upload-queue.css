@@ -1,0 +1,48 @@
+#app-shell .upload-task-dialog.element-system-dialog {width: 960px;}
+#app-shell .upload-task-dialog .el-dialog__body {overflow: auto;}
+#app-shell .upload-task-panel {min-width: 0; color: var(--app-text);}
+#app-shell .upload-task-toolbar {display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 16px;}
+#app-shell .upload-task-tabs .el-button {height: 32px; padding: 8px 12px; gap: 6px;}
+#app-shell .upload-task-tabs .el-button > span {display: flex; gap: 8px; align-items: center;}
+#app-shell .upload-task-count {font-variant-numeric: tabular-nums; opacity: .85;}
+#app-shell .upload-task-actions {display: flex; align-items: center; gap: 8px;}
+#app-shell .upload-task-actions .el-button {height: 32px; margin: 0;}
+#app-shell .upload-task-summary {margin: 0 0 16px; font-size: 13px; line-height: 20px; color: var(--app-muted);}
+#app-shell .upload-task-table {--el-table-bg-color: var(--app-panel); --el-table-tr-bg-color: var(--app-panel); --el-table-header-bg-color: var(--app-subtle); --el-table-text-color: var(--app-text); --el-table-header-text-color: var(--app-muted); --el-table-border-color: var(--app-border); --el-table-row-hover-bg-color: var(--app-subtle);}
+#app-shell .upload-task-table th.el-table__cell {height: 40px; padding: 8px 0; font-weight: 500;}
+#app-shell .upload-task-table td.el-table__cell {height: 64px; padding: 12px 0; vertical-align: middle;}
+#app-shell .upload-task-table .cell {padding: 0 16px; line-height: 20px;}
+#app-shell .upload-task-file {display: flex; flex-direction: column; gap: 4px; min-width: 0;}
+#app-shell .upload-task-filename {display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px;}
+#app-shell .upload-task-reason {display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font-size: 12px; line-height: 18px; color: var(--app-muted);}
+#app-shell .upload-task-size {font-size: 13px; font-variant-numeric: tabular-nums; color: var(--app-muted);}
+#app-shell .upload-task-state {display: flex; flex-direction: column; gap: 8px; align-items: flex-start;}
+#app-shell .upload-task-status {white-space: nowrap; font-size: 13px; line-height: 20px;}
+#app-shell .upload-task-status::before {content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 8px; border-radius: 50%; background: currentColor; vertical-align: 1px;}
+#app-shell .upload-task-status.is-error {color: #f89898;}
+#app-shell .upload-task-status.is-complete {color: #95d475;}
+#app-shell .upload-task-status.is-pending {color: var(--app-accent-text);}
+html[data-theme='light'] #app-shell .upload-task-status.is-pending {color: #175dc8;}
+html[data-theme='light'] #app-shell .upload-task-status.is-error {color: #b42318;}
+html[data-theme='light'] #app-shell .upload-task-status.is-complete {color: #28633a;}
+#app-shell .upload-task-state .queue-file-progress {width: 100px; height: 4px;}
+#app-shell :is(.selection-image-progress, .upload-task-state) progress:indeterminate::-webkit-progress-bar {
+  background: linear-gradient(90deg, #617084 35%, #3c9aff 50%, #617084 65%);
+  background-size: 200% 100%;
+  animation: upload-processing 1.4s linear infinite;
+}
+@keyframes upload-processing {from {background-position: 100% 0;} to {background-position: -100% 0;}}
+@media (prefers-reduced-motion: reduce) {
+  #app-shell :is(.selection-image-progress, .upload-task-state) progress:indeterminate::-webkit-progress-bar {animation: none;}
+}
+#app-shell .upload-task-row-actions {display: flex; justify-content: flex-end; align-items: center; gap: 12px;}
+#app-shell .upload-task-row-actions .el-button {min-width: 0; height: 24px; margin: 0; padding: 0; border: 0 !important; background: transparent !important;}
+#app-shell .upload-task-row-actions .el-button--primary {color: var(--app-accent-text) !important;}
+#app-shell .upload-task-row-actions .el-button--danger {color: var(--app-muted) !important;}
+#app-shell .upload-task-row-actions .el-button--danger:hover {color: var(--el-color-danger) !important;}
+#app-shell .upload-task-loading {display: flex; min-height: 160px; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: var(--app-muted);}
+#app-shell .upload-task-footer {display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--app-border); color: var(--app-muted); font-size: 13px;}
+@media (max-width: 800px) {
+  #app-shell .upload-task-toolbar {align-items: flex-start;}
+  #app-shell .upload-task-actions {flex-wrap: wrap;}
+}

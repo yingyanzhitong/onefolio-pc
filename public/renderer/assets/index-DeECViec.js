@@ -260,23 +260,13 @@ const Ha =
                       ],
                       -1,
                     )),
-                  wl(
-                    l(
-                      "input",
-                      {
-                        type: "text",
-                        placeholder: "输入城市+具体位置",
-                        "onUpdate:modelValue":
+                  w(window.__ONEFOLIO_UI__.Input, {type: "text",
+placeholder: "输入城市+具体位置",
+"onUpdate:modelValue":
                           i[0] || (i[0] = (I) => (e.value = I)),
-                        onInput: B,
-                        class:
-                          "h-10 w-full rounded bg-[#2C2C2C] pl-10 pr-3 text-sm text-white outline-none placeholder-[#ffffff40]",
-                      },
-                      null,
-                      544,
-                    ),
-                    [[Tl, e.value]],
-                  ),
+onInput: B,
+class: "ui-config-input w-full mt-2",
+modelValue: e.value}, null, 8, ["modelValue"]),
                 ]),
                 l("div", Wa, [
                   (v(!0),
@@ -5798,7 +5788,7 @@ const Ha =
   ],
   nu = {
     class:
-      "bg-[#1B1B1C] px-6 max-h-[80vh] overflow-y-auto custom-scrollbar pt-[20px]",
+      "ui-profile-form",
   },
   ou = { class: "flex items-center" },
   su = ["onClick"],
@@ -6035,7 +6025,7 @@ const Ha =
           v(),
           Y(
             Hl,
-            { visible: q.visible, "class-name": "w-[400px]", onClose: H },
+            { visible: q.visible, "class-name": "w-[560px] ui-profile-dialog", onClose: H },
             {
               title: A(() => [
                 ...(r[4] ||
@@ -6123,23 +6113,12 @@ const Ha =
                           "主页名称：",
                           -1,
                         )),
-                      wl(
-                        l(
-                          "input",
-                          {
-                            placeholder: "请输入主页名称",
-                            type: "text",
-                            maxlength: "12",
-                            class:
-                              "mt-1 h-10 w-full rounded bg-[#2C2C2C] px-2 pl-3 text-sm text-white outline-none placeholder-[#ffffff40]",
-                            "onUpdate:modelValue":
-                              r[0] || (r[0] = (ll) => (e.value.name = ll)),
-                          },
-                          null,
-                          512,
-                        ),
-                        [[Tl, e.value.name, void 0, { trim: !0 }]],
-                      ),
+                      w(window.__ONEFOLIO_UI__.Input, {placeholder: "请输入主页名称",
+type: "text",
+maxlength: "12",
+class: "ui-config-input w-full mt-2",
+"onUpdate:modelValue": (value) => (r[0] || (r[0] = (ll) => (e.value.name = ll)))(String(value).trim()),
+modelValue: e.value.name}, null, 8, ["modelValue"]),
                     ]),
                   ]),
                   l("div", cu, [
@@ -6182,37 +6161,7 @@ const Ha =
                         "div",
                         { class: "relative mt-1 cursor-pointer", onClick: S },
                         [
-                          l(
-                            "div",
-                            {
-                              class: Al([
-                                "h-10 w-full rounded bg-[#2C2C2C] px-2 pl-3 text-sm text-white flex items-center justify-between",
-                                e.value.address
-                                  ? "text-white"
-                                  : "text-[#ffffff40]",
-                              ]),
-                            },
-                            [
-                              l(
-                                "span",
-                                mu,
-                                al(e.value.address || "请选择地址定位"),
-                                1,
-                              ),
-                              r[8] ||
-                                (r[8] = l(
-                                  "img",
-                                  {
-                                    src: Ka,
-                                    class: "h-4 w-4 flex-shrink-0",
-                                    alt: "",
-                                  },
-                                  null,
-                                  -1,
-                                )),
-                            ],
-                            2,
-                          ),
+                          w(window.__ONEFOLIO_UI__.Input, {readonly: true, modelValue: e.value.address, placeholder: "请选择地址定位", onKeydown: (event) => { if (event.key === "Enter") S(); }}, null, 8, ["modelValue"]),
                         ],
                       ),
                     ]),
@@ -6259,22 +6208,13 @@ const Ha =
                         "主页简介：",
                         -1,
                       )),
-                    wl(
-                      l(
-                        "textarea",
-                        {
-                          "onUpdate:modelValue":
+                    w(window.__ONEFOLIO_UI__.Input, {"onUpdate:modelValue":
                             r[2] || (r[2] = (ll) => (e.value.synopsis = ll)),
-                          placeholder: "请输入主页简介",
-                          maxlength: "200",
-                          class:
-                            "textarea-scroll mt-2 h-20 min-h-[80px] w-full rounded bg-[#2C2C2C] px-2 py-1 pl-3 text-sm text-white outline-none placeholder-[#ffffff40] max-h-[300px] overflow-y-auto",
-                        },
-                        null,
-                        512,
-                      ),
-                      [[Tl, e.value.synopsis]],
-                    ),
+placeholder: "请输入主页简介",
+maxlength: "200",
+class: "ui-config-input w-full mt-2",
+modelValue: e.value.synopsis,
+type: "textarea", rows: 3}, null, 8, ["modelValue"]),
                   ]),
                   l("div", hu, [
                     l("div", Au, [
@@ -6286,30 +6226,7 @@ const Ha =
                           -1,
                         )),
                       l("div", xu, [
-                        l(
-                          "div",
-                          {
-                            class: "flex items-center pb-[9px] cursor-pointer",
-                            onClick: M,
-                          },
-                          [
-                            ...(r[11] ||
-                              (r[11] = [
-                                l(
-                                  "img",
-                                  { src: ze, class: "h-4 w-4", alt: "" },
-                                  null,
-                                  -1,
-                                ),
-                                l(
-                                  "div",
-                                  { class: "ml-2 text-[#0067FF] text-[14px]" },
-                                  "添加电话",
-                                  -1,
-                                ),
-                              ])),
-                          ],
-                        ),
+                        w(window.__ONEFOLIO_UI__.Button, {type: "primary", link: true, onClick: M}, {default: A(() => [vl("添加电话")])}),
                         (v(!0),
                         y(
                           ol,
@@ -6338,24 +6255,13 @@ const Ha =
                                       8,
                                       yu,
                                     ),
-                                    wl(
-                                      l(
-                                        "input",
-                                        {
-                                          placeholder: "请输入联系电话",
-                                          type: "text",
-                                          "onUpdate:modelValue": (bl) =>
+                                    w(window.__ONEFOLIO_UI__.Input, {placeholder: "请输入联系电话",
+type: "text",
+"onUpdate:modelValue": (bl) =>
                                             (e.value.contactMobile[el] = bl),
-                                          maxlength: "13",
-                                          class:
-                                            "h-10 w-full rounded bg-[#2C2C2C] px-2 pl-2 text-sm text-white outline-none placeholder-[#ffffff40]",
-                                        },
-                                        null,
-                                        8,
-                                        Iu,
-                                      ),
-                                      [[Tl, e.value.contactMobile[el]]],
-                                    ),
+maxlength: "13",
+class: "ui-config-input w-full mt-2",
+modelValue: e.value.contactMobile[el]}, null, 8, ["modelValue"]),
                                   ]),
                                 ],
                                 64,
@@ -6376,23 +6282,13 @@ const Ha =
                           "联系微信：",
                           -1,
                         )),
-                      wl(
-                        l(
-                          "input",
-                          {
-                            placeholder: "请输入联系微信",
-                            type: "text",
-                            "onUpdate:modelValue":
+                      w(window.__ONEFOLIO_UI__.Input, {placeholder: "请输入联系微信",
+type: "text",
+"onUpdate:modelValue":
                               r[3] ||
                               (r[3] = (ll) => (e.value.wechatNumber = ll)),
-                            class:
-                              "mt-1 h-10 w-full rounded bg-[#2C2C2C] px-2 pl-3 text-sm text-white outline-none placeholder-[#ffffff40]",
-                          },
-                          null,
-                          512,
-                        ),
-                        [[Tl, e.value.wechatNumber]],
-                      ),
+class: "ui-config-input w-full mt-2",
+modelValue: e.value.wechatNumber}, null, 8, ["modelValue"]),
                     ]),
                   ]),
                   l("div", Ru, [
@@ -6715,7 +6611,7 @@ const Ha =
                               "div",
                               {
                                 class:
-                                  "group relative h-full w-full rounded bg-[#2C2C2C] flex flex-col items-center justify-center cursor-pointer hover:bg-[#3C3C3C] transition-colors",
+                                  "ui-upload-tile group relative h-full w-full rounded flex flex-col items-center justify-center cursor-pointer",
                                 onClick: (H) => T(E),
                               },
                               [
@@ -6800,7 +6696,7 @@ const Ha =
                               "div",
                               {
                                 class:
-                                  "group relative h-full w-full rounded bg-[#2C2C2C] flex flex-col items-center justify-center cursor-pointer hover:bg-[#3C3C3C] transition-colors",
+                                  "ui-upload-tile group relative h-full w-full rounded flex flex-col items-center justify-center cursor-pointer",
                                 onClick: (H) => O(E),
                               },
                               [
@@ -6872,33 +6768,15 @@ const Ha =
                         },
                       ),
                     ]),
-                    wl(
-                      l(
-                        "input",
-                        {
-                          "onUpdate:modelValue":
+                    w(window.__ONEFOLIO_UI__.Input, {"onUpdate:modelValue":
                             m[0] || (m[0] = (E) => (e.sphId = E)),
-                          placeholder: "输入视频号ID",
-                          type: "text",
-                          class:
-                            "mt-2 h-10 w-full rounded bg-[#2C2C2C] px-3 text-sm text-white outline-none placeholder-[#ffffff40]",
-                        },
-                        null,
-                        512,
-                      ),
-                      [[Tl, e.sphId]],
-                    ),
+placeholder: "输入视频号ID",
+type: "text",
+class: "ui-config-input w-full mt-2",
+modelValue: e.sphId}, null, 8, ["modelValue"]),
                   ]),
                   l("div", Qu, [
-                    l(
-                      "div",
-                      {
-                        class:
-                          "h-[32px] w-[64px] cursor-pointer rounded bg-[#2C2C2C] text-center text-sm leading-9 text-white hover:bg-[#3C3C3C] transition-colors",
-                        onClick: m[1] || (m[1] = (E) => U("close")),
-                      },
-                      " 取消 ",
-                    ),
+                    w(window.__ONEFOLIO_UI__.Button, {onClick: m[1] || (m[1] = (E) => U("close"))}, {default: A(() => [vl("取消")])}),
                     w(
                       G,
                       {
@@ -7456,7 +7334,7 @@ const Ha =
             v(),
             Y(
               Hl,
-              { visible: q.visible, "class-name": "w-[572px]", onClose: z },
+              { visible: q.visible, "class-name": "w-[572px] ui-cover-dialog", onClose: z },
               {
                 title: A(() => {
                   var J, F;
@@ -8215,7 +8093,7 @@ const Ha =
   Bv = { class: "ml-4 flex shrink-0 items-center text-[14px] text-[#00A8FF]" },
   Ov = Cl({
     __name: "cover-panel",
-    setup(q) {
+    setup(q, {emit: uiEmit}) {
       const {
           hasPermission: $,
           checkSubAccountPermission: U,
@@ -8285,16 +8163,22 @@ const Ha =
             }),
         ),
         f = s(!1),
+        uiLoading = s(true),
+        uiLoadError = s(false),
         K = async (p = !1) => {
           var m;
           const a = (m = e.templateInfo) == null ? void 0 : m.id;
+          uiLoading.value = true;
+          uiLoadError.value = false;
           if (a)
             try {
               const { data: Q } = await ea(a);
               se(B.value, Q || []);
             } catch (Q) {
+              uiLoadError.value = true;
               p || console.error("获取模板首页配置失败:", Q);
             }
+          uiLoading.value = false;
         };
       return (
         re(() => {
@@ -8306,6 +8190,11 @@ const Ha =
         (p, a) => (
           v(),
           y("div", null, [
+            !h.value.length && w(window.__ONEFOLIO_UI__.EmptyState, {
+              title: uiLoading.value ? "正在加载首页配置" : uiLoadError.value ? "首页配置加载失败" : "当前模板没有首页内容模块",
+              description: uiLoadError.value ? "请重试加载首页配置。" : "可以先选择主页模板，再配置封面、作品展示和套餐服务。",
+              action: uiLoading.value ? "" : uiLoadError.value ? "重新加载" : "选择主页模板", onAction: () => uiLoadError.value ? K() : uiEmit("switchTab", "template"),
+            }),
             (v(!0),
             y(
               ol,
@@ -8319,7 +8208,9 @@ const Ha =
                     {
                       key: m.key,
                       class:
-                        "mt-4 flex h-[93px] cursor-pointer items-center justify-between rounded-[10px] bg-[#343436] px-5 py-5 first:mt-0 transition-colors hover:bg-[#2A2A2C]",
+                        "home-module-card mt-4 flex cursor-pointer items-center justify-between px-5 py-5 first:mt-0",
+                      role: "button", tabindex: 0,
+                      onKeydown: (event) => { if (["Enter", " "].includes(event.key)) { event.preventDefault(); m.onClick(); } },
                       onClick: (Q) => m.onClick(),
                     },
                     [
@@ -8477,23 +8368,12 @@ const Ha =
                       "菜单名称",
                       -1,
                     )),
-                  wl(
-                    l(
-                      "input",
-                      {
-                        "onUpdate:modelValue":
-                          t[0] || (t[0] = (D) => (e.name = D)),
-                        type: "text",
-                        maxlength: "5",
-                        placeholder: "请输入菜单名称",
-                        class:
-                          "mt-3 h-10 w-full rounded bg-[#2C2C2C] px-3 text-sm text-white outline-none placeholder-[#ffffff40]",
-                      },
-                      null,
-                      512,
-                    ),
-                    [[Tl, e.name, void 0, { trim: !0 }]],
-                  ),
+                  w(window.__ONEFOLIO_UI__.Input, {"onUpdate:modelValue": (value) => (t[0] || (t[0] = (D) => (e.name = D)))(String(value).trim()),
+type: "text",
+maxlength: "5",
+placeholder: "请输入菜单名称",
+class: "ui-config-input w-full mt-2",
+modelValue: e.name}, null, 8, ["modelValue"]),
                   l("div", Fv, [
                     t[6] ||
                       (t[6] = l(
@@ -11512,7 +11392,7 @@ const Ha =
   Wt = { class: "flex min-h-0 flex-1 flex-col p-6 text-white" },
   Xt = { key: 0, class: "min-h-0 flex-1 overflow-y-auto" },
   Jt = { key: 1, class: "flex min-h-0 flex-1 flex-col" },
-  Zt = { class: "shrink-0 rounded-xl" },
+  Zt = { class: "homepage-profile shrink-0 rounded-xl" },
   $t = { class: "flex items-center" },
   lb = ["src"],
   eb = { class: "ml-8 min-w-0 flex-1" },
@@ -11950,7 +11830,7 @@ const Ha =
                             ref_key: "panelWrapRef",
                             ref: T,
                             class:
-                              "min-h-0 flex-1 overflow-hidden rounded-[10px] bg-[#1B1B1C]",
+                              "homepage-content-panel min-h-0 flex-1 overflow-hidden rounded-[10px] bg-[#1B1B1C]",
                           },
                           [
                             w(

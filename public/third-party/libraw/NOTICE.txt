@@ -1,0 +1,5 @@
+RAW decoding: @colorhythm/libraw-wasm 1.1.1 (MIT wrapper), LibRaw (CDDL 1.0).
+The LibRaw WebAssembly binary is distributed without modification.
+Wrapper source: https://github.com/colorhythm/libraw-wasm/tree/9b0f59a5e0f6d3d12a8f6fa594015ef4f30a6e95/packages/libraw.wasm
+LibRaw source: https://github.com/LibRaw/LibRaw/tree/b860248a89d9082b8e0a1e202e516f46af9adb29
+Included notices: COPYRIGHT, LICENSE.CDDL, LICENSE.LGPL, LICENSE.wrapper.

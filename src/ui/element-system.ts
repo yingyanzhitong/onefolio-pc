@@ -1,6 +1,9 @@
 import {createAdminSystem} from './admin';
 import {createScheduleComponents} from './schedule';
 import './schedule.css';
+import {createCustomerSelection} from './customer-selection';
+import {createUploadQueuePanel, createImageUploadProgress} from './upload-queue';
+import {activeUploadProgress} from '../domain/upload-progress';
 
 interface NavigationItem {
   name: string;
@@ -207,11 +210,49 @@ export function installElementSystem(runtime: ElementRuntime) {
     },
   });
 
+  const WorkUploadEmpty = defineComponent({
+    name: 'WorkUploadEmpty',
+    props: {
+      title: {type: String, default: '上传作品图片'},
+      formats: {type: String, default: '支持 JPG、PNG、WebP 和 RAW，单张不超过 100 MB'},
+    },
+    emits: ['images', 'folder'],
+    setup(props: {title: string; formats: string}, {emit}: ComponentContext) {
+      const choose = (type: string, event: MouseEvent) => {event.stopPropagation(); emit(type);};
+      return () => h('section', {class: 'work-upload-empty', 'aria-label': props.title}, [
+        h(runtime.Icon, {class: 'work-upload-empty-icon', 'aria-hidden': true}, {default: () => h('svg', {
+          viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.5,
+          'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        }, [h('path', {d: 'M12 16V3m-5 5 5-5 5 5M4 15v5a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-5'})])}),
+        h('h2', props.title),
+        h('p', {class: 'work-upload-empty-description'}, '点击或拖拽图片/文件夹到此处上传'),
+        h('div', {class: 'work-upload-empty-actions'}, [
+          h(Button, {type: 'primary', onClick: (event: MouseEvent) => choose('images', event)}, {default: () => '选择照片'}),
+          h(Button, {onClick: (event: MouseEvent) => choose('folder', event)}, {default: () => '选择文件夹'}),
+        ]),
+        h('p', {class: 'work-upload-empty-formats'}, props.formats),
+      ]);
+    },
+  });
+
+  const EmptyState = defineComponent({
+    name: 'AppEmptyState',
+    props: {title: String, description: String, action: String},
+    emits: ['action'],
+    setup(props: Record<string, any>, {emit}: ComponentContext) {
+      return () => h('section', {class: 'ui-empty-state', role: 'status'}, [
+        h('h2', props.title), h('p', props.description),
+        props.action && h(Button, {type: 'primary', onClick: () => emit('action')}, {default: () => props.action}),
+      ]);
+    },
+  });
+
   const Dialog = defineComponent({
     name: 'AppDialog',
     inheritAttrs: false,
     props: {
       className: String,
+      title: String,
       visible: Boolean,
       hideClose: Boolean,
       showTitle: Boolean,
@@ -239,7 +280,7 @@ export function installElementSystem(runtime: ElementRuntime) {
             showClose: !props.hideClose,
             headerClass: 'app-modal-header',
             bodyClass: 'app-modal-body',
-            modalClass: 'app-modal-mask',
+            modalClass: 'app-modal-mask' + (props.className?.includes('selection-dialog') ? ' selection-modal-mask' : ''),
             beforeClose: close,
             'onUpdate:modelValue': (visible: boolean) => {
               if (!visible && props.visible) close();
@@ -248,10 +289,24 @@ export function installElementSystem(runtime: ElementRuntime) {
           {
             header: props.showTitle
               ? () => null
-              : ({ titleId }: { titleId: string }) => h('div', { id: titleId }, slots.title?.()),
+              : ({ titleId }: { titleId: string }) => h('div', { id: titleId }, slots.title?.() || props.title),
             default: slots.default,
           },
         );
+    },
+  });
+
+  const UpdateScreen = defineComponent({
+    name: 'BrowserUpdateScreen',
+    setup() {
+      return () => h('main', {class: 'ui-update-page'}, [
+        h('header', {class: 'ui-update-header'}, [
+          h(BackButton, {onClick: () => window.__ONEFOLIO_BACK__()}), h('h1', '版本更新'),
+        ]),
+        h(EmptyState, {title: '桌面更新在客户端内完成',
+          description: '网页版会自动加载当前发布版本。需要更新桌面软件时，请在客户端打开检查更新。',
+          action: '返回后台', onAction: () => window.__ONEFOLIO_BACK__()}),
+      ]);
     },
   });
 
@@ -299,6 +354,7 @@ export function installElementSystem(runtime: ElementRuntime) {
   });
 
   const admin = createAdminSystem({...runtime, Dialog});
+  runtime.router.addRoute({path: '/selection/:key', component: createCustomerSelection(runtime), meta: {login: false}});
   const LocationTrail = defineComponent({
     name: 'AppLocationTrail',
     setup() {
@@ -310,11 +366,16 @@ export function installElementSystem(runtime: ElementRuntime) {
         const current = group?.children?.find(item => route.path.startsWith(item.path))
           || groups.filter(item => route.path.startsWith(item.path))
             .sort((a, b) => b.path.length - a.path.length)[0];
+        const nested = route.path.startsWith('/home/schedule/set') ? {parent: '档期管理', path: '/home/schedule', name: '档期设置'}
+          : route.path.startsWith('/home/schedule/order') ? {parent: '档期管理', path: '/home/schedule', name: '预约订单'}
+          : route.path.startsWith('/home/customer-manage/detail/') ? {parent: '客户管理', path: '/home/customer-manage', name: '客户详情'} : undefined;
+        const parentName = nested?.parent || group?.name;
+        const parentPath = nested?.path || group?.children?.[0].path;
         return h('nav', {class: 'app-location', 'aria-label': '当前位置'}, [
-          group && h('a', {class: 'app-location-parent', href: '#' + group.children![0].path,
-            onClick: (event: Event) => {event.preventDefault(); void router.push(group.children![0].path);}}, group.name),
-          group && h('span', {class: 'app-location-separator', 'aria-hidden': true}, '/'),
-          h('span', {'aria-current': 'page'}, current?.name || '片刻留光'),
+          parentName && parentPath && h('a', {class: 'app-location-parent', href: '#' + parentPath,
+            onClick: (event: Event) => {event.preventDefault(); void router.push(parentPath);}}, parentName),
+          parentName && h('span', {class: 'app-location-separator', 'aria-hidden': true}, '/'),
+          h('span', {'aria-current': 'page'}, nested?.name || (route.path === '/home/strong' ? '存储空间' : current?.name) || '片刻留光'),
         ]);
       };
     },
@@ -415,6 +476,13 @@ export function installElementSystem(runtime: ElementRuntime) {
     Navigation,
     LocationTrail,
     ChoiceBar,
+    WorkUploadEmpty,
+    UploadQueuePanel: createUploadQueuePanel(runtime),
+    ImageUploadProgress: createImageUploadProgress(runtime),
+    uploadProgress: activeUploadProgress,
+    EmptyState,
+    Input: runtime.Input,
+    UpdateScreen,
     createScheduleComponents(components: Record<string, any>) {
       return createScheduleComponents({...runtime, ...components, Dialog, ChoiceBar,
         confirm: (options: Record<string, any>) => window.__ONEFOLIO_UI__.confirm(options),

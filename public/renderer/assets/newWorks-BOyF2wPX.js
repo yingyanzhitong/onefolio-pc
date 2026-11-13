@@ -4187,7 +4187,7 @@ const Ma = { class: "bg-[#fff]" },
     "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAALESURBVFiF7ZfNSxRhGMB/s+lujl/opBC4G7mlXqxNvax0qYWIKAgF96iXNfoHIqpjSNCtS7gQFIK1lzoUBJWHCPIiJgbCLkntB1TKGH7N6m45HZbBZdhVZ3fHHNrfbZ535n1/vDzP874j8Ewd5iChkkJlkwq+kSTCoCBnD9v+lVdeBOzYqGWLThz0M656s4cPnrAeG52Mq/3bj1bAhqTttDWEIbPTj9Ra6wgDiHRbS1hFspawgMVSQsBesd9rnqhBPCZSFVVIfllDMfp90Tus+hlV/Yzu9f0bHZx+d46RB92cL2Q9a6UEFhQ2nMPLfYzsFv+eJN7xmofFiOXDlKJT/qD4mpH8Ltr0Y90NtAO0ijiDPXgBhqeY3OvcQrHXS63ghBDXsuPBHrwBN0N7ktB9uxOmtbUPiyRaqnmpj7eKONvr8ETXicytEjY6r2nCY1HiY1Hi+niwB297HZ65VcKX3vPK6LyGhKcvMOiuyeSgHn0x3p3j8fQSst9Fm5Ec3Q1DwuIhRH1sJY2c692fGyhPe7ne5MAZihGZWMj9nlEMCedqVTtV+tkjTATcDN33cLnrDU8K19ym6IMj4GYoXzcYnmJyJY18poFeXzNSsWvBPpx0oVimU+TqyYVgykkHUP+cWwChGJGAG/wurpSi+Ey/Xk4sIH/6xUfIXC2Lnc+wsLZzGtpJp49nU6qCg//htrYbvmakrkYkyY54c5aZUs9vWFgTOlmD1FK93aoWrnKnyYFTe44lCecSrq8sLo8NCS/3MVJXmbufNjlwLm4ST26hyBvIU0tEAO6dwtNopwpgKUXy4lF8AKspkqYLz68Rlg4jRddJrP1Gmf1FQk6hvEiQyPdDebwaacDFQHZsJY18+3NhLc6QcCHVHpxnZjmNoqXC13Xktz+IF/LHDCW4wO83lmtrZWGzKQubTVnYbMrCZlMWNpu/sgvX/QqHVvwAAAAASUVORK5CYII=",
   Un = {
     class:
-      "fixed left-1/2 top-1/2 z-[999999] flex h-[645px] w-[983px] translate-x-[-50%] translate-y-[-50%] flex-col rounded-[8px] br-2 bg-[#121212]",
+      "work-upload-preview",
   },
   bn = { key: 0, class: "over-limit-tip" },
   _n = ["innerHTML"],
@@ -4311,21 +4311,16 @@ const Ma = { class: "bg-[#fff]" },
                 compress: uploadMode.value === "compressed",
               }))),
             window.ipcRenderer.send("cancel-all-thumbnails"));
-        },
-        M = () => {
-          (R("close"), window.ipcRenderer.send("cancel-all-thumbnails"));
         };
       return (
         pl(async () => {
-          const y = await window.ipcRenderer.invoke("platform"),
-            f = w.works.filter((S) => S.type !== "uploader").length;
+          const f = w.works.filter((S) => S.type !== "uploader").length;
           D.value = w.previewList.map((S, q) => {
-            const Q =
-              y === "darwin"
-                ? S.path.split("/").pop() || ""
-                : S.path.split("\\").pop() || "";
+            const Q = S.name || S.path.split(/[\\/]/).pop() || "";
             return {
-              fileUrl: window.__YINGJI_FILE_URL__(S.path),
+              fileUrl: window.__ONEFOLIO_RAW__.isRawFile(Q) ? "" : window.__YINGJI_FILE_URL__(S.path),
+              raw: window.__ONEFOLIO_RAW__.isRawFile(Q),
+              previewError: "",
               imageUrl: "",
               name: Q,
               uniqueKey: Me(q + "_" + Q),
@@ -4340,6 +4335,12 @@ const Ma = { class: "bg-[#fff]" },
               file: S.path,
             };
           });
+          for (const file of D.value.filter(file => file.raw)) {
+            if (file.size > 100 * 1024 * 1024) {file.previewError = "RAW 文件不能超过 100 MB"; continue;}
+            window.ipcRenderer.invoke("generate-thumbnail", file.file)
+              .then(url => {file.fileUrl = url;})
+              .catch(() => {file.previewError = "RAW 预览失败，上传时将重试解码";});
+          }
         }),
         Zt(() => {
           Qe(() => {
@@ -4410,15 +4411,19 @@ const Ma = { class: "bg-[#fff]" },
                                           F(
                                             "div",
                                             {
-                                              class: "card",
+                                              class: I.raw ? "card raw-preview-card" : "card",
+                                              title: I.raw ? I.name : "",
                                               key: I.uniqueKey,
                                               "data-path": I.file,
                                             },
                                             [
+                                              I.raw && n("span", {class: "raw-format-badge"}, "RAW"),
+                                              I.raw && n("span", {class: "raw-file-name"}, I.name),
+                                              I.raw && n("span", {class: "raw-preview-state", style: {display: I.fileUrl ? "none" : "flex"}}, I.previewError || "正在生成预览…", 5),
                                               n(
                                                 "img",
                                                 {
-                                                  src: I.fileUrl,
+                                                  src: I.fileUrl || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'/%3E",
                                                   class:
                                                     "object-cover h-[100%] w-[100%]",
                                                   loading: "lazy",
@@ -4470,17 +4475,6 @@ const Ma = { class: "bg-[#fff]" },
                     { class: "aside" },
                     {
                       default: L(() => [
-                        n("div", { class: "close", onClick: M }, [
-                          ...(f[2] ||
-                            (f[2] = [
-                              n(
-                                "img",
-                                { src: Oo, class: "h-3 w-3", alt: "" },
-                                null,
-                                -1,
-                              ),
-                            ])),
-                        ]),
                         n("div", Dn, [
                           D.value.length > 0
                             ? (C(),
@@ -4537,8 +4531,8 @@ const Ma = { class: "bg-[#fff]" },
                           }, null, 8, ["modelValue"]),
                           n("p", { class: "upload-compression-hint" },
                             uploadMode.value === "compressed"
-                              ? `短边最多 ${Vl} px，JPEG 质量 90%`
-                              : "保留原始文件，支持 JPG、PNG、WebP，单张不超过 100 MB",
+                              ? `短边最多 ${Vl} px，JPEG 质量 90%；RAW 先转 PNG 再压缩`
+                              : "JPG、PNG、WebP 保留原文件；RAW 转为全尺寸 PNG 上传，单张不超过 100 MB",
                             1,
                           ),
                         ]),
@@ -5248,7 +5242,7 @@ const Ma = { class: "bg-[#fff]" },
         Ge = async () => {
           try {
             (await Vt(), await Ee());
-            const e = await window.ipcRenderer.invoke("open-folder-dialog");
+            const e = await window.ipcRenderer.invoke("open-work-folder-dialog");
             if (e.length === 0) return;
             ((b.value = e), (E.uploadPreview = !0));
           } catch (e) {
@@ -5272,7 +5266,7 @@ const Ma = { class: "bg-[#fff]" },
           ".tif",
           ".tiff",
           ".svg",
-          ".raw",
+          ...window.__ONEFOLIO_RAW__.accept.split(","),
         ],
         Ct = (e) => {
           if (
@@ -5300,7 +5294,7 @@ const Ma = { class: "bg-[#fff]" },
         ze = async () => {
           try {
             (await Vt(), await Ee());
-            const e = await window.ipcRenderer.invoke("open-file-dialog");
+            const e = await window.ipcRenderer.invoke("open-work-file-dialog");
             if (e.length === 0) return;
             ((b.value = e), (E.uploadPreview = !0));
           } catch (e) {
@@ -5483,8 +5477,11 @@ const Ma = { class: "bg-[#fff]" },
           var l, o, c;
           try {
             if (e.isCanceled) return;
+            e.processingStage = window.__ONEFOLIO_RAW__.isRawFile(e.name) ? "正在转换 RAW" : "";
             const a = await xt(e),
               u = Rt(a.size);
+            e.processingStage = "";
+            if (e.isCanceled) return;
             ((e.isBig = u),
               (e.size = a.size),
               (e.width = a.width),
@@ -5497,7 +5494,9 @@ const Ma = { class: "bg-[#fff]" },
               (T && (T.isCover = 1),
                 me(
                   e.name || "",
-                  "单张图片不能超过 100 MB",
+                  window.__ONEFOLIO_RAW__.isRawFile(e.name) && e.compress === false
+                    ? "RAW 转换后的 PNG 超过 100 MB，请选择压缩上传。"
+                    : "单张图片不能超过 100 MB",
                   String(e.size || ""),
                   "大小校验",
                 ));
@@ -5515,6 +5514,7 @@ const Ma = { class: "bg-[#fff]" },
                 e,
               );
           } catch (a) {
+            e.processingStage = "";
             return (
               ((l = a == null ? void 0 : a.message) == null
                 ? void 0
@@ -5541,6 +5541,8 @@ const Ma = { class: "bg-[#fff]" },
           }
         },
         xt = async (e) => {
+          const raw = window.__ONEFOLIO_RAW__.isRawFile(e.name);
+          if (raw && e.size > 100 * 1024 * 1024) throw new Error("RAW 文件不能超过 100 MB。");
           if (e.compress !== false) {
             const image = await window.ipcRenderer.invoke("compress-image", e.file, Vl, 90);
             return {
@@ -5549,7 +5551,7 @@ const Ma = { class: "bg-[#fff]" },
               type: "image/jpeg",
             };
           }
-          const extension = e.name.split(".").pop().toLowerCase();
+          const extension = raw ? "png" : e.name.split(".").pop().toLowerCase();
           const type = {
             jpg: "image/jpeg",
             jpeg: "image/jpeg",
@@ -5558,7 +5560,7 @@ const Ma = { class: "bg-[#fff]" },
           }[extension];
           if (!type) throw new Error("原图上传支持 JPG、PNG、WebP，请切换压缩上传。");
           const image = await window.ipcRenderer.invoke("get-image-info", e.file);
-          return { ...image, name: e.name, type };
+          return { ...image, name: raw ? e.name.replace(/\.[^.]+$/, "") + ".png" : e.name, type };
         },
         Ut = async (e) => {
           const t = x.value.filter((u) => !u.type),
@@ -5739,6 +5741,7 @@ const Ma = { class: "bg-[#fff]" },
         },
         Bt = () => {
           E.uploadPreview = !1;
+          window.ipcRenderer.send("cancel-all-thumbnails");
         },
         pt = () => {
           E.sortDialog = !0;
@@ -5880,7 +5883,7 @@ const Ma = { class: "bg-[#fff]" },
                       {
                         key: 0,
                         class:
-                          "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none z-10 cursor-pointer",
+                          "work-upload-empty-position",
                         onDragover: t[0] || (t[0] = mt(() => {}, ["prevent"])),
                         onDragenter: t[1] || (t[1] = mt(() => {}, ["prevent"])),
                         onDrop: mt(It, ["prevent"]),
@@ -5936,27 +5939,7 @@ const Ma = { class: "bg-[#fff]" },
                               }),
                             ]),
                             default: L(() => [
-                              t[10] ||
-                                (t[10] = n(
-                                  "span",
-                                  { class: "el-dropdown-link" },
-                                  [
-                                    n("img", {
-                                      class: "w-[228px] h-[228px]",
-                                      src: _o,
-                                      draggable: "false",
-                                    }),
-                                    n(
-                                      "div",
-                                      {
-                                        class:
-                                          "text-[#ccc] text-[14px] text-center mt-[18px] select-none",
-                                      },
-                                      "点击或拖拽图片/文件夹到此处上传",
-                                    ),
-                                  ],
-                                  -1,
-                                )),
+                              _(window.__ONEFOLIO_UI__.WorkUploadEmpty, {onImages: ze, onFolder: Ge}),
                             ]),
                             _: 1,
                           },
@@ -6054,7 +6037,7 @@ const Ma = { class: "bg-[#fff]" },
                                 webkitdirectory: "",
                                 directory: "",
                                 style: { display: "none" },
-                                accept: "image/*",
+                                accept: window.__ONEFOLIO_RAW__.accept,
                                 ref_key: "fileInput",
                                 ref: P,
                               },
@@ -6066,7 +6049,7 @@ const Ma = { class: "bg-[#fff]" },
                               {
                                 type: "file",
                                 style: { display: "none" },
-                                accept: "image/*",
+                                accept: window.__ONEFOLIO_RAW__.accept,
                                 ref_key: "imageInput",
                                 ref: H,
                                 multiple: "",
@@ -6133,10 +6116,10 @@ const Ma = { class: "bg-[#fff]" },
                                           ]))
                                         : Y("", !0),
                                       m.progress !== undefined && m.progress !== 100
-                                        ? n("div", {class: "image-upload-progress", "data-filename": m.name}, [
-                                            n("progress", {max: 100, value: typeof m.progress === "number" ? m.progress : 0, "aria-label": `${m.name || "图片"}上传进度`}),
-                                            n("span", null, typeof m.progress !== "number" ? "上传失败" : m.progress === 0 ? "等待上传" : m.progress >= 99 ? "正在确认 99%" : `上传中 ${m.progress}%`),
-                                          ])
+                                        ? (C(), F("div", {class: "image-upload-progress", "data-filename": m.name}, [
+                                            n("progress", {max: 100, value: typeof m.progress === "number" ? m.progress : 0, "aria-label": `${m.name || "图片"}上传进度`}, null, 8, ["value", "aria-label"]),
+                                            n("span", null, typeof m.progress !== "number" ? "上传失败" : m.processingStage ? m.processingStage : m.progress === 0 ? "等待上传" : m.progress >= 99 ? "正在确认 99%" : `上传中 ${m.progress}%`, 1),
+                                          ]))
                                         : Y("", !0),
                                       m.progress === "上传失败"
                                         ? (C(),
@@ -6364,7 +6347,7 @@ const Ma = { class: "bg-[#fff]" },
                 ke(
                   _(
                     ht,
-                    { visible: p(E).fileuploadDialog, hideClose: !0 },
+                    { visible: p(E).fileuploadDialog, title: "上传任务", "class-name": "w-[960px] upload-task-dialog", onClose: Tt },
                     {
                       default: L(() => [
                         _(
@@ -6397,8 +6380,9 @@ const Ma = { class: "bg-[#fff]" },
                   ? (C(),
                     pe(
                       ht,
-                      { key: 1, visible: p(E).uploadPreview, hideClose: !0 },
+                      { key: 1, visible: p(E).uploadPreview, "class-name": "w-[960px] work-upload-preview-dialog", onClose: Bt },
                       {
+                        title: L(() => ["上传作品图片"]),
                         default: L(() => [
                           _(
                             Mn,
@@ -7750,15 +7734,16 @@ const hi = { class: "upladList" },
               [
                 _(
                   $,
-                  { class: "flex h-screen w-screen" },
+                  { class: "work-editor-root flex h-screen w-screen" },
                   {
                     default: L(() => [
                       _(
                         o,
-                        { class: "header" },
+                        { class: "header work-editor-header" },
                         {
                           default: L(() => [
                             _(window.__ONEFOLIO_UI__.BackButton, {onClick: dt}),
+                            n("h1", {class: "ui-editor-title"}, "作品编辑"),
                             e[10] ||
                               (e[10] = n(
                                 "div",
@@ -7776,7 +7761,7 @@ const hi = { class: "upladList" },
                             default: L(() => [
                               _(
                                 te,
-                                { class: "w-[278px] bg-[#1B1B1C] p-[24px]" },
+                                { class: "work-editor-settings w-[278px] bg-[#1B1B1C] p-[24px]" },
                                 {
                                   default: L(() => [
                                     _(
@@ -8171,7 +8156,7 @@ const hi = { class: "upladList" },
                               ),
                               _(
                                 m,
-                                { class: "bg-[#121212]" },
+                                { class: "work-editor-images bg-[#121212]" },
                                 {
                                   default: L(() => [
                                     _(
@@ -8197,7 +8182,7 @@ const hi = { class: "upladList" },
                                 _(
                                   te,
                                   {
-                                    class: "bg-[#121212] !w-[270px] pr-[20px]",
+                                    class: "work-editor-preview bg-[#121212] !w-[270px] pr-[20px]",
                                   },
                                   {
                                     default: L(() => [

@@ -1,0 +1,225 @@
+/* Business page layout. Element Plus controls retain the shared 32px density. */
+:root {
+  --ui-space-xs: 4px;
+  --ui-space-sm: 8px;
+  --ui-space-md: 12px;
+  --ui-space-lg: 16px;
+  --ui-space-section: 24px;
+  --ui-content-radius: 4px;
+}
+#app-shell {font-size: 14px; line-height: 1.5;}
+#app-shell ::selection {background: var(--app-accent-subtle); color: var(--app-text);}
+#app-shell :is(input, textarea) {caret-color: var(--app-accent);}
+#app-shell :is(button, a, [tabindex='0']):focus-visible {outline: 2px solid var(--app-accent); outline-offset: 2px;}
+#app-shell :is(h1, h2, h3) {color: var(--app-text);}
+#app-shell .ui-editor-title {margin: 0 0 0 20px; font-size: 16px; font-weight: 500; line-height: 24px;}
+#app-shell .ui-empty-state {display: flex; min-height: 280px; padding: 48px 24px; flex-direction: column; align-items: center; justify-content: center; text-align: center;}
+#app-shell .ui-empty-state h2 {margin: 0; font-size: 16px; font-weight: 500;}
+#app-shell .ui-empty-state p {max-width: 48ch; margin: 12px 0 20px; color: var(--app-muted); line-height: 1.7;}
+
+/* Align every list's filters and actions on the same baseline. */
+#app-shell .app-business-main {min-width: 0; overflow: auto; background: var(--app-canvas);}
+#app-shell .app-business-main > .app-container {padding: 24px; box-sizing: border-box;}
+#app-shell .app-business-main .filter-bar {display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;}
+#app-shell .app-business-main .filter-bar .filter-row {display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0;}
+#app-shell .app-business-main .action-row {display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-left: auto;}
+#app-shell .app-business-main .action-row .el-button {margin-left: 0;}
+#app-shell .app-business-main .search-select {width: 160px; max-width: 100%; background: transparent;}
+#app-shell .app-business-main .el-pagination {padding: 20px 0; justify-content: flex-end; font-weight: 400;}
+#app-shell .app-business-main .el-table {
+  --el-table-bg-color: var(--app-panel);
+  --el-table-tr-bg-color: var(--app-panel);
+  --el-table-header-bg-color: var(--app-subtle);
+  --el-table-row-hover-bg-color: var(--app-subtle);
+  --el-table-border-color: var(--el-border-color-lighter);
+  --el-table-text-color: var(--app-text);
+  --el-table-header-text-color: var(--app-muted);
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+#app-shell .app-business-main .el-table tr {background: var(--el-table-tr-bg-color) !important; color: var(--app-text) !important;}
+#app-shell .app-business-main .el-table th.el-table__cell {background: var(--el-table-header-bg-color) !important; color: var(--app-muted) !important; font-weight: 500 !important;}
+#app-shell .app-business-main .el-table td.el-table__cell {padding: 12px 0;}
+#app-shell .app-business-main .el-table .cell {font-size: 14px; line-height: 22px; font-weight: inherit;}
+#app-shell .app-business-main .el-table .el-table__empty-block {min-height: 240px;}
+#app-shell .app-business-main .el-table .el-table__empty-text {color: var(--el-text-color-secondary);}
+
+/* Form controls share borders, label rhythm and a readable content width. */
+#app-shell .el-form-item__label {color: var(--el-text-color-regular); font-size: 14px; font-weight: 400; line-height: 32px;}
+#app-shell .el-form--label-top .el-form-item__label {padding: 0; margin-bottom: 8px; line-height: 20px;}
+#app-shell .el-form-item__content {min-width: 0; line-height: 32px;}
+#app-shell .el-input:not(.el-input--small, .el-input--large) {height: 32px !important; min-height: 32px;}
+#app-shell .element-system-dialog :is(.el-input__wrapper, .el-select__wrapper) {height: 32px !important; min-height: 32px; box-shadow: inset 0 0 0 1px var(--app-border) !important;}
+#app-shell .el-textarea__inner {min-height: 96px; padding: 8px 11px; font-size: 14px; line-height: 22px; resize: vertical;}
+#app-shell .el-form-item__error {padding-top: 4px; font-size: 12px; line-height: 18px;}
+#app-shell .el-button--primary:is(:disabled, .is-disabled) {
+  --el-button-disabled-bg-color: var(--el-color-primary-light-5);
+  --el-button-disabled-border-color: var(--el-color-primary-light-5);
+  --el-button-disabled-text-color: #fff;
+}
+#app-shell .element-system-dialog {border-radius: 8px !important;}
+#app-shell .element-system-dialog .el-dialog__body :is(.el-form, .panel) {max-width: 100%; height: auto !important; min-height: 0;}
+#app-shell .element-system-dialog .el-form .tabs {margin-top: 20px;}
+#app-shell .element-system-dialog .el-form .tabs > .app-choice-bar {margin-bottom: 20px;}
+#app-shell .element-system-dialog .panel .btMargin {padding-bottom: 0 !important;}
+#app-shell .element-system-dialog .onle-name:after {display: none;}
+#app-shell .element-system-dialog .el-input .el-input__wrapper {border-radius: 4px !important;}
+#app-shell .element-system-dialog .footer {align-items: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--el-border-color-lighter);}
+#app-shell .element-system-dialog .el-form > .el-form-item:last-child {margin-bottom: 0 !important;}
+#app-shell .el-dialog__header .el-button {height: 24px; min-height: 24px;}
+#app-shell .el-popper {border-radius: 4px !important;}
+#app-shell :is(.account-menu, .video-upload-menu).el-popper {border-radius: 6px !important;}
+
+/* Compact placeholders are drawn once at their innermost image container. */
+#app-shell :is(.upload-image, .el-image-bg, .ui-upload-tile):has(img[src*='/Upload-Picture']):not(:has(.el-image-bg)) {
+  position: relative;
+  background: var(--app-subtle) !important;
+  border: 1px dashed var(--app-border) !important;
+  border-radius: 4px;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+#app-shell :is(.upload-image, .el-image-bg, .ui-upload-tile):has(img[src*='/Upload-Picture']):not(:has(.el-image-bg)):hover {border-color: var(--app-accent) !important; background: var(--app-accent-subtle) !important;}
+#app-shell :is(.upload-image, .el-image-bg, .ui-upload-tile):has(img[src*='/Upload-Picture']):not(:has(.el-image-bg)) img[src*='/Upload-Picture'] {visibility: hidden;}
+#app-shell :is(.upload-image, .el-image-bg, .ui-upload-tile):has(img[src*='/Upload-Picture']):not(:has(.el-image-bg))::before {
+  content: ''; position: absolute; width: 18px; height: 18px; left: calc(50% - 9px); top: calc(38% - 9px);
+  background: var(--app-accent);
+  -webkit-mask: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+#app-shell :is(.upload-image, .el-image-bg, .ui-upload-tile):has(img[src*='/Upload-Picture']):not(:has(.el-image-bg))::after {
+  content: '上传图片'; position: absolute; top: 60%; left: 0; right: 0;
+  font-size: 12px; line-height: 18px; color: var(--app-muted); text-align: center; pointer-events: none;
+}
+
+/* Work editor: metadata, image workspace and phone preview have explicit roles. */
+#app-shell .work-editor-root {overflow: hidden;}
+#app-shell .work-editor-header {gap: 0;}
+#app-shell .work-editor-settings.el-aside {width: 280px !important; padding: 24px !important; background: var(--app-panel) !important; overflow-y: auto;}
+#app-shell .work-editor-settings .el-form {width: 100%;}
+#app-shell .work-editor-settings .right-online {display: flex; flex-direction: row; justify-content: space-between; gap: 16px; align-items: center; margin-bottom: 16px !important;}
+#app-shell .work-editor-settings .right-online .el-form-item__label {padding: 0; margin: 0;}
+#app-shell .work-editor-settings .right-online .el-form-item__content {flex: 0 0 auto;}
+#app-shell .work-editor-images.el-main {display: flex; min-width: 0; min-height: 0; padding: 24px; background: var(--app-canvas) !important;}
+#app-shell .work-editor-images > .app-container {display: flex; flex-direction: column; min-height: 0; gap: 20px; padding: 0;}
+#app-shell .work-editor-images .filter-bar {flex: 0 0 auto; padding: 0;}
+#app-shell .work-editor-images .work-upload-toolbar {display: flex; align-items: center; gap: 12px; margin: 0;}
+#app-shell .work-editor-images .work-upload-toolbar .el-button {margin: 0; width: auto; min-width: 80px;}
+#app-shell .work-editor-images .sort-tip {font-size: 12px; color: var(--app-muted); line-height: 20px;}
+#app-shell .work-editor-images > .app-container > .el-scrollbar {height: auto !important; flex: 1; min-height: 0;}
+#app-shell .work-editor-images .app-container:has(.work-upload-empty-position) > .el-scrollbar {display: none;}
+#app-shell .work-upload-empty-position {position: static; flex: 1; display: flex; align-items: flex-start; justify-content: center; min-height: 0;}
+#app-shell .work-upload-empty-position > .el-dropdown {display: block; width: 100%;}
+#app-shell .work-upload-empty {
+  width: 100%; min-height: 320px; box-sizing: border-box; padding: 40px 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 1px dashed var(--app-border); border-radius: 6px;
+  background: var(--app-panel); text-align: center; cursor: pointer;
+}
+#app-shell .work-upload-empty:hover {border-color: var(--app-accent);}
+#app-shell .work-upload-empty .work-upload-empty-icon {font-size: 32px; color: var(--el-text-color-secondary);}
+#app-shell .work-upload-empty h2 {margin: 16px 0 8px; font-size: 16px; line-height: 24px; font-weight: 500;}
+#app-shell .work-upload-empty-description {margin: 0; color: var(--app-muted); font-size: 14px; line-height: 22px;}
+#app-shell .work-upload-empty-actions {display: flex; gap: 12px; margin-top: 24px;}
+#app-shell .work-upload-empty-actions .el-button {margin: 0;}
+#app-shell .work-upload-empty-formats {margin: 16px 0 0; color: var(--el-text-color-secondary); font-size: 12px; line-height: 20px;}
+#app-shell .work-editor-preview.el-aside {width: 280px !important; padding: 24px 20px 24px 0 !important; border: 0; background: var(--app-canvas) !important; overflow: auto;}
+#app-shell .work-editor-preview .title {color: var(--app-muted); font-size: 12px;}
+
+/* Configuration pages use sections instead of oversized floating controls. */
+#app-shell[data-page='homepage'] .homepage-choice-bar {margin-bottom: 20px;}
+#app-shell[data-page='homepage'] .homepage-choice-bar .el-button {height: 40px; min-width: 100px;}
+#app-shell[data-page='homepage'] .homepage-content-panel {border: 1px solid var(--el-border-color-lighter); border-radius: 4px; background: var(--app-panel);}
+#app-shell[data-page='homepage'] .homepage-profile {padding: 20px 24px; border: 1px solid var(--el-border-color-lighter); border-radius: 4px; background: var(--app-panel);}
+#app-shell[data-page='homepage'] .homepage-profile > .flex > img {width: 80px !important; height: 80px !important;}
+#app-shell[data-page='homepage'] .homepage-profile .ml-8 {margin-left: 24px;}
+#app-shell[data-page='homepage'] .homepage-profile .grid {gap: 8px 24px;}
+#app-shell[data-page='homepage'] .homepage-profile [class~='text-[20px]'] {font-size: 18px; font-weight: 500;}
+#app-shell[data-page='homepage'] .homepage-content-panel .el-form {max-width: 760px;}
+#app-shell[data-page='homepage'] .homepage-content-panel hr {border-color: var(--el-border-color-lighter);}
+#app-shell[data-page='schedule-settings'] .el-form {max-width: 760px;}
+#app-shell[data-page='schedule-settings'] .app-business-main {padding: 24px;}
+#app-shell[data-page='schedule-settings'] .app-business-main > div {padding: 24px; background: var(--app-panel); border: 1px solid var(--el-border-color-lighter); border-radius: 4px;}
+#app-shell[data-page='orders'] .app-business-main > div {padding: 24px;}
+#app-shell[data-page='storage'] .app-business-main > div {padding: 24px;}
+#app-shell[data-page='customer-detail'] .app-business-main > div {padding: 24px;}
+#app-shell[data-page='selection-editor'] .el-aside {padding: 24px; background: var(--app-panel) !important;}
+#app-shell[data-page='selection-editor'] .el-main {min-width: 0; padding: 24px; background: var(--app-canvas) !important;}
+#app-shell[data-page='selection-editor'] .el-main .filter-row {display: flex; align-items: center; gap: 16px; margin-bottom: 20px;}
+#app-shell[data-page='selection-editor'] .el-aside .el-textarea__inner {min-height: 96px;}
+#app-shell[data-page='selection-editor'] .selection-editor-right {width: 280px !important; overflow-y: auto;}
+#app-shell .selection-editor-right .app-choice-bar {display: flex; width: 100%;}
+#app-shell .selection-editor-right .app-choice-bar .el-button {flex: 1; padding-inline: 12px; white-space: nowrap;}
+#app-shell[data-page='update'] #app {min-height: 100dvh; overflow: auto;}
+
+@media (max-width: 1200px) {
+  #app-shell .work-editor-settings.el-aside {width: 260px !important; padding: 20px !important;}
+  #app-shell .work-editor-preview.el-aside {width: 270px !important; padding-right: 16px !important;}
+  #app-shell .work-editor-images.el-main {padding: 20px;}
+  #app-shell .app-business-main .filter-bar {gap: 12px;}
+  #app-shell .work-upload-empty {min-height: 300px; padding-inline: 20px;}
+}
+
+/* Native Element Plus input groups, loading masks and long-form dialogs. */
+#app-shell .el-input-group {display: inline-flex; height: 32px; box-sizing: border-box; border: 1px solid var(--app-border); border-radius: 4px; background: var(--app-panel); overflow: hidden;}
+#app-shell .el-input-group > .el-input__wrapper {flex: 1; min-width: 0; height: 30px !important; min-height: 30px; border-radius: 0 !important; box-shadow: none !important;}
+#app-shell .el-input-group:focus-within {border-color: var(--app-accent);}
+#app-shell :is(.el-input-group__append, .el-input-group__prepend) {display: flex; align-items: center; padding: 0 12px; color: var(--app-muted); background: var(--app-subtle) !important; border: 0; box-shadow: none; border-radius: 0; left: auto !important;}
+#app-shell .el-input-group__append {border-left: 1px solid var(--app-border);}
+#app-shell .el-input-group__prepend {border-right: 1px solid var(--app-border);}
+#app-shell .element-system-dialog .el-dialog__body > .el-scrollbar {height: auto !important; padding: 0 !important;}
+#app-shell .element-system-dialog .el-dialog__body > .el-scrollbar .el-scrollbar__wrap {max-height: calc(100dvh - 230px);}
+#app-shell .element-system-dialog .el-dialog__body > div:last-child:has(> .el-button) {display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; padding: 20px 0 0 !important; border-top: 1px solid var(--el-border-color-lighter);}
+#app-shell .element-system-dialog .el-dialog__body > div:last-child:has(> .el-button) .el-button {margin: 0; min-width: 80px;}
+#app-shell .element-system-dialog .el-form-item .el-scrollbar:has(.upload-image) {height: auto !important; min-height: 96px; max-height: 240px;}
+#app-shell .el-loading-mask {background: var(--el-mask-color) !important; z-index: 10;}
+#app-shell .el-loading-mask.is-fullscreen {z-index: 3000;}
+#app-shell .ui-update-page {width: min(640px, calc(100% - 48px)); min-height: 400px; margin: 80px auto; padding: 24px; box-sizing: border-box; border: 1px solid var(--el-border-color-lighter); border-radius: 4px; background: var(--app-panel);}
+#app-shell .ui-update-header {display: flex; align-items: center; gap: 20px;}
+#app-shell .ui-update-header h1 {margin: 0; font-size: 18px; font-weight: 500;}
+
+#app-shell[data-page='schedule-settings'] .el-divider--vertical {display: none;}
+#app-shell[data-page='schedule-settings'] .app-business-main .el-main {padding: 24px !important; background: transparent !important;}
+#app-shell[data-page='schedule-settings'] .schedule-week-button {margin: 0; min-width: 64px;}
+#app-shell[data-page='schedule-settings'] [class~='text-[18px]'] {font-size: 16px; font-weight: 500;}
+#app-shell[data-page='schedule-settings'] [class~='w-[550px]'] {width: min(100%, 640px);}
+#app-shell .work-upload-preview {display: flex; flex-direction: column; width: 100%; height: min(520px, calc(100dvh - 180px)); min-height: 320px; color: var(--app-text);}
+#app-shell .work-upload-preview .el-container {min-height: 0;}
+#app-shell .work-upload-preview .el-main {padding: 0 24px 0 0 !important; background: var(--app-panel) !important;}
+#app-shell .work-upload-preview .el-scrollbar {height: 100% !important; min-height: 0;}
+#app-shell .work-upload-preview .aside {display: flex; flex-direction: column; width: 240px !important; padding: 0 0 0 24px !important; border-left: 1px solid var(--el-border-color-lighter); border-right: 0; background: var(--app-panel) !important;}
+#app-shell .work-upload-preview .image-stacked {height: 112px; margin: 0 0 16px;}
+#app-shell .work-upload-preview .image-stacked .el-image {width: 100%; height: 100%;}
+#app-shell .work-upload-preview .file-stats {padding: 0;}
+#app-shell .work-upload-preview .file-stats .item {margin-top: 12px; font-size: 13px;}
+#app-shell .work-upload-preview .upload-compression-choice {margin-top: 20px;}
+#app-shell .work-upload-preview .upload-compression-choice .app-choice-bar {margin-bottom: 12px;}
+#app-shell .work-upload-preview .footer-style {position: static; width: 100%; padding: 20px 0 0; margin-top: auto;}
+#app-shell .work-upload-preview .footer-style .el-button {width: 100%; margin: 0;}
+#app-shell .work-upload-preview .work-card {gap: 12px;}
+#app-shell .work-upload-preview .work-card .card {border: 1px solid var(--app-border); border-radius: 4px;}
+#app-shell .ui-config-input {padding: 0 !important; background: transparent !important;}
+#app-shell .selection-share-error {font-size: 13px; line-height: 22px; color: #606266; text-align: center; padding: 16px 0;}
+#app-shell .home-module-card {max-width: 760px; min-height: 80px; border: 1px solid var(--el-border-color-lighter); border-radius: 4px; background: var(--app-panel) !important;}
+#app-shell .home-module-card:hover {border-color: var(--app-accent); background: var(--app-accent-subtle) !important;}
+#app-shell .ui-profile-form {max-height: calc(100dvh - 240px); overflow-y: auto; padding: 0 2px 0 0;}
+#app-shell .ui-profile-form > .flex > .flex-1 {min-width: 0;}
+#app-shell .ui-profile-form .region-name {width: 100%;}
+#app-shell .ui-profile-form [class~='w-[130px]'] {width: auto;}
+#app-shell .ui-profile-form [class~='bg-[#2C2C2C]']:has(> .el-button) {padding: 0; background: transparent !important;}
+#app-shell .ui-cover-dialog .el-scrollbar {height: 160px !important;}
+#app-shell .ui-cover-dialog .el-dialog__body > div:first-child {height: auto !important; min-height: 200px;}
+html[data-theme='dark'] #app-shell[data-page='calendar'] .el-calendar {background: transparent !important;}
+html[data-theme='dark'] #app-shell[data-page='calendar'] .el-calendar-table {background: var(--app-panel) !important; border-collapse: collapse;}
+html[data-theme='dark'] #app-shell[data-page='calendar'] .el-calendar-table th {background: var(--app-canvas); color: var(--app-muted); font-weight: 500;}
+html[data-theme='dark'] #app-shell[data-page='calendar'] .el-calendar-table td {border: 1px solid var(--el-border-color-lighter) !important; background: var(--app-panel) !important;}
+html[data-theme='dark'] #app-shell[data-page='calendar'] .el-calendar-day {background: var(--app-panel) !important; border: 1px solid transparent !important;}
+html[data-theme='dark'] #app-shell[data-page='calendar'] .el-calendar-table :is(.black-expired, .black-disabled) {background: transparent !important; color: var(--app-muted);}
+html[data-theme='dark'] #app-shell[data-page='calendar'] .el-calendar-day:hover {background: var(--app-subtle) !important;}
+html[data-theme='dark'] #app-shell[data-page='calendar'] .el-calendar-table td:is(.is-today, .is-selected) .el-calendar-day {background: var(--app-accent-subtle) !important; border-color: var(--app-accent) !important;}
+#app-shell[data-page='calendar'] .el-calendar-day {padding: 8px !important;}
+#app-shell[data-page='calendar'] .date-class {display: flex; gap: 6px; align-items: baseline; min-width: 0; white-space: nowrap;}
+#app-shell[data-page='calendar'] .date-class > div:first-child {margin: 0; font-size: 14px;}
+@media (max-width: 1400px) {
+  #app-shell[data-page='calendar'] .date-class > div:last-child {display: none;}
+}

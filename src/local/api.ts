@@ -184,6 +184,14 @@ export function createLocalApi(repo: Repository, notify: (message: string) => vo
         data = true; break;
       }
       case 'selectPhoto/batchRemoveDetail': repo.remove('selectPhotoDetail', input.ids ?? []); data = true; break;
+      case 'selectPhoto/reopen': {
+        const project = repo.rows('selectPhoto').find(row => String(row.id) === String(input.id));
+        if (!project) throw new Error('选片项目不存在');
+        if (!input.preserveSelected) for (const photo of repo.rows('selectPhotoDetail').filter(row => String(row.selectPhotoId) === String(input.id) && Number(row.type) === 0))
+          repo.upsert('selectPhotoDetail', {...photo, isSelected: 0, selectNote: '', labelContent: ''});
+        repo.upsert('selectPhoto', {...project, status: 2, ...(!input.preserveSelected ? {selectedTotal: 0, addPhotoAmountTotal: 0} : {})});
+        data = true; break;
+      }
       case 'selectPhoto/updateShootingTime':
         for (const row of input.items ?? []) {
           const previous = repo.rows('selectPhotoDetail').find(item => String(item.id) === String(row.id));

@@ -11,7 +11,8 @@ const root = path.resolve(import.meta.dirname, "../..");
 const output = path.join(root, "reports/backend-fidelity/flows");
 await mkdir(output, { recursive: true });
 const backend = await startDesktopFixture();
-const reference = await prepareReference(root);
+// 行为对照仍校验原包全部文件；统一视觉后的业务回归不要求目标CSS与原包相同。
+const reference = await prepareReference(root, process.env.FOLIO_COMPARE_VISUAL_RESOURCES !== '0');
 const referenceServer = createServer(async (req, res) => {
   try {
     const pathname = new URL(req.url!, "http://localhost").pathname.replace(

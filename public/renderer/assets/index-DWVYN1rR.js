@@ -90,6 +90,7 @@ import {
             l.invoke("business:restart"));
         };
       return (d, e) => {
+        if (document.documentElement.dataset.runtime === "browser") return t(window.__ONEFOLIO_UI__.UpdateScreen);
         var h;
         const o = R,
           U = D,

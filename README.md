@@ -30,13 +30,21 @@ cargo install wasm-bindgen-cli --version 0.2.130 --locked
 
 `npm run test:web-deployment` 使用隔离 Docker Nginx 验证三代保留、并发发布、静态文件类型、缓存与切换期间的 800 次读取。主页与上传回归使用 `PG_TEST_CONFIG=<独立数据库连接文件> npm run test:web-publishing`，执行资料、导航、封面、品牌介绍、模板、布局和作品多图的界面保存与刷新。线上回归使用 `FOLIO_TEST_URL` 和 `FOLIO_WEB_SESSION_FILE` 指定独立测试账号，后者只存放在忽略目录的私有文件中。
 
-腾讯 COS 桶已按 `deploy/cos-cors.xml` 允许当前网页来源的 GET、HEAD 与 POST，实际文件通过后端签名表单直传。增加新的网页域名时，需要同步配置对应来源。线上验收可使用 `YINGJI_BROWSER_ENGINE=webkit` 选择 WebKit。每张图片通过 XHR 回报上传进度，后端确认完成前最多显示 99%。本地版本已接入公开作品分享小程序码，生成失败时可重试；这部分后端改动尚未部署。使用 `PG_TEST_CONFIG=<独立数据库连接文件> npx tsx scripts/test-upload-progress.ts` 验证限速多图上传、保存和二维码重试。
+腾讯 COS 桶已按 `deploy/cos-cors.xml` 允许当前网页来源的 GET、HEAD 与 POST，实际文件通过后端签名表单直传。增加新的网页域名时，需要同步配置对应来源。线上验收可使用 `YINGJI_BROWSER_ENGINE=webkit` 选择 WebKit。每张图片通过 XHR 回报上传进度，后端确认完成前最多显示 99%。已接入公开作品分享小程序码，生成失败时可重试。使用 `PG_TEST_CONFIG=<独立数据库连接文件> npx tsx scripts/test-upload-progress.ts` 验证限速多图上传、保存和二维码重试。
+
+本地 COS 直传白名单包含 `http://127.0.0.1:1420`、`http://127.0.0.1:1432` 及这两个端口的 `localhost` 来源，不使用通配来源。更换调试端口时需同步 COS 配置，否则浏览器预检被拒绝，队列会显示“媒体上传连接中断”。`npx tsx scripts/test-selection-upload-states.ts` 使用隔离数据验证选片空状态、多文件失败队列、重试和关闭，不上传到真实 COS。
+
+网页选择文件夹优先使用 `showDirectoryPicker({mode: 'read'})`，递归读取支持的图片，不再走目录上传输入框。不支持该接口时保留 `webkitdirectory`，浏览器可能继续显示目录上传确认；必要的目录访问授权由浏览器控制，应用不屏蔽。直接拖入文件夹或多选图片可使用其他添加路径。选片卡片和上传任务显示处理、排队、传输百分比和后端确认状态；处理中使用不确定进度，确认前最多 99%。`npx tsx scripts/test-selection-upload-progress.ts` 验证这些阶段和处理失败，目录授权句柄及网络传输使用隔离替身，图片字节读取及 WASM 压缩使用实际实现。
 
 登录页标识为“片刻留光管理后台”，使用微信扫码确认。页面右上角提供“跟随系统／亮色／暗色”三个选项，首次访问默认跟随系统。选择保存在 `onefolio.theme`，刷新后及同源标签页同步生效，跟随系统时实时响应系统配色变化。侧栏顶部显示品牌图标和“片刻留光”。亮色业务样式由 `scripts/build-theme.mjs` 从原业务 CSS 生成，`predev` 和 `prebuild` 自动执行。
 
 工作区面板、按钮、快捷键及桌面菜单已移除。选片中的原文件匹配、复制和移动使用用户授权的目录，需要支持 `showDirectoryPicker` 的浏览器。每个文件先完成写入，再执行移动操作的源文件删除；部分失败会单独列出。
 
 启动预览后，可执行 `YINGJI_TEST_URL=http://127.0.0.1:4173 npm run test:web-images` 验证生产构建的 WASM、压缩、缩略图和授权目录操作。目录测试使用隔离的浏览器 OPFS 测试数据。
+
+作品上传可选择常见相机 RAW 扩展名（ARW、DNG、CR2/CR3、NEF、RAF 等），具体相机编码支持以 LibRaw 解码结果为准。选片预览保留原文件名与 RAW 标识。RAW 由 `@colorhythm/libraw-wasm` 在独立 Worker 中显影为相机白平衡、sRGB、8 位全尺寸 PNG；“原图上传”上传此 PNG，“压缩上传”先生成 PNG，再交给已有 Rust/WASM 核心缩放并编码 JPEG。RAW 源文件不会改写或上传。输入和最终上传文件仍受 100 MB 限制，PNG 过大时提示切换压缩上传。解码任务排队执行，每个任务结束释放 LibRaw Worker，预览关闭时取消未完成的 RAW 预览。
+
+启动预览后，可运行 `YINGJI_TEST_URL=http://127.0.0.1:4173 npm run test:raw-images -- /路径/照片.ARW /路径/照片.DNG`，使用独立本地浏览器上下文验证 RAW 预览、PNG/JPEG 字节、源文件不变、坏图隔离和取消恢复。加 `YINGJI_BROWSER_ENGINE=webkit` 可复验 WebKit。第三方声明和 LibRaw 许可证位于 `public/third-party/libraw/`。
 
 桌面图片信息和压缩结果通过二进制返回，超过 512 KiB 时使用 Tauri Channel 分块传输，前端桥接仍返回图片元数据及 Uint8Array。
 
@@ -70,7 +78,7 @@ npm run bench:tauri-images
 
 ## 后端边界
 
-默认联网模式通过 `src/adapters/server.ts` 将恢复客户端的接口映射到 `/v1/desktop/*`。后端位于同级 `../onefolio/backend`，复用密码账号、Bearer会话、D1、上传预占和COS签名表单。作品、套餐、主页和布局与小程序共用数据；客户、档期、选片、预设等按租户逐行存入 `desktop_records`，并发冲突返回409。
+默认联网模式通过 `src/adapters/server.ts` 将恢复客户端的接口映射到 `/v1/desktop/*`。后端位于同级 `../onefolio/backend`，使用 PostgreSQL、Redis、Bearer会话、上传预占和COS签名表单。作品、套餐、主页和布局与小程序共用数据；客户、档期、选片等按租户存入对应领域表，并发冲突返回409。
 
 网页入口为 `https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com/`。网页通过同源 `/api` 调用后端，原有 `/v1` 路径供小程序和桌面使用。CloudBase 的 `onefolio-relay` HTTP 云函数经私网入口 `10.0.0.14:8082` 访问服务器，网页由 `web:8080` 提供，接口由两个 API 实例提供。
 
@@ -78,13 +86,15 @@ Tauri 默认 API 和 Vite 开发代理目标为同一 CloudBase HTTPS 入口。�
 
 网页发布执行 `npm run deploy:web`，通过 CloudBase 入口校验，保留当前和上一版资源。首次用浏览器访问默认测试域名时，CloudBase 会显示“页面访问提示”，点击“确定访问”后进入后台。
 
-登录页只提供微信扫码确认，进入页面自动生成二维码。主账号和子账号先统一入口，子账号微信绑定及权限后续实现。客户储值是线下收款记账，按分核算并保存流水；充值不会发起微信或支付宝扣款。短信、子账号权限、在线支付及客户远程选片入口尚未接入，明确返回不可用。
+登录页只提供微信扫码确认，进入页面自动生成二维码。主账号和子账号先统一入口，子账号微信绑定及权限后续实现。客户储值是线下收款记账，按分核算并保存流水；充值不会发起微信或支付宝扣款。短信、子账号权限和在线支付尚未接入，明确返回不可用。
+
+在线选片补齐电脑端管理、客户网页、小程序衔接、备注标记、幂等提交、重新选片与精修交付。网页 0.1.10 对应后端 1.1.23；选片接口已在线上，发布同时同步大项目请求的入口限制。范围、平台限制、性能与验收记录见 [在线选片迁移](docs/online-selection-migration.md)。
 
 调试时可通过 `VITE_DATA_MODE=local` 使用本地模式。本地数据使用 `src/local/api.ts`，元数据额外备份到桌面应用数据目录，媒体保存在 `media/`，缩略图保存在缓存目录。联网模式的业务编辑写入后端。现有本地数据保留，可切回本地模式继续使用。
 
 本地持久化数据包含页面信息和媒体引用，媒体文件独立保存。跨应用原生拖出图片尚未接入，使用本地导出操作。导入图片支持JPEG/PNG/WebP/GIF/BMP/TIFF，RAW按原字节匹配复制/移动。导出JPEG应用EXIF方向，不完整保留原始EXIF。视频播放取决于系统WebKit解码支持。
 
-联网验收使用隔离HTTP服务和真实D1 SQL，媒体留在本机模拟COS。原版1.2.8未修改渲染器和OneFolio访问同一个后端，配对截图、真实控件操作和数据库结果见 [后端接入验收报告](reports/backend-fidelity/index.html)。该报告不代表原站生产服务、真实支付或生产COS部署验证。
+早期后端接入验收使用隔离HTTP服务和D1 SQL，媒体留在本机模拟COS。原版1.2.8未修改渲染器和OneFolio访问同一个后端，配对截图、真实控件操作和数据库结果见 [历史后端接入验收报告](reports/backend-fidelity/index.html)。该报告不代表原站生产服务、真实支付或生产COS部署验证；当前在线选片验收已使用 PostgreSQL / Redis。
 
 复验命令如下。先在 `../onefolio/backend` 执行 `npm test` 生成后端构建，再在本目录启动 `npm run dev -- --port 1430`。
 
@@ -142,7 +152,7 @@ npx tsx scripts/fidelity/report.ts
 
 ## 自动构建与应用内更新
 
-GitHub Actions的“构建与发布片刻留光”工作流构建Mac Apple Silicon、Mac Intel和Windows x64。手动运行工作流可取得构建产物，推送与软件版本一致的`vX.Y.Z`标签会发布GitHub Release并同步Gitee。发布前同步`package.json`、`src-tauri/Cargo.toml`和中文`CHANGELOG.md`中的版本。
+GitHub Actions的“构建与发布片刻留光”工作流构建Mac Apple Silicon、Mac Intel和Windows x64。手动运行工作流可取得构建产物，推送与软件版本一致的`vX.Y.Z`标签会发布GitHub Release并同步Gitee。发布前同步`package.json`、`src-tauri/Cargo.toml`和中文`CHANGELOG.md`中的版本。仅发布网页时使用 `web-vX.Y.Z` 标签，避免触发桌面安装包工作流。
 
 发布镜像位于[片刻留光发布仓库](https://gitee.com/masongzhi1/onefolio-pc-releases)。Gitee初次初始化后开放产物下载，客户端读取`main`分支的`release/latest.json`。上传的安装包与更新包全部通过公开下载和SHA256核验后，发布任务才切换版本清单。
 

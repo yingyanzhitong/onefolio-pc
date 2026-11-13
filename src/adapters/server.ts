@@ -18,7 +18,7 @@ const mediaUrls = new Set<string>();
 let session = localStorage.getItem("LOGIN_TOKEN") || "";
 let writes = Promise.resolve<unknown>(undefined);
 declare global {
-  interface Window {onefolioSelectionShares?: Record<string, {url: string; path: string}>;}
+  interface Window {onefolioSelectionShares?: Record<string, {url: string; path: string; imageError?: string}>;}
 }
 
 export class ServerError extends Error {
@@ -140,7 +140,7 @@ export function createServerApi() {
       );
       if (parsed.pathname === "/selectPhoto/generateQrCode") {
         window.onefolioSelectionShares ||= {};
-        window.onefolioSelectionShares[String(input.id)] = {url: reply.shareUrl || "", path: reply.path || ""};
+        window.onefolioSelectionShares[String(input.id)] = {url: reply.shareUrl || "", path: reply.path || "", imageError: reply.imageError || ""};
       }
       if (parsed.pathname === "/capacity/getCurrentLogin") {
         // The original sidebar renders these GB values directly in a fixed width.
@@ -249,6 +249,7 @@ export function installServerMedia() {
             signal.addEventListener("abort", cancel, {once: true});
             request.send(form);
           });
+          options.onProgress?.({percent: .99, loaded: blob.size, total: blob.size, stage: 'confirming'});
           complete = await serverRequest(
             `/v1/me/uploads/${reserve.id}/complete`,
             { method: "POST", signal },

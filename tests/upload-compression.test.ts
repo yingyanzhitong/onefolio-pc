@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {isRawFile} from '../src/adapters/raw-formats';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
@@ -27,7 +28,7 @@ function setup() {
   const encoded = new Uint8Array([255, 216, 255]);
   const process = vm.runInNewContext(initializer('xt', initializer('di')).getText(source), {
     Vl: 2000,
-    window: {ipcRenderer: {async invoke(...args: unknown[]) {
+    window: {__ONEFOLIO_RAW__: {isRawFile}, ipcRenderer: {async invoke(...args: unknown[]) {
       calls.push(args);
       const compressed = args[0] === 'compress-image';
       return {
@@ -84,7 +85,7 @@ test('确认上传时为每张图片记录本批选择，后续切换不影响�
   const confirm = vm.runInNewContext(initializer('E', preview).getText(source), {
     D: {value: [file]}, uploadMode,
     R: (_event: string, files: any[]) => batches.push(files),
-    window: {ipcRenderer: {send() {}}},
+    window: {__ONEFOLIO_RAW__: {isRawFile}, ipcRenderer: {send() {}}},
   });
   confirm();
   uploadMode.value = 'compressed';
@@ -99,4 +100,24 @@ test('作品图片允许恰好 100 MB，超过 1 字节即拒绝', () => {
   assert.equal(tooLarge(30_720_001), false);
   assert.equal(tooLarge(100 * 1024 * 1024), false);
   assert.equal(tooLarge(100 * 1024 * 1024 + 1), true);
+});
+
+test('RAW 原图上传使用转换后的 PNG，压缩上传使用 JPEG，保留原文件名主干', async () => {
+  const s = setup();
+  const file = {file: '/camera.ARW', name: 'camera.ARW', size: 30 * 1024 * 1024};
+  const original = await s.process({...file, compress: false});
+  assert.deepEqual(s.calls.at(-1), ['get-image-info', '/camera.ARW']);
+  assert.equal(original.name, 'camera.png');
+  assert.equal(original.type, 'image/png');
+  const compressed = await s.process({...file, compress: true});
+  assert.deepEqual(s.calls.at(-1), ['compress-image', '/camera.ARW', 2000, 90]);
+  assert.equal(compressed.name, 'camera.jpg');
+  assert.equal(compressed.type, 'image/jpeg');
+  assert.equal(file.name, 'camera.ARW');
+});
+
+test('RAW 输入超过 100 MB 时不解码或上传', async () => {
+  const s = setup();
+  await assert.rejects(s.process({file: '/camera.NEF', name: 'camera.NEF', size: 100 * 1024 * 1024 + 1}), /100 MB/);
+  assert.equal(s.calls.length, 0);
 });

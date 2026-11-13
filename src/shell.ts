@@ -30,9 +30,20 @@ export function installNavigation(router: Router) {
   let source: string | undefined;
   router.afterEach((to, from, failure) => {
     if (failure) return;
+    const pages: [RegExp, string][] = [
+      [/^\/home\/admin\//, 'admin'], [/^\/home\/home-manage/, 'homepage'],
+      [/^\/home\/work-manage/, 'works'], [/^\/home\/package-manage/, 'packages'],
+      [/^\/home\/schedule\/set/, 'schedule-settings'], [/^\/home\/schedule\/order/, 'orders'],
+      [/^\/home\/schedule/, 'calendar'], [/^\/home\/select/, 'selection'],
+      [/^\/home\/customer-manage\/detail\//, 'customer-detail'], [/^\/home\/customer-manage/, 'customers'],
+      [/^\/home\/strong/, 'storage'], [/^\/newWorks/, 'work-editor'], [/^\/selectInfo/, 'selection-editor'],
+      [/^\/login/, 'login'], [/^\/(updateApp|business-update)/, 'update'],
+    ];
+    document.body.dataset.page = pages.find(([pattern]) => pattern.test(to.path))?.[1] || '';
     const nested = /^\/home\/(schedule\/(set|order)|customer-manage\/detail\/)/.test(to.path);
     const standalone = ['/newWorks', '/selectInfo', '/updateApp', '/business-update'].includes(to.path);
-    button.hidden = !(nested || standalone) || ['/newWorks', '/selectInfo'].includes(to.path);
+    button.hidden = !['/updateApp', '/business-update'].includes(to.path)
+      || document.documentElement.dataset.runtime === 'browser';
     document.body.dataset.subpage = nested ? 'nested' : standalone ? 'standalone' : '';
     parent = to.path.startsWith('/home/schedule/') ? '/home/schedule'
       : to.path.startsWith('/home/customer-manage/detail/') ? '/home/customer-manage'
