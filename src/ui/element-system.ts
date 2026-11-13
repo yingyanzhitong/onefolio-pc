@@ -1,3 +1,4 @@
+import {createAdminSystem} from './admin';
 import {createScheduleComponents} from './schedule';
 import './schedule.css';
 
@@ -5,6 +6,7 @@ interface NavigationItem {
   name: string;
   path: string;
   icon?: string;
+  symbol?: string;
   isOpen?: boolean;
   children?: NavigationItem[];
 }
@@ -24,6 +26,9 @@ interface ElementRuntime {
   ArrowLeft: any;
   ArrowDown: any;
   User: any;
+  Setting: any;
+  Form: any;
+  FormItem: any;
   Dialog: any;
   Dropdown: any;
   DropdownMenu: any;
@@ -35,6 +40,11 @@ interface ElementRuntime {
   };
   useRoute: () => { path: string };
   useRouter: () => { push: (path: string) => Promise<unknown> };
+  router: any;
+  onUnmounted: any;
+  Input: any;
+  Image: any;
+  loadAdminComponents: () => Promise<any>;
   navigation: NavigationItem[];
   permissions: () => {
     hasPermission: (permission: string) => boolean;
@@ -288,6 +298,28 @@ export function installElementSystem(runtime: ElementRuntime) {
     },
   });
 
+  const admin = createAdminSystem({...runtime, Dialog});
+  const LocationTrail = defineComponent({
+    name: 'AppLocationTrail',
+    setup() {
+      const route = runtime.useRoute();
+      const router = runtime.useRouter();
+      return () => {
+        const groups: NavigationItem[] = [...runtime.navigation, ...(admin.isAdmin.value ? [admin.menu] : [])];
+        const group = groups.find(item => item.children?.some(child => route.path.startsWith(child.path)));
+        const current = group?.children?.find(item => route.path.startsWith(item.path))
+          || groups.filter(item => route.path.startsWith(item.path))
+            .sort((a, b) => b.path.length - a.path.length)[0];
+        return h('nav', {class: 'app-location', 'aria-label': '当前位置'}, [
+          group && h('a', {class: 'app-location-parent', href: '#' + group.children![0].path,
+            onClick: (event: Event) => {event.preventDefault(); void router.push(group.children![0].path);}}, group.name),
+          group && h('span', {class: 'app-location-separator', 'aria-hidden': true}, '/'),
+          h('span', {'aria-current': 'page'}, current?.name || '片刻留光'),
+        ]);
+      };
+    },
+  });
+
   const Navigation = defineComponent({
     name: 'AppNavigation',
     setup() {
@@ -333,7 +365,7 @@ export function installElementSystem(runtime: ElementRuntime) {
         h(
           'nav',
           { class: 'app-navigation', 'aria-label': '业务导航' },
-          items.value.map((item) => {
+          [...items.value, ...(admin.isAdmin.value ? [admin.menu] : [])].map((item: NavigationItem) => {
             if (!item.children?.length) return link(item);
             return h('section', { key: item.name, class: 'app-nav-group' }, [
               h(
@@ -348,7 +380,9 @@ export function installElementSystem(runtime: ElementRuntime) {
                 },
                 {
                   default: () => [
-                    h('img', { src: item.icon, alt: '', class: 'app-nav-icon' }),
+                    item.symbol === 'setting'
+                      ? h(runtime.Icon, {class: 'app-nav-symbol', 'aria-hidden': true}, {default: () => h(runtime.Setting)})
+                      : item.icon ? h('img', { src: item.icon, alt: '', class: 'app-nav-icon' }) : null,
                     h('span', { class: 'app-nav-label' }, item.name),
                     h(
                       runtime.Icon,
@@ -379,6 +413,7 @@ export function installElementSystem(runtime: ElementRuntime) {
     VideoUploadMenu,
     Dialog,
     Navigation,
+    LocationTrail,
     ChoiceBar,
     createScheduleComponents(components: Record<string, any>) {
       return createScheduleComponents({...runtime, ...components, Dialog, ChoiceBar,

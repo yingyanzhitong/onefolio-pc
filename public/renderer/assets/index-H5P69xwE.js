@@ -29565,6 +29565,7 @@ const jB = L({
               null,
               [
                 W(i9, KB, {default: Z(() => [
+                  W(window.__ONEFOLIO_UI__.LocationTrail),
                   ["ScheduleSet", "ScheduleOrder", "CustomerDetail"].includes(
                     w.value,
                   )
@@ -30433,8 +30434,7 @@ const jB = L({
     "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAADlSURBVEiJ1ZXNCcJAEEbfeNcG0oAVpALvgvdgHdaTAtKAeBcLUAtIA1rA5yEbCMb9cdeLDxYCS763ZGay8O+Yb0PSEtgAFdCZWf9Ts6S9pLtbF0nrnJxFYO8xeV4BbY4kJDgC08+SJfEKzOwJNKUSb5FHJFVAy1DskQfQmNmtWFAqSRKUSJIFAUkPbF3NZoS6aH6aYdjeC18xDORHvhI4lm4l8ZXAtWfL0K4jZzPrigWe8B44hN5LbVNfeBP7CaYMWnZ4VFAaHhS4++BUEg7hIu9Kw2OC6X1wzQmPIqmWVP809O94AesXcITAXHTtAAAAAElFTkSuQmCC",
   TM = { class: "account-card max-h-[92px] w-40 rounded-lg bg-[#242425] p-3" },
   IM = { class: "account-trigger flex cursor-pointer items-center flex-1 outline-none" },
-  OM = ["src"],
-  PM = { class: "ml-2 flex-1" },
+  PM = { class: "account-meta ml-2 flex-1" },
   RM = { class: "text-xs text-white nameStyle" },
   kM = { class: "mt-0.5 text-[11px] text-white opacity-50" },
   BM = ie({
@@ -30521,32 +30521,37 @@ const jB = L({
                       }),
                     ]),
                     default: Z(() => {
-                      var m, v;
+                      var m;
                       return [
                         _("div", IM, [
-                          _(
-                            "img",
+                          W(
+                            U8,
                             {
-                              src:
-                                (m = A(t).indexInfo) != null && m.logoUrl
-                                  ? A(t).indexInfo.logoUrl +
-                                    "?imageView2/2/w/400/q/85"
-                                  : "",
-                              alt: "",
-                              class: "object-cover h-8 w-8 rounded-full",
+                              src: (m = A(t).indexInfo) != null && m.logoUrl
+                                ? window.__ONEFOLIO_IMAGE_URL__(m.logoUrl, 400)
+                                : new URL("../../brand/pianke-liuguang-128.png", import.meta.url).href,
+                              alt: "账号头像",
+                              fit: "cover",
+                              class: "account-avatar h-8 w-8 rounded-full",
                             },
-                            null,
+                            {
+                              error: Z(() => [_("img", {
+                                src: new URL("../../brand/pianke-liuguang-128.png", import.meta.url).href,
+                                alt: "默认头像",
+                                class: "h-full w-full object-cover",
+                              })]),
+                              _: 1,
+                            },
                             8,
-                            OM,
+                            ["src"],
                           ),
                           _("div", PM, [
                             _(
                               "div",
-                              RM,
-                              Oe(
-                                (v = A(t).indexInfo) == null ? void 0 : v.name,
-                              ),
-                              1,
+                              {...RM, title: A(t).indexInfo?.name || "未命名账号"},
+                              Oe(A(t).indexInfo?.name || "未命名账号"),
+                              9,
+                              ["title"],
                             ),
                             _("div", kM, Oe(A(i)), 1),
                           ]),
@@ -30570,7 +30575,7 @@ const jB = L({
                         key: 0,
                         onClick: s,
                         class:
-                          "flex items-center justify-between mt-3 h-6 rounded-[4px] p-1 pl-[8px] bg-[#3C3836] text-center text-[11px] leading-6 text-[#EBCEAF] cursor-pointer",
+                          "account-membership flex items-center justify-between mt-3 h-6 rounded-[4px] p-1 pl-[8px] bg-[#3C3836] text-center text-[11px] leading-6 text-[#EBCEAF] cursor-pointer",
                       },
                       [
                         $e(
@@ -30596,7 +30601,7 @@ const jB = L({
                         key: 1,
                         onClick: s,
                         class:
-                          "flex items-center justify-between mt-3 h-6 rounded-[4px] p-1 pl-[8px] bg-[#3C3836] text-center text-[11px] leading-6 text-[#EBCEAF] cursor-pointer",
+                          "account-membership flex items-center justify-between mt-3 h-6 rounded-[4px] p-1 pl-[8px] bg-[#3C3836] text-center text-[11px] leading-6 text-[#EBCEAF] cursor-pointer",
                       },
                       [
                         ...(d[10] ||
@@ -31161,12 +31166,12 @@ function pN(e, t) {
 }
 const hN = {
     class:
-      "flex h-full w-[208px] flex-col items-center border-r border-[#323232] bg-[#1B1B1C] px-6",
+      "app-sidebar flex h-full w-[224px] flex-col items-center border-r border-[#323232] bg-[#1B1B1C]",
   },
   gN = { class: "app-brand flex h-[56px] items-center w-[100%]" },
   mN = { key: 0, class: "flex items-center gap-[7px] barIcon" },
   vN = { class: "app-brand-name" },
-  yN = { key: 1, class: "flex-1 flex flex-col justify-between pb-[32px]" },
+  yN = { key: 1, class: "app-sidebar-body flex flex-1 flex-col justify-between" },
   bN = { class: "flex justify-end gap-2" },
   wN = ie({
     __name: "sidebar",
@@ -31357,7 +31362,7 @@ const hN = {
               ? (C(), ce(dN, { key: 0 }))
               : (C(),
                 H("div", yN, [
-                  _("div", null, [W(MM, { class: "mt-3" }), W(GM)]),
+                  _("div", {class: "app-sidebar-scroll"}, [W(MM), W(GM)]),
                   W(eN),
                 ])),
             W(
@@ -31622,14 +31627,15 @@ const hN = {
   }),
   LN = an(NN, [["__scopeId", "data-v-5ab67cf3"]]),
   DN = { class: "flex h-screen w-screen" },
-  FN = { class: "flex flex-1 flex-col", direction: "vertical" },
+  FN = { class: "flex min-w-0 flex-1 flex-col", direction: "vertical" },
   $N = {
-    class: "w-full flex-1 min-w-[1192px] overflow-x-auto bg-[#121212]",
+    class: "app-business-main w-full flex-1 min-w-0 overflow-x-auto bg-[#121212]",
     style: { "-webkit-app-region": "no-drag" },
   },
   UN = ie({
     __name: "index",
     setup(e) {
+      const adminRoute = Yy();
       const t = Fo(() =>
           et(
             () => import("./packageDownload-BOm5aoia.js"),
@@ -31751,7 +31757,7 @@ const hN = {
         const m = yt("router-view");
         return (
           C(),
-          W(r9, DN, {default: Z(() => [
+          W(r9, {...DN, class: [DN.class, {"has-admin-page": adminRoute.meta.admin}]}, {default: Z(() => [
             W(wN, { version: i.value, onBarAction: p }, null, 8, ["version"]),
             W(r9, FN, {default: Z(() => [
               W(QB, { class: "h-[56px] w-full bg-[#232323]" }),
@@ -31820,6 +31826,7 @@ const hN = {
       { path: "/", redirect: "/home/" + un.HOME_MANAGE },
       {
         path: "/home",
+        name: "Home",
         component: UN,
         meta: { login: !0 },
         children: [
@@ -36248,16 +36255,31 @@ async function yF() {
   var u, f, d, p, g, h, y, m;
   const elementLocale = {...qE, name: "zh-cn", el: {...qE.el,
           dialog: {close: "关闭弹窗"},
+          pagination: {...qE.el.pagination, total: "共 {total} 条", goto: "前往", pagesize: "条/页", pageClassifier: "页", prev: "上一页", next: "下一页"},
           messagebox: {title: "提示", confirm: "确定", cancel: "取消", close: "关闭弹窗", error: "输入有误"},
         }};
   const elementUI = window.__ONEFOLIO_INSTALL_UI__({
     h: Yn, defineComponent: ie, ref: L, render: Ga,
     ConfigProvider: t9, locale: elementLocale,
     Button: so, ButtonGroup: g8, Icon: st,
-    ArrowLeft: O3, ArrowDown: T3, User: bx, Dialog: D6,
+    ArrowLeft: O3, ArrowDown: T3, User: bx, Setting: QF, Form: kv, FormItem: Bv, Dialog: D6,
     Dropdown: sy, DropdownMenu: ay, DropdownItem: iy, Link: tx,
     Message: Pr, MessageBox: DO, useRoute: Yy, useRouter: t5,
-    navigation: UM, permissions: VM,
+    navigation: UM, permissions: VM, router: eo, Input: zl, Image: U8, onUnmounted: Es,
+    async loadAdminComponents() {
+      const styles = ["el-table-column-N5leTd2B.css", "el-select-Di9SzCnt.css"];
+      await Promise.all(styles.map(name => new Promise((resolve, reject) => {
+        const id = "admin-style-" + name;
+        if (document.getElementById(id)) return resolve();
+        const link = document.createElement("link");
+        link.id = id; link.rel = "stylesheet"; link.href = new URL(name, import.meta.url).href;
+        link.onload = resolve; link.onerror = reject; document.head.append(link);
+      })));
+      const [table, select] = await Promise.all([
+        import("./el-table-column-FuWDKbsR.js"), import("./el-select-Dbs4rbt-.js"),
+      ]);
+      return {Table: table.E, Column: table.a, Pagination: table.b, Select: select.E, Option: select.a};
+    },
   });
   Object.assign(io, elementUI.Dialog);
   Object.assign(GM, elementUI.Navigation);
