@@ -19,12 +19,17 @@
 
 /* Align every list's filters and actions on the same baseline. */
 #app-shell .app-business-main {min-width: 0; overflow: auto; background: var(--app-canvas);}
-#app-shell .app-business-main > .app-container {padding: 24px; box-sizing: border-box;}
-#app-shell .app-business-main .filter-bar {display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 20px;}
+#app-shell .app-business-main > :is(.app-container, .business-list-panel) {
+  margin: 24px; padding: 20px; box-sizing: border-box;
+  border: 1px solid var(--el-border-color-lighter); border-radius: 6px;
+  background: var(--app-panel);
+}
+#app-shell .app-business-main .filter-bar {display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--el-border-color-lighter);}
 #app-shell .app-business-main .filter-bar .filter-row {display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin: 0;}
-#app-shell .app-business-main .action-row {display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-left: auto;}
+#app-shell .app-business-main .action-row {display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-left: auto; margin-block: 0;}
 #app-shell .app-business-main .action-row .el-button {margin-left: 0;}
 #app-shell .app-business-main .search-select {width: 160px; max-width: 100%; background: transparent;}
+#app-shell .app-business-main .table-content {width: 100%; min-width: 0; overflow-x: auto;}
 #app-shell .app-business-main .el-pagination {padding: 20px 0; justify-content: flex-end; font-weight: 400;}
 #app-shell .app-business-main .el-table {
   --el-table-bg-color: var(--app-panel);
@@ -127,10 +132,10 @@
 #app-shell .work-editor-preview .title {color: var(--app-muted); font-size: 12px;}
 
 /* Configuration pages use sections instead of oversized floating controls. */
-#app-shell[data-page='homepage'] .homepage-choice-bar {margin-bottom: 20px;}
+#app-shell[data-page='homepage'] .homepage-choice-bar {margin-bottom: 0;}
 #app-shell[data-page='homepage'] .homepage-choice-bar .el-button {height: 40px; min-width: 100px;}
-#app-shell[data-page='homepage'] .homepage-content-panel {border: 1px solid var(--el-border-color-lighter); border-radius: 4px; background: var(--app-panel);}
-#app-shell[data-page='homepage'] .homepage-profile {padding: 20px 24px; border: 1px solid var(--el-border-color-lighter); border-radius: 4px; background: var(--app-panel);}
+#app-shell[data-page='homepage'] .homepage-content-panel {border: 1px solid var(--el-border-color-lighter); border-top: 0; border-radius: 0 0 6px 6px; background: var(--app-panel);}
+#app-shell[data-page='homepage'] .homepage-profile {padding: 20px 24px; border: 0; border-radius: 0; background: transparent;}
 #app-shell[data-page='homepage'] .homepage-profile > .flex > img {width: 80px !important; height: 80px !important;}
 #app-shell[data-page='homepage'] .homepage-profile .ml-8 {margin-left: 24px;}
 #app-shell[data-page='homepage'] .homepage-profile .grid {gap: 8px 24px;}
@@ -223,3 +228,18 @@ html[data-theme='dark'] #app-shell[data-page='calendar'] .el-calendar-table td:i
 @media (max-width: 1400px) {
   #app-shell[data-page='calendar'] .date-class > div:last-child {display: none;}
 }
+
+/* Gallery content has its own scroll region; do not give list footnotes button styling. */
+#app-shell[data-page='works'] .app-business-main .no-more span {background: transparent; color: var(--app-muted);}
+#app-shell[data-page='works'] .app-business-main .work-list-row {padding: 0; gap: 20px;}
+#app-shell[data-page='works'] .app-business-main .work-card {overflow: hidden; border-radius: 6px;}
+#app-shell[data-page='works'] .app-business-main .work-card .work-title {font-size: 14px; line-height: 22px;}
+#app-shell[data-page='calendar'] .el-calendar-table .el-calendar-day {padding: 10px;}
+html[data-theme='light'] #app-shell[data-page='calendar'] .el-calendar-table :is(.black-expired, .black-disabled) {background: #fafbfc !important;}
+
+#app-shell[data-page='works'] .app-business-main > .app-container {
+  display: flex; flex-direction: column; height: calc(100% - 48px); min-height: 0;
+}
+#app-shell[data-page='works'] .app-business-main > .app-container > .el-scrollbar {flex: 1; min-height: 0; height: auto !important;}
+#app-shell[data-page='customers'] .business-list-panel {overflow-x: auto;}
+#app-shell .app-business-main .filter-bar > .filter-row {margin-block: 0;}

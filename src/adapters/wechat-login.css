@@ -6,21 +6,18 @@
   font: 14px/1.6 -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
 }
 .wechat-login-panel { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
-.login-topbar { display: flex; justify-content: space-between; align-items: center; padding: 28px 48px; gap: 24px; }
+.login-topbar { display: flex; justify-content: space-between; align-items: center; padding: 24px 32px; gap: 24px; }
 .login-wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--app-text); text-decoration: none; font-size: 18px; font-weight: 600; }
 .login-wordmark img { width: 34px; height: 34px; }
-.login-layout { width: min(100%, 1080px); box-sizing: border-box; margin: auto; padding: 56px 36px 72px; display: grid; grid-template-columns: 1fr 400px; gap: 100px; align-items: center; }
+.login-layout { width: min(100%, 960px); box-sizing: border-box; margin: auto; padding: 56px 36px 72px; display: grid; grid-template-columns: 1fr 360px; gap: 72px; align-items: center; }
 .login-introduction { text-align: left; }
-.login-brand-art { display: block; width: 96px; height: 96px; margin-bottom: 32px; }
-.login-introduction h1 { margin: 0; font-size: 48px; line-height: 1.35; font-weight: 600; letter-spacing: -.025em; }
-.login-introduction h1 span { display: block; }
+.login-introduction h1 { margin: 0; font-size: 32px; line-height: 1.35; font-weight: 600; letter-spacing: -.025em; }
+.login-introduction h1 span { display: block; margin-top: 8px; color: var(--app-muted); font-size: 20px; font-weight: 400; }
 .login-purpose { max-width: 30em; margin: 24px 0 0; color: var(--app-muted); font-size: 16px; line-height: 1.8; }
-.login-capabilities { display: flex; gap: 12px; align-items: center; color: var(--app-muted); margin-top: 40px; font-size: 13px; }
-.login-capabilities span { color: var(--app-border); }
-.login-auth { box-sizing: border-box; padding: 36px 32px 28px; border: 1px solid var(--app-border); border-radius: 16px; background: var(--app-login-panel); text-align: center; }
-.login-auth h2 { font-size: 22px; font-weight: 600; line-height: 1.5; margin: 0 0 8px; }
+.login-auth { box-sizing: border-box; padding: 28px 24px 24px; border: 1px solid var(--app-border); border-radius: 8px; background: var(--app-login-panel); text-align: center; }
+.login-auth h2 { font-size: 20px; font-weight: 500; line-height: 1.5; margin: 0 0 8px; }
 .wechat-description { margin: 0 0 28px; color: var(--app-muted); font-size: 13px; }
-.wechat-code { width: 256px; height: 256px; box-sizing: border-box; margin: 0 auto; padding: 12px; border-radius: 10px; display: flex; justify-content: center; align-items: center; background: #fff; color: #626d7d; }
+.wechat-code { width: 240px; height: 240px; box-sizing: border-box; margin: 0 auto; padding: 12px; border-radius: 10px; display: flex; justify-content: center; align-items: center; background: #fff; color: #626d7d; }
 .wechat-code img { width: 100%; height: 100%; object-fit: contain; }
 .wechat-login-panel [hidden] { display: none; }
 .wechat-status { font-size: 13px; min-height: 22px; margin: 20px 0 12px; color: var(--app-muted); overflow-wrap: anywhere; }
@@ -38,13 +35,12 @@
 .wechat-window-bar button:hover { background: var(--app-control); color: var(--app-text); }
 .wechat-window-bar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 html[data-runtime=tauri] .login-topbar { padding-top: 52px; }
-@media (max-width: 900px) { .login-layout { grid-template-columns: 1fr 360px; gap: 48px; } .login-introduction h1 { font-size: 40px; } .login-auth { padding-inline: 24px; } }
+@media (max-width: 900px) { .login-layout { grid-template-columns: 1fr 360px; gap: 48px; } .login-introduction h1 { font-size: 28px; } .login-auth { padding-inline: 24px; } }
 @media (max-width: 700px) {
   .login-topbar { padding: 20px 24px; }
   .login-wordmark { font-size: 16px; }
   .login-layout { display: flex; flex-direction: column; gap: 28px; padding: 28px 24px; }
   .login-introduction { text-align: center; }
-  .login-brand-art, .login-capabilities { display: none; }
   .login-introduction h1 { font-size: 26px; letter-spacing: 0; }
   .login-introduction h1 span { display: inline; margin-left: 8px; }
   .login-purpose { margin: 10px 0 0; font-size: 13px; }

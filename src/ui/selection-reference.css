@@ -23,10 +23,8 @@
   --app-text: var(--selection-text);
   --app-muted: var(--selection-muted);
   --app-border: var(--selection-border);
-  --app-accent: #0067ff;
+  --app-accent: #2563eb;
   --app-accent-text: var(--selection-link);
-  --el-font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', Arial, sans-serif;
-  font-family: ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 }
 #app-shell[data-page='selection-editor'] #app .el-header {
   height: 60px !important;

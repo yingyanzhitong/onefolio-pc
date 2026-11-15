@@ -8,13 +8,13 @@
   --el-component-size: 32px;
   --el-component-size-small: 24px;
   --el-component-size-large: 40px;
-  --el-color-primary: #409eff;
+  --el-color-primary: var(--app-accent);
   --el-color-primary-light-3: #79bbff;
   --el-color-primary-light-5: #a0cfff;
   --el-color-primary-light-7: #c6e2ff;
   --el-color-primary-light-8: #d9ecff;
   --el-color-primary-light-9: var(--app-accent-subtle);
-  --el-color-primary-dark-2: #337ecc;
+  --el-color-primary-dark-2: var(--app-accent-hover);
   --el-bg-color: var(--app-panel);
   --el-bg-color-page: var(--app-canvas);
   --el-bg-color-overlay: var(--app-panel);
@@ -47,6 +47,8 @@
   --ui-elevation-dialog: 0 16px 48px rgb(0 0 0 / 24%);
 }
 html[data-theme='light'], html[data-theme='light'] #app-shell {
+  --el-text-color-secondary: #6b7280;
+  --el-text-color-placeholder: #6b7280;
   --el-border-color-lighter: #ebeef5;
   --el-mask-color: rgb(255 255 255 / 85%);
   --ui-elevation-dialog: 0 16px 48px rgb(24 39 64 / 16%);
@@ -100,8 +102,8 @@ html[data-theme='light'], html[data-theme='light'] #app-shell {
   --el-button-bg-color: var(--app-accent) !important;
   --el-button-border-color: var(--app-accent) !important;
   --el-button-hover-text-color: #fff !important;
-  --el-button-hover-bg-color: #79bbff !important;
-  --el-button-hover-border-color: #79bbff !important;
+  --el-button-hover-bg-color: var(--app-accent-hover) !important;
+  --el-button-hover-border-color: var(--app-accent-hover) !important;
 }
 #app-shell .el-button--danger {
   --el-button-text-color: #fff !important;
@@ -167,6 +169,24 @@ html[data-theme='light'], html[data-theme='light'] #app-shell {
 #app-shell .theme-switch {
   display: inline-flex;
   flex-shrink: 0;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--app-subtle);
+}
+#app-shell .theme-switch .el-button {
+  height: 26px;
+  min-height: 26px;
+  padding: 5px 10px;
+  border: 0 !important;
+  border-radius: 4px !important;
+  font-size: 12px;
+  --el-button-text-color: var(--app-muted) !important;
+  --el-button-bg-color: transparent !important;
+}
+#app-shell .theme-switch .el-button[aria-pressed='true'] {
+  --el-button-text-color: var(--app-text) !important;
+  --el-button-bg-color: var(--app-panel) !important;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%) !important;
 }
 #app-shell .app-page-back {
   width: auto !important;
@@ -219,8 +239,11 @@ html[data-theme='light'], html[data-theme='light'] #app-shell {
 #app-shell :is(.el-select__placeholder, .el-radio__label) {
   color: var(--app-text) !important;
 }
-#app-shell :is(.el-select__placeholder.is-transparent, input::placeholder, textarea::placeholder) {
-  color: var(--app-muted) !important;
+#app-shell .el-select__placeholder.is-transparent,
+#app-shell input::placeholder,
+#app-shell textarea::placeholder {
+  color: var(--el-text-color-placeholder) !important;
+  opacity: 1;
 }
 #app-shell .el-form-item {
   margin-bottom: 20px;
@@ -273,17 +296,18 @@ html[data-theme='light'], html[data-theme='light'] #app-shell {
 #app-shell #app .app-navigation {
   display: flex;
   flex-direction: column;
-  gap: 0;
-  margin-top: 12px;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 0 12px 12px;
 }
 #app-shell #app .app-nav-button {
   display: flex;
   width: 100%;
-  height: 48px;
+  height: 40px;
   margin: 0;
-  padding: 0 24px;
+  padding: 0 12px;
   border: 0 !important;
-  border-radius: 0;
+  border-radius: 4px;
   font-weight: 400;
   --el-button-text-color: var(--app-text) !important;
 }
@@ -295,20 +319,12 @@ html[data-theme='light'], html[data-theme='light'] #app-shell {
   text-align: left;
 }
 #app-shell #app .app-nav-button.is-child {
-  padding-left: 56px;
+  padding-left: 40px;
 }
 #app-shell #app .app-nav-button.is-current {
   --el-button-text-color: var(--app-accent-text) !important;
   --el-button-bg-color: var(--app-accent-subtle) !important;
   font-weight: 500;
-}
-#app-shell #app .app-nav-icon {
-  width: 16px;
-  height: 16px;
-  opacity: 0.8;
-}
-html[data-theme='light'] #app-shell .app-nav-icon {
-  filter: brightness(0) opacity(0.7);
 }
 #app-shell #app .app-nav-chevron {
   margin-left: auto;
@@ -319,8 +335,8 @@ html[data-theme='light'] #app-shell .app-nav-icon {
 }
 #app-shell #app .app-nav-children {
   display: grid;
-  gap: 0;
-  margin: 0;
+  gap: 4px;
+  margin: 4px 0 8px;
 }
 
 #app-shell .el-popper {
@@ -476,6 +492,45 @@ html[data-theme='light'] #app-shell .app-modal-mask {
 #app-shell #app .homepage-choice-bar .el-button {
   min-width: 112px;
   height: 40px;
+}
+#app-shell #app .app-choice-bar.is-tabs {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  gap: 24px;
+  padding: 0 24px;
+  margin-bottom: 0;
+  background: var(--app-panel);
+  border: 1px solid var(--el-border-color-lighter);
+  border-bottom: 1px solid var(--app-border);
+  border-radius: 6px 6px 0 0;
+}
+#app-shell #app .app-choice-bar.is-tabs .el-button {
+  position: relative;
+  min-width: 0;
+  height: 48px;
+  padding: 0 4px;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 0;
+  --el-button-text-color: var(--app-muted) !important;
+  --el-button-bg-color: transparent !important;
+}
+#app-shell #app .app-choice-bar.is-tabs .el-button.current {
+  background: transparent !important;
+  color: var(--app-accent-text) !important;
+  --el-button-text-color: var(--app-accent-text) !important;
+  font-weight: 500;
+}
+#app-shell #app .app-choice-bar.is-tabs .el-button.current::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--app-accent);
 }
 #app-shell #app .work-preview-tabs {
   margin: 16px 0 0;

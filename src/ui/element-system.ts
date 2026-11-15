@@ -30,6 +30,9 @@ interface ElementRuntime {
   ArrowDown: any;
   User: any;
   Setting: any;
+  Calendar: any;
+  Picture: any;
+  Document: any;
   Form: any;
   FormItem: any;
   Dialog: any;
@@ -316,6 +319,8 @@ export function installElementSystem(runtime: ElementRuntime) {
       modelValue: [String, Number],
       options: { type: Array, required: true },
       label: String,
+      appearance: {type: String, default: 'segmented'},
+      panelId: String,
     },
     emits: ['update:modelValue', 'change'],
     setup(
@@ -323,13 +328,15 @@ export function installElementSystem(runtime: ElementRuntime) {
         modelValue: string | number;
         options: { label: string; value: string | number }[];
         label: string;
+        appearance: string;
+        panelId?: string;
       },
       { emit }: ComponentContext,
     ) {
       return () =>
         h(
           ButtonGroup,
-          { class: 'app-choice-bar', role: 'group', 'aria-label': props.label },
+          { class: ['app-choice-bar', {'is-tabs': props.appearance === 'tabs'}], role: props.appearance === 'tabs' ? 'tablist' : 'group', 'aria-label': props.label },
           {
             default: () =>
               props.options.map((option) =>
@@ -337,9 +344,25 @@ export function installElementSystem(runtime: ElementRuntime) {
                   Button,
                   {
                     key: option.value,
-                    type: props.modelValue === option.value ? 'primary' : 'default',
+                    type: props.appearance !== 'tabs' && props.modelValue === option.value ? 'primary' : 'default',
                     class: ['default', { current: props.modelValue === option.value }],
-                    'aria-pressed': String(props.modelValue === option.value),
+                    role: props.appearance === 'tabs' ? 'tab' : undefined,
+                    id: props.panelId ? `${props.panelId}-${option.value}` : undefined,
+                    'aria-controls': props.appearance === 'tabs' ? props.panelId : undefined,
+                    'aria-selected': props.appearance === 'tabs' ? String(props.modelValue === option.value) : undefined,
+                    'aria-pressed': props.appearance === 'tabs' ? undefined : String(props.modelValue === option.value),
+                    tabindex: props.appearance === 'tabs' && props.modelValue !== option.value ? -1 : 0,
+                    onKeydown: (event: KeyboardEvent) => {
+                      if (props.appearance !== 'tabs' || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+                      event.preventDefault();
+                      const index = props.options.findIndex(item => item.value === option.value);
+                      const next = event.key === 'Home' ? 0 : event.key === 'End' ? props.options.length - 1
+                        : (index + (event.key === 'ArrowRight' ? 1 : -1) + props.options.length) % props.options.length;
+                      emit('update:modelValue', props.options[next].value);
+                      emit('change', props.options[next].value);
+                      const buttons = (event.currentTarget as HTMLElement).parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
+                      buttons?.[next]?.focus();
+                    },
                     onClick: () => {
                       emit('update:modelValue', option.value);
                       emit('change', option.value);
@@ -388,6 +411,12 @@ export function installElementSystem(runtime: ElementRuntime) {
       const router = runtime.useRouter();
       const permissions = runtime.permissions();
       const items = runtime.ref(runtime.navigation);
+      const iconFor = (item: NavigationItem) => item.symbol === 'setting' ? runtime.Setting
+        : item.path.startsWith('/home/schedule') ? runtime.Calendar
+        : item.path.startsWith('/home/customer') ? runtime.User
+        : item.path.startsWith('/home/select') ? runtime.Picture
+        : item.path.startsWith('/home/package') ? runtime.Document
+        : item.children ? runtime.Picture : undefined;
       const navigate = (item: NavigationItem) => {
         const code = (
           {
@@ -404,7 +433,7 @@ export function installElementSystem(runtime: ElementRuntime) {
         void router.push(item.path);
       };
       const link = (item: NavigationItem, child = false) => {
-        const active = route.path === item.path;
+        const active = route.path === item.path || route.path.startsWith(item.path + '/');
         return h(
           Button,
           {
@@ -416,7 +445,7 @@ export function installElementSystem(runtime: ElementRuntime) {
           },
           {
             default: () => [
-              item.icon ? h('img', { src: item.icon, alt: '', class: 'app-nav-icon' }) : null,
+              iconFor(item) ? h(runtime.Icon, {class: 'app-nav-symbol', 'aria-hidden': true}, {default: () => h(iconFor(item))}) : null,
               h('span', { class: 'app-nav-label' }, item.name),
             ],
           },
@@ -435,15 +464,14 @@ export function installElementSystem(runtime: ElementRuntime) {
                   text: true,
                   class: 'app-nav-button app-nav-group-toggle',
                   'aria-expanded': Boolean(item.isOpen),
+                  'aria-label': item.name,
                   onClick: () => {
                     item.isOpen = !item.isOpen;
                   },
                 },
                 {
                   default: () => [
-                    item.symbol === 'setting'
-                      ? h(runtime.Icon, {class: 'app-nav-symbol', 'aria-hidden': true}, {default: () => h(runtime.Setting)})
-                      : item.icon ? h('img', { src: item.icon, alt: '', class: 'app-nav-icon' }) : null,
+                    iconFor(item) ? h(runtime.Icon, {class: 'app-nav-symbol', 'aria-hidden': true}, {default: () => h(iconFor(item))}) : null,
                     h('span', { class: 'app-nav-label' }, item.name),
                     h(
                       runtime.Icon,
