@@ -38,7 +38,7 @@ export function createAdminSystem(runtime: Record<string, any>) {
     pending = request;
     try {return await request;} finally {if (pending === request) pending = undefined;}
   }
-  const menu = ref({name: '管理', symbol: 'setting', path: '/home/admin', isOpen: true,
+  const menu = ref({name: '管理', symbol: 'setting', path: '/home/admin', isOpen: false,
     children: adminPages.map(page => ({name: page.name, path: '/home/admin/' + page.key}))}).value;
 
   for (const definition of adminPages) {

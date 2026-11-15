@@ -4,6 +4,8 @@ import './schedule.css';
 import {createCustomerSelection} from './customer-selection';
 import {createUploadQueuePanel, createImageUploadProgress} from './upload-queue';
 import {activeUploadProgress} from '../domain/upload-progress';
+import {createMembershipPlans} from './membership';
+import {createMembershipCheckout} from './membership-checkout';
 
 interface NavigationItem {
   name: string;
@@ -32,7 +34,6 @@ interface ElementRuntime {
   Setting: any;
   Calendar: any;
   Picture: any;
-  Document: any;
   Form: any;
   FormItem: any;
   Dialog: any;
@@ -415,7 +416,6 @@ export function installElementSystem(runtime: ElementRuntime) {
         : item.path.startsWith('/home/schedule') ? runtime.Calendar
         : item.path.startsWith('/home/customer') ? runtime.User
         : item.path.startsWith('/home/select') ? runtime.Picture
-        : item.path.startsWith('/home/package') ? runtime.Document
         : item.children ? runtime.Picture : undefined;
       const navigate = (item: NavigationItem) => {
         const code = (
@@ -445,7 +445,7 @@ export function installElementSystem(runtime: ElementRuntime) {
           },
           {
             default: () => [
-              iconFor(item) ? h(runtime.Icon, {class: 'app-nav-symbol', 'aria-hidden': true}, {default: () => h(iconFor(item))}) : null,
+              !child && iconFor(item) ? h(runtime.Icon, {class: 'app-nav-symbol', 'aria-hidden': true}, {default: () => h(iconFor(item))}) : null,
               h('span', { class: 'app-nav-label' }, item.name),
             ],
           },
@@ -494,6 +494,7 @@ export function installElementSystem(runtime: ElementRuntime) {
     },
   });
 
+  const MembershipPlans = createMembershipPlans({...runtime, ChoiceBar});
   return {
     Button,
     BackButton,
@@ -504,6 +505,8 @@ export function installElementSystem(runtime: ElementRuntime) {
     Navigation,
     LocationTrail,
     ChoiceBar,
+    MembershipPlans,
+    MembershipCheckout: createMembershipCheckout({...runtime, MembershipPlans}),
     WorkUploadEmpty,
     UploadQueuePanel: createUploadQueuePanel(runtime),
     ImageUploadProgress: createImageUploadProgress(runtime),

@@ -30414,12 +30414,7 @@ const jB = L({
   BM = ie({
     __name: "userinfo",
     setup(e) {
-      const accountCard = L(null),
-        accountMenuOptions = {modifiers: [{name: "offset", options: {
-          offset: ({reference}) => [0, 8 + Math.max(0,
-            (accountCard.value?.getBoundingClientRect().bottom ?? 0) - reference.y - reference.height)],
-        }}]},
-        t = De(),
+      const t = De(),
         n = L(!1),
         r = L(!1);
       console.log("会员等级", t.vipInfo);
@@ -30460,10 +30455,10 @@ const jB = L({
             Be,
             null,
             [
-              _("div", {...TM, ref: accountCard}, [
+              _("div", TM, [
                 W(
                   h,
-                  { class: "w-[100%] drop", "popper-class": "account-menu", showArrow: false, popperOptions: accountMenuOptions },
+                  { class: "w-[100%] drop", "popper-class": "account-menu", showArrow: false, placement: "bottom-start", popperOptions: {modifiers: [{name: "offset", options: {offset: [0, 8]}}]} },
                   {
                     dropdown: Z(() => [
                       W(g, null, {
@@ -30657,7 +30652,7 @@ const UM = [
     name: "我的主页",
     path: "/",
     icon: NM,
-    isOpen: !0,
+    isOpen: !1,
     children: [
       { name: "主页管理", path: "/home/home-manage" },
       { name: "作品管理", path: "/home/work-manage" },
@@ -31211,7 +31206,6 @@ const hN = {
         };
       return (p, g) => {
         const h = st,
-          y = Lv,
           m = zl,
           v = Bv,
           b = kv,
@@ -31275,62 +31269,31 @@ const hN = {
                     ),
                   ]))
                 : ne("", !0),
-              W(
-                y,
+              _(
+                "img",
                 {
-                  class: "box-item",
-                  effect: "dark",
-                  content: `v${e.version}`,
-                  "popper-class": "app-version-tooltip",
-                  placement: "bottom-start",
-                },
-                {
-                  default: Z(() => [
-                    _(
-                      "img",
-                      {
-                        src: XB,
-                        alt: "",
-                        class: oe([
-                          "app-brand-icon h-6 w-6 select-none",
-                        ]),
-                        draggable: "false",
-                        onMousedown: bt(u, ["prevent"]),
-                        onMouseup: f,
-                        onMouseleave: f,
-                        onTouchstart: bt(u, ["prevent"]),
-                        onTouchend: f,
-                        onContextmenu:
-                          g[3] || (g[3] = bt(() => {}, ["prevent"])),
-                        onDragstart: g[4] || (g[4] = bt(() => {}, ["prevent"])),
-                      },
-                      null,
-                      34,
-                    ),
+                  src: XB,
+                  alt: "",
+                  class: oe([
+                    "app-brand-icon h-6 w-6 select-none",
                   ]),
-                  _: 1,
+                  draggable: "false",
+                  onMousedown: bt(u, ["prevent"]),
+                  onMouseup: f,
+                  onMouseleave: f,
+                  onTouchstart: bt(u, ["prevent"]),
+                  onTouchend: f,
+                  onContextmenu:
+                    g[3] || (g[3] = bt(() => {}, ["prevent"])),
+                  onDragstart: g[4] || (g[4] = bt(() => {}, ["prevent"])),
                 },
-                8,
-                ["content"],
+                null,
+                34,
               ),
-              W(
-                y,
-                {
-                  class: "box-item",
-                  effect: "dark",
-                  content: `v${e.version}`,
-                  "popper-class": "app-version-tooltip",
-                  placement: "bottom-start",
-                },
-                {
-                  default: Z(() => [
-                    _("span", vN, "片刻留光"),
-                  ]),
-                  _: 1,
-                },
-                8,
-                ["content"],
-              ),
+              _("span", vN, "片刻留光"),
+              e.version
+                ? _("span", {class: "app-brand-version"}, "v" + Oe(e.version), 1)
+                : ne("", !0),
             ]),
             A(s)
               ? (C(), ce(dN, { key: 0 }))
@@ -36114,11 +36077,9 @@ const mF = { class: "" },
                 A(l)
                   ? (C(),
                     ce(
-                      A(t),
-                      { key: 0, visible: A(l), hideClose: !0 },
-                      { default: Z(() => [W(A(n), { onClose: b })]), _: 1 },
-                      8,
-                      ["visible"],
+                      A(n),
+                      { key: 0, onClose: b },
+                      null,
                     ))
                   : ne("", !0),
                 A(g)
@@ -36236,7 +36197,7 @@ async function yF() {
     h: Yn, defineComponent: ie, ref: L, render: Ga,
     ConfigProvider: t9, locale: elementLocale,
     Button: so, ButtonGroup: g8, Icon: st,
-    ArrowLeft: O3, ArrowDown: T3, User: bx, Setting: QF, Calendar: M3, Picture: ax, Document: j3, Form: kv, FormItem: Bv, Dialog: D6,
+    ArrowLeft: O3, ArrowDown: T3, User: bx, Setting: QF, Calendar: M3, Picture: ax, Form: kv, FormItem: Bv, Dialog: D6,
     Dropdown: sy, DropdownMenu: ay, DropdownItem: iy, Link: tx,
     Message: Pr, MessageBox: DO, useRoute: Yy, useRouter: t5,
     navigation: UM, permissions: VM, router: eo, Input: zl, Image: U8, onUnmounted: Es,

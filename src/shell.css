@@ -17,6 +17,7 @@ body[data-subpage=nested] .app-subpage-back { left: 248px; }
 .app-brand { gap: 10px; flex-shrink: 0; }
 .app-brand-icon { border-radius: 6px; width: 28px !important; height: 28px !important; margin-left: 0 !important; }
 .app-brand-name { color: var(--app-text); font: 600 17px/1.4 -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif; white-space: nowrap; }
+.app-brand-version { margin-left: auto; flex-shrink: 0; color: var(--app-muted); font-size: 12px; line-height: 18px; white-space: nowrap; }
 .app-brand .barIcon { position: fixed; left: 12px; top: 20px; }
 html[data-runtime=tauri] .app-brand { padding-left: 64px; gap: 8px; }
 html[data-runtime=tauri] .app-brand-name { font-size: 15px; }
