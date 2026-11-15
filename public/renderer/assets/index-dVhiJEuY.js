@@ -18,7 +18,6 @@ import {
   Z as Oe,
   c as _,
   j as h,
-  al as Pe,
   r as c,
   ah as We,
   V as $,
@@ -326,8 +325,8 @@ const Ca =
             v(
               "div",
               {
-                class: "p-[24px] overflow-y-auto custom-scrollbar",
-                style: Pe({ height: le.scrollH }),
+                class: "business-list-panel p-[24px] overflow-y-auto custom-scrollbar",
+                "aria-label": "客户列表",
               },
               [
                 o("div", xa, [

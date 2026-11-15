@@ -72,7 +72,7 @@ try {
         localStorage.setItem('onefolio.theme', theme);
         window.dispatchEvent(new StorageEvent('storage', {key: 'onefolio.theme', newValue: theme}));
       }, theme);
-      const color = await page.locator('.homepage-profile').evaluate(el => getComputedStyle(el).borderTopColor);
+      const color = await page.locator('.homepage-content-panel').evaluate(el => getComputedStyle(el).borderLeftColor);
       assert.equal(color, border, '懒加载组件的默认变量不能覆盖当前主题');
     }
     checks.push(`${width}px：亮暗主题边界色随主题切换，不受懒加载组件覆盖`);

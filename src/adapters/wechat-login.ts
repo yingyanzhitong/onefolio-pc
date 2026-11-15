@@ -28,10 +28,8 @@ export function mountWechatLogin(
     </header>
     <div class="login-layout">
       <section class="login-introduction" aria-labelledby="login-title">
-        <img class="login-brand-art" src="${import.meta.env.BASE_URL}brand/pianke-liuguang-login-192.png" alt="">
         <h1 id="login-title">片刻留光<span>管理后台</span></h1>
-        <p class="login-purpose">管理作品与主页，让每一次交付有条不紊。</p>
-        <p class="login-capabilities">作品管理<span>·</span>选片交付<span>·</span>客户管理</p>
+        <p class="login-purpose">管理主页、作品、选片交付和客户资料。</p>
       </section>
       <section class="login-auth" aria-labelledby="wechat-login-title">
         <h2 id="wechat-login-title">微信扫码登录</h2>

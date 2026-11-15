@@ -131,8 +131,8 @@ export function createAdminSystem(runtime: Record<string, any>) {
             default: return [];
           }
         }
-        const summary = (items: any[][]) => h('section', {class: 'admin-summary'}, items.map(([label,value]) =>
-          h('div', {class: 'admin-stat'}, [h('span', label), h('strong', String(value ?? '—'))])));
+        const summary = (items: any[][]) => h('dl', {class: 'admin-summary', 'aria-label': '记录汇总'}, items.map(([label,value]) =>
+          h('div', {class: 'admin-stat'}, [h('dt', label), h('dd', String(value ?? '—'))])));
         function resourcePanel(kind: 'cos' | 'cdn') {
           const response = result.value![kind], data = response.data;
           const items = !data ? [] : kind === 'cos'

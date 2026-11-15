@@ -36236,7 +36236,7 @@ async function yF() {
     h: Yn, defineComponent: ie, ref: L, render: Ga,
     ConfigProvider: t9, locale: elementLocale,
     Button: so, ButtonGroup: g8, Icon: st,
-    ArrowLeft: O3, ArrowDown: T3, User: bx, Setting: QF, Form: kv, FormItem: Bv, Dialog: D6,
+    ArrowLeft: O3, ArrowDown: T3, User: bx, Setting: QF, Calendar: M3, Picture: ax, Document: j3, Form: kv, FormItem: Bv, Dialog: D6,
     Dropdown: sy, DropdownMenu: ay, DropdownItem: iy, Link: tx,
     Message: Pr, MessageBox: DO, useRoute: Yy, useRouter: t5,
     navigation: UM, permissions: VM, router: eo, Input: zl, Image: U8, onUnmounted: Es,

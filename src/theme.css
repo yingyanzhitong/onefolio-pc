@@ -8,7 +8,8 @@
   --app-border: #414243;
   --app-text: #e5eaf3;
   --app-muted: #a3a6ad;
-  --app-accent: #409eff;
+  --app-accent: #2563eb;
+  --app-accent-hover: #1d4ed8;
   --app-accent-text: #79bbff;
   --app-accent-subtle: #18222c;
   --app-login-background: #151617;
@@ -27,7 +28,7 @@ html[data-theme=light] {
   --app-border: #dcdfe6;
   --app-text: #303133;
   --app-muted: #606266;
-  --app-accent-text: #409eff;
+  --app-accent-text: #1d4ed8;
   --app-accent-subtle: #ecf5ff;
   --app-login-background: #f6f7f9;
   --app-login-panel: #fff;
@@ -44,14 +45,14 @@ html[data-theme=light] {
   --el-fill-color-blank: #fff;
   --el-text-color-primary: #303133;
   --el-text-color-regular: #606266;
-  --el-text-color-secondary: #909399;
-  --el-text-color-placeholder: #909399;
+  --el-text-color-secondary: #6b7280;
+  --el-text-color-placeholder: #6b7280;
   --el-text-color-disabled: #c0c4cc;
   --el-border-color: #dcdfe6;
   --el-border-color-light: #e4e7ed;
   --el-border-color-lighter: #ebeef5;
   --el-mask-color: #ffffffd9;
-  --el-color-primary: #409eff;
+  --el-color-primary: #2563eb;
   --el-color-danger: #b42318;
   --el-color-warning: #80552e;
   --el-color-info: #626d7d;

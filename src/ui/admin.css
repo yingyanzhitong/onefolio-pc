@@ -13,12 +13,12 @@
   background: var(--app-canvas);
 }
 #app-shell .admin-heading {display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px;}
-#app-shell .admin-heading h1 {font-size: 20px; font-weight: 500; margin: 0 0 6px;}
+#app-shell .admin-heading h1 {font-size: 18px; font-weight: 500; margin: 0 0 6px;}
 #app-shell .admin-heading p, #app-shell .admin-muted {color: var(--app-muted); font-size: 13px; margin: 0;}
 #app-shell .admin-list-panel {
   padding: 20px 24px 0;
   border: 1px solid var(--el-border-color-lighter);
-  border-radius: var(--el-border-radius-base);
+  border-radius: 6px;
   background: var(--app-panel);
 }
 #app-shell .admin-filters.el-form--inline {
@@ -33,10 +33,10 @@
 #app-shell .admin-filters .el-select {width: 160px;}
 #app-shell .admin-pagination {padding: 20px 0;}
 #app-shell .admin-pagination .el-pagination {width: 100%;}
-#app-shell .admin-summary {display: flex; flex-wrap: wrap; gap: 0; padding: 20px 24px; margin-bottom: 20px; border: 1px solid var(--el-border-color-lighter); border-radius: var(--el-border-radius-base); background: var(--app-panel);}
-#app-shell .admin-stat {display: flex; flex-direction: column; gap: 8px; min-width: 150px; padding: 0 32px 0 0;}
-#app-shell .admin-stat span {font-size: 13px; color: var(--app-muted);}
-#app-shell .admin-stat strong {font-size: 24px; font-weight: 500; font-variant-numeric: tabular-nums;}
+#app-shell .admin-summary {display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 0 0 20px; padding: 0 0 20px; border-bottom: 1px solid var(--el-border-color-lighter);}
+#app-shell .admin-stat {display: flex; align-items: baseline; gap: 10px; min-width: 0;}
+#app-shell .admin-stat dt {font-size: 13px; color: var(--app-muted);}
+#app-shell .admin-stat dd {margin: 0; color: var(--app-text); font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums;}
 #app-shell .admin-table {padding: 20px 24px; border-radius: var(--el-border-radius-base); background: var(--app-panel);}
 #app-shell :is(.admin-table, .admin-list-panel) .el-table {--el-table-bg-color: var(--app-panel); --el-table-tr-bg-color: var(--app-panel); --el-table-header-bg-color: var(--app-subtle); --el-table-row-hover-bg-color: var(--app-subtle); --el-table-text-color: var(--app-text); --el-table-header-text-color: var(--app-muted); --el-table-border-color: var(--app-border);}
 #app-shell .admin-data-table.el-table {
@@ -87,7 +87,7 @@
 #app-shell .admin-feedback-images .el-image {width: 100px; height: 100px; border-radius: 6px;}
 
 #app-shell .admin-resource-section {margin-bottom: 32px;}
-#app-shell .admin-resource-section h2 {font-size: 17px; font-weight: 600; margin: 0 0 16px;}
+#app-shell .admin-resource-section h2 {font-size: 16px; font-weight: 600; margin: 0 0 16px;}
 
 #app-shell .admin-page .el-form-item__label {font-size: 14px; font-weight: 400;}
 #app-shell .admin-table-state {
@@ -95,7 +95,7 @@
   line-height: 1.6;
   text-align: center;
 }
-#app-shell .admin-table-state strong {display: block; color: var(--el-text-color-primary); font-size: 15px; font-weight: 500;}
+#app-shell .admin-table-state strong {display: block; color: var(--el-text-color-primary); font-size: 14px; font-weight: 500;}
 #app-shell .admin-table-state p {color: var(--el-text-color-secondary); margin: 8px 0 16px; font-size: 13px;}
 #app-shell .admin-table-state .el-button {margin: 0;}
 #app-shell .admin-resource-section > .admin-error {
@@ -105,10 +105,8 @@
   gap: 16px;
   border-color: var(--el-border-color-lighter);
 }
-#app-shell .admin-summary {display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 20px;}
-#app-shell .admin-stat {min-width: 0; padding-right: 0;}
 #app-shell .admin-data-table .el-table__cell .cell {font-weight: 400;}
 #app-shell .admin-data-table th.el-table__cell .cell {font-weight: 500;}
 @media (max-width: 1200px) {
-  #app-shell .admin-summary {grid-template-columns: repeat(2, minmax(0, 1fr));}
+  #app-shell .admin-summary {gap: 12px 24px;}
 }
