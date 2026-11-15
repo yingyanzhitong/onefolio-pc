@@ -1,0 +1,88 @@
+src/ui/element-system.ts
+  s_ef33bce7565949::t_426129604be70d 33-35,322,331,339,347,349,352-365,414-419,436,448,467,474
+  s_ef33bce7565949::t_ceb60669fca0dc 323,332,350-351
+src/ui/selection-reference.css
+  s_ef33bce7565949::t_094da2a30dcf63 26
+src/theme.css
+  s_ef33bce7565949::t_bf9df9f70438a6 11-12,31,55
+  s_ef33bce7565949::t_9590f36edbf47f 48-49
+DESIGN.md
+  s_ef33bce7565949::t_2ce802ce40b65a 5-6,84,93,97,106,108,122,124,126,132,185-196
+public/renderer/assets/index-dVhiJEuY.js
+  s_ef33bce7565949::t_094da2a30dcf63 329
+  s_ef33bce7565949::t_110da74978e78e 328
+src/ui/admin.ts
+  s_ef33bce7565949::t_f743d901ac6bec 134-135
+src/adapters/wechat-login.ts
+  s_ef33bce7565949::t_bf9df9f70438a6 32
+docs/ui-design-coverage.md
+  s_ef33bce7565949::t_2b134c8dc82c70 47-50
+scripts/test-design-system.ts
+  s_ef33bce7565949::t_ceb60669fca0dc 43-45
+  s_ef33bce7565949::t_094da2a30dcf63 61
+  s_ef33bce7565949::t_1b06600d9d3b24 47-51,80-81
+  s_ef33bce7565949::t_d67ccb9c27903b 1-42,46,52-60,62-65,69-79,82-88
+  s_ef33bce7565949::t_417a4e810dfb7e 66-68
+docs/element-plus-design-review.md
+  s_ef33bce7565949::t_2b134c8dc82c70 42-52
+  s_ef33bce7565949::t_f141aa80599b66 1-41
+src/adapters/wechat-login.css
+  s_ef33bce7565949::t_f743d901ac6bec 9,12,14-15,17-18,20,38
+src/ui/page-layout.css
+  s_ef33bce7565949::t_110da74978e78e 22,29,233,239-241,243-245
+  s_ef33bce7565949::t_f743d901ac6bec 23-27,135,137-138,230-232,234-238
+  s_ef33bce7565949::t_417a4e810dfb7e 32
+scripts/test-page-layout.ts
+  s_ef33bce7565949::t_110da74978e78e 75
+src/ui/element-system.css
+  s_ef33bce7565949::t_bf9df9f70438a6 11,17,105-106,299-301,306,308,310,322,338-339
+  s_ef33bce7565949::t_9590f36edbf47f 50-51
+  s_ef33bce7565949::t_adc6871d5e7064 172-184,186-190,495-497,501-520,523-533
+  s_ef33bce7565949::t_1b06600d9d3b24 242-246
+  s_ef33bce7565949::t_110da74978e78e 498-500,521-522
+public/renderer/assets/index-H5P69xwE.js
+  s_ef33bce7565949::t_bf9df9f70438a6 36239
+public/renderer/assets/index-DeECViec.js
+  s_ef33bce7565949::t_75207ee2d2b4fe 11822,11832-11833
+  s_ef33bce7565949::t_4e2ccc4b13f3ac 11876
+src/ui/admin.css
+  s_ef33bce7565949::t_094da2a30dcf63 16,90,98
+  s_ef33bce7565949::t_f743d901ac6bec 21,36-39,111
+CHANGELOG.md
+  s_6c3d7bc38b2abc::t_06f3c65ec76ecb 1-7
+package-lock.json
+  s_6c3d7bc38b2abc::t_b15d977b5fdda0 3,9
+package.json
+  s_6c3d7bc38b2abc::t_6cd902735c4002 4
+src-tauri/Cargo.lock
+  s_6c3d7bc38b2abc::t_0bcf74b7645828 2668
+src-tauri/Cargo.toml
+  s_6c3d7bc38b2abc::t_c3b479515586f6 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "93ba7505770f4ab9856855119fca13883aa15bf3",
+  "prompts": {},
+  "logical_commit_id": "93ba7505770f4ab9856855119fca13883aa15bf3",
+  "sessions": {
+    "s_6c3d7bc38b2abc": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1debc-d4ff-7a51-9ac7-2a032facc3dc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "masongzhi <angel001ma@gmail.com>"
+    },
+    "s_ef33bce7565949": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1c455-617d-7cb3-aedd-be98ee01c235",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "masongzhi <angel001ma@gmail.com>",
+      "total_additions": 47083,
+      "total_deletions": 5052
+    }
+  }
+}
