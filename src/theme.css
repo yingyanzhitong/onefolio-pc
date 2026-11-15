@@ -123,8 +123,6 @@ html[data-theme=light] #app-shell .el-calendar-table :is(.black-expired, .black-
 html[data-theme=light] #app-shell .el-calendar-table .el-calendar-day:hover { background: #f2f6fd !important; }
 html[data-theme=light] #app-shell .el-calendar-table td:is(.is-today, .is-selected) .el-calendar-day { background: #eef5ff !important; border-color: #8fb7ee !important; }
 
-html[data-theme=light] #app-shell .app-version-tooltip { padding: 5px 8px !important; background: #fff !important; border: 1px solid var(--app-border) !important; border-radius: 6px !important; color: var(--app-muted) !important; font-size: 12px; line-height: 18px; }
-html[data-theme=light] #app-shell .app-version-tooltip .el-popper__arrow::before { background: #fff !important; border-color: var(--app-border) !important; }
 
 html[data-theme=light] #app-shell .app-modal-mask { background: rgb(15 23 42 / 35%) !important; opacity: 1 !important; }
 html[data-theme=light] #app-shell .app-modal-panel { background: #fff !important; color: var(--app-text) !important; border-radius: 12px; }
