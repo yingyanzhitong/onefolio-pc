@@ -19,6 +19,11 @@ const labels: Row = {pending: '待支付', delivered: '已到账', refunded: '�
 const date = (value: any) => value ? new Date(Number(value) * 1000).toLocaleString('zh-CN', {hour12: false}) : '—';
 const money = (value: number) => '¥' + (Number(value || 0) / 100).toFixed(2);
 const bytes = (value: any) => value == null ? '待查询' : new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 2}).format(Number(value) / 1e9) + ' GB';
+const resourceBytes = (value: number | null | undefined) => {
+  if (value == null) return '查询不可用';
+  const unit = value >= 1024 ** 3 ? 3 : value >= 1024 ** 2 ? 2 : value >= 1024 ? 1 : 0;
+  return new Intl.NumberFormat('zh-CN', {maximumFractionDigits: 2}).format(value / 1024 ** unit) + ' ' + ['B','KiB','MiB','GiB'][unit];
+};
 
 export function createAdminSystem(runtime: Record<string, any>) {
   const {h, ref, defineComponent, Button, Input, onUnmounted} = runtime;
@@ -166,15 +171,20 @@ export function createAdminSystem(runtime: Record<string, any>) {
         function resourcePanel(kind: 'cos' | 'cdn') {
           const response = result.value![kind], data = response.data;
           const items = !data ? [] : kind === 'cos'
-            ? [['资源包剩余', bytes(data.remainingBytes)], ['平台已用存储', bytes(data.usage?.usedBytes)], ['上传预占空间', bytes(data.usage?.reservedBytes)]]
-            : [['有效流量包剩余', bytes(data.remainingBytes)], ['有效流量包总量', bytes(data.totalBytes)], ['已用流量', bytes(data.usedBytes)]];
+            ? [['COS 当前对象用量', resourceBytes(data.storage?.usedBytes)], ['对象数量', data.storage?.objectCount ?? '查询不可用'],
+              ['账号计费用量', resourceBytes(data.usage?.usedBytes)], ['上传预占空间', resourceBytes(data.usage?.reservedBytes)]]
+            : [['有效流量包剩余', resourceBytes(data.remainingBytes)], ['有效流量包总量', resourceBytes(data.totalBytes)], ['已用流量', resourceBytes(data.usedBytes)]];
           return h('section', {class: 'admin-resource-section', key: kind, 'aria-label': kind === 'cos' ? 'COS 存储' : 'CDN 流量'}, [
             h('h2', kind === 'cos' ? 'COS 存储' : 'CDN 流量'),
             response.error && h('div', {class: 'admin-error', role: 'alert'}, [h('span', response.error),
               h(Button, {loading: loading.value, onClick: () => load()}, {default: () => '重试'})]),
             data && summary(items),
+            data && kind === 'cos' && data.storage && h('div', {class: 'admin-resource-breakdown'}, [
+              h('p', {class: 'admin-muted'}, `业务桶 ${data.storage.bucket} · ${data.storage.region}`),
+              summary(data.storage.breakdown.map((item: Row) => [item.name, resourceBytes(item.usedBytes)])),
+            ]),
             data && h('div', {class: 'admin-resource-note'}, [
-              h('p', data.message || '剩余量按当前有效且已启用的流量包统计，数据缓存 60 秒。'),
+              h('p', data.message || '本次直接查询腾讯云，按当前有效且已启用的流量包统计；上游计量数据可能延迟。'),
               h('span', {class: 'admin-muted'}, '查询时间 ' + date(data.checkedAt)),
               h('a', {href: data.consoleUrl, target: '_blank', rel: 'noopener noreferrer'}, '腾讯云控制台'),
             ]),
@@ -222,13 +232,13 @@ export function createAdminSystem(runtime: Record<string, any>) {
         }
         return () => h('main', {class: 'admin-page', 'aria-busy': loading.value}, [
           h('header', {class: 'admin-heading'}, [h('div', [h('h1', definition.name),
-            resource && h('p', '腾讯云资源包')]),
+            resource && h('p', '腾讯云实际用量与资源包')]),
             h(Button, {loading: loading.value, disabled: !ready.value, onClick: () => load()}, {default: () => '刷新'})]),
           !ready.value && error.value && h('div', {class: 'admin-error', role: 'alert'}, [
             h('span', error.value),
             h(Button, {onClick: () => location.reload()}, {default: () => '重新加载'}),
           ]),
-          resource && loading.value && !result.value && h('p', {role: 'status', class: 'admin-muted'}, '正在加载云资源…'),
+          resource && loading.value && h('p', {role: 'status', class: 'admin-muted'}, result.value ? '正在查询最新云资源，当前显示上次结果…' : '正在查询腾讯云实时用量…'),
           result.value && (resource ? ['cos', 'cdn'].map(kind => resourcePanel(kind as 'cos' | 'cdn')) : summary(summaries())),
           definition.key === 'payments' && h('p', {class: 'admin-payment-note admin-muted'}, '此表包含待支付订单；“正式”表示支付环境，只有已到账订单计入金额。'),
           ready.value && !resource && h('section', {class: 'admin-list-panel'}, [
