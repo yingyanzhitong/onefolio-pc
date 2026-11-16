@@ -272,7 +272,7 @@ export function createAdminSystem(runtime: Record<string, any>) {
               }),
             ]),
           ]),
-          definition.key === 'feedback' && h(runtime.Dialog, {visible: previewOpen.value, className: 'w-[960px]', onClose: () => {previewOpen.value = false;}}, {
+          definition.key === 'feedback' && h(runtime.Dialog, {visible: previewOpen.value, closeOnClickModal: true, className: 'w-[960px]', onClose: () => {previewOpen.value = false;}}, {
             title: () => '反馈图片', default: () => previewUrl.value
               ? h('img', {'data-onefolio-original': '', src: previewUrl.value, class: 'admin-feedback-preview', alt: '反馈图片原图'}) : null,
           }),
