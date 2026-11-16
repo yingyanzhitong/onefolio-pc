@@ -80,6 +80,6 @@ cat last-release.json
 `;
 const result = await run('ssh', [...ssh, `flock ${remoteRoot}/.publish.lock bash -s`], script);
 await writeFile(path.join(output, 'deployment.log'), result);
-const response = await fetch('https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com/', {signal: AbortSignal.timeout(20000)});
+const response = await fetch('https://folio-pc.one-folio.cloud/', {signal: AbortSignal.timeout(20000)});
 if (!response.ok || !(await response.text()).includes(`/releases/${release}/`)) throw new Error('公网网页入口校验失败');
-console.log(`网页已发布 https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com/ 发布编号 ${release}`);
+console.log(`网页已发布 https://folio-pc.one-folio.cloud/ 发布编号 ${release}`);

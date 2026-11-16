@@ -412,6 +412,12 @@ export function installElementSystem(runtime: ElementRuntime) {
       const router = runtime.useRouter();
       const permissions = runtime.permissions();
       const items = runtime.ref(runtime.navigation);
+      const expandHome = () => {
+        const home = items.value.find(item => item.children?.some(child => child.path === '/home/home-manage'));
+        if (home) home.isOpen = true;
+      };
+      window.addEventListener('onefolio:navigate-home', expandHome);
+      runtime.onUnmounted(() => window.removeEventListener('onefolio:navigate-home', expandHome));
       const iconFor = (item: NavigationItem) => item.symbol === 'setting' ? runtime.Setting
         : item.path.startsWith('/home/schedule') ? runtime.Calendar
         : item.path.startsWith('/home/customer') ? runtime.User

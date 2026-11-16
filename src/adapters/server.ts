@@ -5,13 +5,13 @@ import {randomId} from '../id';
 export const serverMode =
   localStorage.getItem("onefolio.mode") !== "local" &&
   import.meta.env.VITE_DATA_MODE !== "local";
-const defaultApiBase = "__TAURI_INTERNALS__" in window ? "https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com" : "/api";
+const defaultApiBase = "https://folio.one-folio.cloud";
 const configuredApiBase = (
   localStorage.getItem("onefolio.apiBase") ||
   import.meta.env.VITE_API_BASE_URL ||
   defaultApiBase
 ).replace(/\/$/, "");
-export const apiBase = ["http://43.142.59.122", "https://folio.xyyamsz.cn", "https://api.one-folio.cloud"].includes(configuredApiBase)
+export const apiBase = ["/api", "http://43.142.59.122", "https://folio.xyyamsz.cn", "https://api.one-folio.cloud", "https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com"].includes(configuredApiBase)
   ? defaultApiBase
   : configuredApiBase;
 const mediaUrls = new Set<string>();

@@ -211,6 +211,18 @@
 #app-shell .membership-table tbody tr:last-child > * {
   border-bottom: 0;
 }
+#app-shell .membership-feature-mark {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  color: #3476dd;
+}
+#app-shell .membership-feature-mark.is-unsupported {
+  width: 14px;
+  height: 14px;
+  color: #999;
+}
 #app-shell .membership-benefits {
   margin: 0;
   padding-left: 16px;

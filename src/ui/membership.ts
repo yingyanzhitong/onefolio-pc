@@ -24,6 +24,14 @@ interface MembershipPlan {
 
 export function createMembershipPlans(runtime: Record<string, any>) {
   const {h, defineComponent, Button} = runtime;
+  const featureMark = (supported: boolean) => h('svg', {
+    class: ['membership-feature-mark', supported ? 'is-supported' : 'is-unsupported'],
+    viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': 'true', focusable: 'false',
+  }, [h('path', {
+    d: supported ? 'M4 12l5 5L20 6' : 'M5 5l14 14M19 5L5 19',
+    stroke: 'currentColor', 'stroke-width': supported ? 3 : 1.8,
+    'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+  })]);
   return defineComponent({
     name: 'MembershipPlans',
     props: {
@@ -72,10 +80,10 @@ export function createMembershipPlans(runtime: Record<string, any>) {
             h('th', {scope: 'row', title: permission.note || undefined}, permission.name),
             ...plans.map((plan, index) => {
               const value = plan.classifyPermissions?.find(item => item.name === group.name)?.content.find(item => item.name === permission.name);
-              const unavailable = !value || value.desc1 === '打叉';
+              const unavailable = !value?.desc1 || value.desc1 === '打叉';
               return h('td', {key: plan.id, class: {'is-selected': index === props.currentVipIndex, 'is-unavailable': unavailable},
-                'aria-label': unavailable ? '不包含' : undefined}, [
-                h('span', unavailable ? '—' : value.desc1 === '打勾' ? '支持' : value.desc1 || '—'),
+                'aria-label': unavailable ? '不支持' : value.desc1 === '打勾' ? '支持' : undefined}, [
+                unavailable || value.desc1 === '打勾' ? featureMark(!unavailable) : h('span', value.desc1),
                 value?.desc2 && h('small', value.desc2),
               ]);
             }),
@@ -85,8 +93,8 @@ export function createMembershipPlans(runtime: Record<string, any>) {
         if (groups.length && desktopSupport.some(Boolean) && !groups.some(group => group.content.some(item => item.name === '电脑大屏展示'))) {
           featureRows.push(h('tr', [
             h('th', {scope: 'row'}, '电脑大屏展示'),
-            ...plans.map((plan, index) => h('td', {key: plan.id, class: {'is-selected': index === props.currentVipIndex}},
-              desktopSupport[index] ? '支持' : '—')),
+            ...plans.map((plan, index) => h('td', {key: plan.id, class: {'is-selected': index === props.currentVipIndex},
+              'aria-label': desktopSupport[index] ? '支持' : '不支持'}, featureMark(desktopSupport[index]))),
           ]));
         }
         if (!groups.length) featureRows.push(h('tr', [
