@@ -1,6 +1,8 @@
 <CORSConfiguration>
   <CORSRule>
     <ID>onefolio-web</ID>
+    <AllowedOrigin>https://folio-pc.one-folio.cloud</AllowedOrigin>
+    <AllowedOrigin>https://folio.one-folio.cloud</AllowedOrigin>
     <AllowedOrigin>http://43.142.59.122</AllowedOrigin>
     <AllowedOrigin>https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com</AllowedOrigin>
     <AllowedOrigin>https://folio-web.xyyamsz.cn</AllowedOrigin>

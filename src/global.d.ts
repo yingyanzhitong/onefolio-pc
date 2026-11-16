@@ -10,6 +10,7 @@ declare global {
     __ONEFOLIO_THEME_MOUNT__: typeof import("./theme").mountThemeSwitch;
     __ONEFOLIO_BACK__: () => void;
     __ONEFOLIO_NAVIGATION__: typeof import("./shell").installNavigation;
+    __ONEFOLIO_SYSTEM_ASSET_URL__: (name: string) => string;
     __ONEFOLIO_IMAGE_URL__: typeof import("./adapters/image-url").imageUrl;
     ipcRenderer: any;
     __ONEFOLIO_SERVER__: boolean;

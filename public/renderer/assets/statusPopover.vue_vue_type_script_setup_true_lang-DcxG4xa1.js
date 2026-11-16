@@ -251,7 +251,7 @@ const Mt =
   kl = {
     class: "flex justify-end pl-6 pr-6 pb-4 pt-5 bg-[#17181A] rounded-b-[8px]",
   },
-  Se = "https://image.toshow.cc/config/xcx/default-water-maker.png",
+  Se = window.__ONEFOLIO_SYSTEM_ASSET_URL__("default-watermark.png"),
   bl = se({
     __name: "editSetting",
     props: { visible: { type: Boolean }, openType: {}, tabIndex: {} },

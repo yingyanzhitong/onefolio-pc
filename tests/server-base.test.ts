@@ -20,19 +20,19 @@ function apiBase(env: Record<string, unknown>, stored?: string, native = false, 
   return exports.apiBase;
 }
 
-test('网页默认使用同源代理，桌面默认使用 CloudBase 后端', () => {
-  assert.equal(apiBase({}), '/api');
-  assert.equal(apiBase({DEV: true}), '/api');
-  assert.equal(apiBase({}, undefined, false, 'http:'), '/api');
-  assert.equal(apiBase({}, undefined, true), 'https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com');
+test('网页和桌面默认使用备案后的正式API域名', () => {
+  assert.equal(apiBase({}), 'https://folio.one-folio.cloud');
+  assert.equal(apiBase({DEV: true}), 'https://folio.one-folio.cloud');
+  assert.equal(apiBase({}, undefined, false, 'http:'), 'https://folio.one-folio.cloud');
+  assert.equal(apiBase({}, undefined, true), 'https://folio.one-folio.cloud');
 });
 
-test('旧默认地址迁移至 CloudBase 或同源代理，自定义地址和构建覆盖继续生效', () => {
-  for (const old of ['http://43.142.59.122/', 'https://folio.xyyamsz.cn', 'https://api.one-folio.cloud/']) {
-    assert.equal(apiBase({}, old), '/api');
-    assert.equal(apiBase({}, old, true), 'https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com');
+test('旧默认地址迁移至正式API域名，自定义地址和构建覆盖继续生效', () => {
+  for (const old of ['http://43.142.59.122/', 'https://folio.xyyamsz.cn', 'https://api.one-folio.cloud/', 'https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com', '/api']) {
+    assert.equal(apiBase({}, old), 'https://folio.one-folio.cloud');
+    assert.equal(apiBase({}, old, true), 'https://folio.one-folio.cloud');
   }
   assert.equal(apiBase({VITE_API_BASE_URL: 'https://custom.test/'}, 'http://127.0.0.1:8788/'), 'http://127.0.0.1:8788');
   assert.equal(apiBase({VITE_API_BASE_URL: 'https://custom.test/'}), 'https://custom.test');
-  assert.equal(apiBase({}, '/api'), '/api');
+  assert.equal(apiBase({}, '/api'), 'https://folio.one-folio.cloud');
 });

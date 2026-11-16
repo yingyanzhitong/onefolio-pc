@@ -369,7 +369,7 @@ var Ot = rt({
 const Rt = mt(Mt),
   zt =
     "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGkAAABpCAIAAAC24JptAAABGUlEQVR4nO3XMQoCURQEQZWNBff+dxQ8gamJSSejUJUtL2s+C3M9z/Py4X5/fH6+Xk/Xb9fbhUq7TrtOu+74zd/wX1y9u067TrtOu+74zd/wX1y9u067TrtOu86usCsWtOu067Tr7Aq7YkG7TrtOu86usCsWtOu067Tr7Aq7YkG7TrtOu86usCsWtOu067Tr7Aq7YkG7TrtOu86usCsWtOu067Tr7Aq7YkG7TrtOu86usCsWtOu067Tr7Aq7YkG7TrtOu86usCsWtOu067Tr7Aq7YkG7TrtOu86usCsWtOu067Tr7Aq7YkG7TrtOu86usCsWtOu067Tr7Aq7YkG7TrtOu86usCsWtOu067Tr7Aq7YkG7TrtOu+4NQRWVTnYyiIEAAAAASUVORK5CYII=",
-  It = "" + new URL("default-water-maker-Cry8gsO9.png", import.meta.url).href;
+  It = window.__ONEFOLIO_SYSTEM_ASSET_URL__("default-watermark.png");
 function Et(s) {
   const o = ht(),
     e = et(!1),
@@ -414,7 +414,12 @@ function Et(s) {
     },
     uploadWatermarkImage: n,
     uploadDefaultWatermarkImage: async () => {
-      const l = await (await fetch(It)).blob(),
+      const asset = await fetch(It, { headers: { accept: "application/json" } });
+      if (!asset.ok) throw new Error("默认水印加载失败，请重试");
+      const response = asset.headers.get("content-type")?.includes("application/json")
+        ? await fetch((await asset.json()).image) : asset;
+      if (!response.ok) throw new Error("默认水印加载失败，请重试");
+      const l = await response.blob(),
         h = new File([l], "default-watermark.png", { type: "image/png" });
       return await n(h, "default-watermark.png");
     },

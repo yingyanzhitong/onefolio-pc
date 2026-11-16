@@ -9,7 +9,7 @@ import {installSelection} from './adapters/selection';
 import { invoke } from '@tauri-apps/api/core';
 import {listen} from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
-import {createServerApi, installServerMedia, serverMode, serverRequest} from './adapters/server';
+import {createServerApi, installServerMedia, serverMode, serverRequest, apiBase} from './adapters/server';
 import {createScheduleApi} from './adapters/schedules';
 import * as schedule from './domain/schedule';
 import { createLocalApi } from './local/api';
@@ -35,11 +35,25 @@ async function start() {
   installTheme();
   window.__ONEFOLIO_THEME_MOUNT__ = mountThemeSwitch;
   installNativeBridge();
+  if (!native) {
+    const filing = document.createElement('footer');
+    filing.className = 'site-filing';
+    const link = document.createElement('a');
+    link.href = 'https://beian.miit.gov.cn/';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = '粤ICP备2026133185号-3';
+    filing.append(link);
+    document.body.append(filing);
+  }
   if (native) await listen('check-app-update', () => void checkAppUpdate(true));
   window.__ONEFOLIO_WECHAT_MOUNT__ = mountWechatLogin;
   window.__ONEFOLIO_STORAGE_MOUNT__ = mountStorage;
   const online = serverMode && !window.__YINGJI_SMOKE__;
   window.__ONEFOLIO_SERVER__ = online;
+  window.__ONEFOLIO_SYSTEM_ASSET_URL__ = name => online
+    ? `${apiBase}/v1/public/system-assets/${encodeURIComponent(name)}`
+    : new URL("../public/renderer/assets/default-water-maker-Cry8gsO9.png", import.meta.url).href;
   if (online) installServerMedia();
   else {await hydrateMedia(); installLocalCos();}
   let backupQueue = Promise.resolve();

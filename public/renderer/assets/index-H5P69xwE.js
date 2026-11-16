@@ -31169,6 +31169,14 @@ const hN = {
         f = () => {
           c.value && (clearTimeout(c.value), (c.value = null));
         },
+        goHome = (event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          void eo.push("/home/home-manage").then(() => {
+            if (eo.currentRoute.value.path === "/home/home-manage")
+              window.dispatchEvent(new Event("onefolio:navigate-home"));
+          });
+        },
         d = async () => {
           var p;
           if (!l.userId || !l.password) {
@@ -31269,7 +31277,12 @@ const hN = {
                     ),
                   ]))
                 : ne("", !0),
-              _(
+              _("a", {
+                class: "app-brand-home",
+                href: "#/home/home-manage",
+                "aria-label": "我的主页 - 主页管理",
+                onClick: goHome,
+              }, [_(
                 "img",
                 {
                   src: XB,
@@ -31281,7 +31294,7 @@ const hN = {
                   onMousedown: bt(u, ["prevent"]),
                   onMouseup: f,
                   onMouseleave: f,
-                  onTouchstart: bt(u, ["prevent"]),
+                  onTouchstart: u,
                   onTouchend: f,
                   onContextmenu:
                     g[3] || (g[3] = bt(() => {}, ["prevent"])),
@@ -31290,7 +31303,7 @@ const hN = {
                 null,
                 34,
               ),
-              _("span", vN, "片刻留光"),
+              _("span", vN, "片刻留光")]),
               e.version
                 ? _("span", {class: "app-brand-version"}, "v" + Oe(e.version), 1)
                 : ne("", !0),

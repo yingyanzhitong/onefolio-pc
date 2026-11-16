@@ -80,11 +80,11 @@ npm run bench:tauri-images
 
 默认联网模式通过 `src/adapters/server.ts` 将恢复客户端的接口映射到 `/v1/desktop/*`。后端位于同级 `../onefolio/backend`，使用 PostgreSQL、Redis、Bearer会话、上传预占和COS签名表单。作品、套餐、主页和布局与小程序共用数据；客户、档期、选片等按租户存入对应领域表，并发冲突返回409。
 
-网页入口为 `https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com/`。网页通过同源 `/api` 调用后端，原有 `/v1` 路径供小程序和桌面使用。CloudBase 的 `onefolio-relay` HTTP 云函数经私网入口 `10.0.0.14:8082` 访问服务器，网页由 `web:8080` 提供，接口由两个 API 实例提供。
+正式网页入口为 `https://folio-pc.one-folio.cloud/`，底部展示 `粤ICP备2026133185号-3`。网页、桌面与小程序统一通过 `https://folio.one-folio.cloud/v1/*` 调用后端，图片和视频通过带有短时签名的 `media.one-folio.cloud` 访问；上传继续使用 COS 签名直传。旧 CloudBase 及服务器入口保留兼容。
 
-Tauri 默认 API 和 Vite 开发代理目标为同一 CloudBase HTTPS 入口。地址优先使用本机保存的 `onefolio.apiBase`，其次使用 `VITE_API_BASE_URL`。旧默认 IP、`folio.xyyamsz.cn` 和 `api.one-folio.cloud` 配置自动映射到当前默认入口，自定义服务地址继续生效。开发代理可通过 `ONEFOLIO_API_TARGET` 调整。
+Tauri、网页默认 API 和 Vite 开发代理目标为 `https://folio.one-folio.cloud`。地址优先使用本机保存的 `onefolio.apiBase`，其次使用 `VITE_API_BASE_URL`。旧默认 IP、`folio.xyyamsz.cn`、`api.one-folio.cloud`、CloudBase 和 `/api` 配置自动映射到当前默认入口，自定义服务地址继续生效。开发代理可通过 `ONEFOLIO_API_TARGET` 调整。
 
-网页发布执行 `npm run deploy:web`，通过 CloudBase 入口校验，保留当前和上一版资源。首次用浏览器访问默认测试域名时，CloudBase 会显示“页面访问提示”，点击“确定访问”后进入后台。
+网页发布执行 `npm run deploy:web`，通过正式网页域名校验，保留当前和上一版资源。
 
 登录页只提供微信扫码确认，进入页面自动生成二维码。主账号和子账号先统一入口，子账号微信绑定及权限后续实现。客户储值是线下收款记账，按分核算并保存流水；充值不会发起微信或支付宝扣款。短信、子账号权限和在线支付尚未接入，明确返回不可用。
 
