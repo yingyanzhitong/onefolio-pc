@@ -1,0 +1,41 @@
+src/ui/admin.ts
+  s_1c12ba80bab43e::t_78dc8c99a78ce0 57,265-268
+  s_1c12ba80bab43e::t_8a6e7abc2c448c 92-105,122-123
+  s_1c12ba80bab43e::t_25218ca152f9fc 2-3,13,48-51,65,129-130,132-141,233
+  s_1c12ba80bab43e::t_2825c4e2d40448 131
+  s_1c12ba80bab43e::t_ecaf71dcce5e15 128
+src/ui/admin-settings.ts
+  s_1c12ba80bab43e::t_25218ca152f9fc 1-60
+CHANGELOG.md
+  s_1c12ba80bab43e::t_5fccab902d8e69 15-20
+  s_1c12ba80bab43e::t_c8072a4bb2a95c 10-14
+  s_1c12ba80bab43e::t_b21fe8956e0e2c 1-9
+src/ui/admin.css
+  s_1c12ba80bab43e::t_8a6e7abc2c448c 66-68
+  s_1c12ba80bab43e::t_25218ca152f9fc 63-65,78-87
+  s_1c12ba80bab43e::t_78dc8c99a78ce0 103-105
+  s_1c12ba80bab43e::t_a7c4d3f4280b83 77,101
+package-lock.json
+  s_1c12ba80bab43e::t_4f5e3395ef7eef 3,9
+package.json
+  s_1c12ba80bab43e::t_66113863b860a5 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "fe87a257f0ef68686b7fd13f8e71cc798fd3056e",
+  "prompts": {},
+  "logical_commit_id": "fe87a257f0ef68686b7fd13f8e71cc798fd3056e",
+  "sessions": {
+    "s_1c12ba80bab43e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e329-2fc0-79d2-bc50-c731fa2a41b6",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "masongzhi <angel001ma@gmail.com>",
+      "total_additions": 140,
+      "total_deletions": 26
+    }
+  }
+}
