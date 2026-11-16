@@ -1,134 +1,76 @@
-.wechat-login-panel {
-  text-align: center;
-  color: #eee;
-  font:
-    14px/1.5 -apple-system,
-    BlinkMacSystemFont,
-    "PingFang SC",
-    sans-serif;
+#login-win.wechat-login-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--app-login-background);
+  color: var(--app-text);
+  font: 14px/1.6 -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;
 }
-.wechat-login-panel h2 {
-  font-size: 23px;
-  font-weight: 600;
-  margin: 0 0 8px;
+.wechat-login-panel { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+.login-topbar { display: flex; justify-content: space-between; align-items: center; padding: 24px 32px; gap: 24px; }
+.login-wordmark { display: inline-flex; align-items: center; gap: 10px; color: var(--app-text); text-decoration: none; font-size: 18px; font-weight: 600; }
+.login-wordmark img { width: 34px; height: 34px; }
+.login-layout { width: min(100%, 960px); box-sizing: border-box; margin: auto; padding: 56px 36px 72px; display: grid; grid-template-columns: 1fr 360px; gap: 72px; align-items: center; }
+.login-introduction { text-align: left; }
+.login-introduction h1 { margin: 0; font-size: 32px; line-height: 1.35; font-weight: 600; letter-spacing: -.025em; }
+.login-introduction h1 span { display: block; margin-top: 8px; color: var(--app-muted); font-size: 20px; font-weight: 400; }
+.login-purpose { max-width: 30em; margin: 24px 0 0; color: var(--app-muted); font-size: 16px; line-height: 1.8; }
+.login-auth { box-sizing: border-box; padding: 28px 24px 24px; border: 1px solid var(--app-border); border-radius: 8px; background: var(--app-login-panel); text-align: center; }
+.login-auth h2 { font-size: 20px; font-weight: 500; line-height: 1.5; margin: 0 0 8px; }
+.wechat-description { margin: 0 0 28px; color: var(--app-muted); font-size: 13px; }
+.wechat-code { width: 240px; height: 240px; box-sizing: border-box; margin: 0 auto; padding: 12px; border-radius: 10px; display: flex; justify-content: center; align-items: center; background: #fff; color: #626d7d; }
+.wechat-code img { width: 100%; height: 100%; object-fit: contain; }
+.wechat-login-panel [hidden] { display: none; }
+.wechat-status { font-size: 13px; min-height: 22px; margin: 20px 0 12px; color: var(--app-muted); overflow-wrap: anywhere; }
+.wechat-login-panel button { font: inherit; cursor: pointer; }
+.wechat-refresh { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 36px; padding: 6px 12px; border: 0; border-radius: 6px; background: transparent; color: var(--app-accent-text); font-size: 13px !important; }
+.wechat-refresh:hover { background: var(--app-control); }
+.wechat-refresh:disabled { color: var(--app-muted); cursor: wait; }
+.wechat-refresh svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.wechat-legal { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px; padding: 16px 24px 28px; color: var(--app-muted); font-size: 12px; }
+.wechat-legal button { padding: 4px 0; border: 0; background: transparent; color: var(--app-accent-text); font-size: inherit; text-underline-offset: 3px; }
+.wechat-legal button:hover { text-decoration: underline; }
+.wechat-login-panel button:focus-visible, .login-wordmark:focus-visible { outline: 2px solid var(--app-accent-text); outline-offset: 4px; }
+.wechat-window-bar { position: fixed; top: 0; left: 0; right: 0; height: 48px; padding: 8px 12px; box-sizing: border-box; display: flex; justify-content: flex-end; gap: 4px; }
+.wechat-window-bar button { display: grid; place-items: center; width: 32px; height: 32px; padding: 6px; border: 0; border-radius: 4px; background: transparent; color: var(--app-muted); }
+.wechat-window-bar button:hover { background: var(--app-control); color: var(--app-text); }
+.wechat-window-bar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+html[data-runtime=tauri] .login-topbar { padding-top: 52px; }
+@media (max-width: 900px) { .login-layout { grid-template-columns: 1fr 360px; gap: 48px; } .login-introduction h1 { font-size: 28px; } .login-auth { padding-inline: 24px; } }
+@media (max-width: 700px) {
+  .login-topbar { padding: 20px 24px; }
+  .login-wordmark { font-size: 16px; }
+  .login-layout { display: flex; flex-direction: column; gap: 28px; padding: 28px 24px; }
+  .login-introduction { text-align: center; }
+  .login-introduction h1 { font-size: 26px; letter-spacing: 0; }
+  .login-introduction h1 span { display: inline; margin-left: 8px; }
+  .login-purpose { margin: 10px 0 0; font-size: 13px; }
+  .login-auth { width: min(100%, 360px); padding: 24px; }
+  .wechat-code { width: min(256px, 100%); height: auto; aspect-ratio: 1; }
+  .wechat-legal { padding-bottom: 20px; }
 }
-.wechat-description {
-  color: #aaa;
-  font-size: 12px;
-  margin: 0 0 18px;
+@media (max-width: 480px) {
+  .login-topbar { padding: 16px; gap: 12px; flex-wrap: wrap; }
+  .login-wordmark { flex-shrink: 0; }
+  .login-theme { margin-left: auto; }
+  .login-wordmark { gap: 7px; font-size: 15px; }
+  .login-wordmark img { width: 28px; height: 28px; }
+  .login-theme .theme-switch button { padding-inline: 7px; }
+  .login-layout { padding: 16px 20px; gap: 20px; }
+  .login-introduction h1 { font-size: 23px; }
+  .login-purpose { display: none; }
+  .login-auth { padding: 22px 18px 16px; }
+  .login-auth h2 { font-size: 20px; }
+  .wechat-description { font-size: 12px; margin-bottom: 18px; }
+  .wechat-code { width: 232px; max-width: 100%; }
+  .wechat-status { margin-top: 14px; }
 }
-.wechat-code {
-  width: 226px;
-  height: 226px;
-  box-sizing: border-box;
-  margin: auto;
-  background: #fff;
-  border: 8px solid #fff;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #777;
-}
-.wechat-code img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.wechat-code [hidden],
-.wechat-login-panel [hidden] {
-  display: none;
-}
-.wechat-status {
-  font-size: 12px;
-  min-height: 36px;
-  margin: 8px 0;
-  color: #bbb;
-}
-.wechat-agreement {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  font-size: 12px;
-  color: #bbb;
-}
-.wechat-agreement input {
-  accent-color: #0067ff;
-  width: 14px;
-  height: 14px;
-}
-.wechat-login-panel button,
-.wechat-legal-dialog button {
-  font: inherit;
-  cursor: pointer;
-  border: 0;
-}
-.wechat-back {
-  position: absolute;
-  top: 24px;
-  left: 24px;
-  background: none;
-  color: #bbb;
-  font-size: 12px !important;
-}
-.wechat-legal {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  font-size: 12px;
-  margin-top: 3px;
-}
-.wechat-legal button {
-  background: none;
-  color: #7faeff;
-  padding: 0;
-}
-.wechat-refresh {
-  margin-top: 12px;
-  padding: 7px 16px;
-  border-radius: 5px;
-  background: #0067ff;
-  color: #fff;
-}
-.wechat-refresh:disabled {
-  opacity: 0.4;
-  cursor: default;
-}
-.wechat-login-entry {
-  background: none;
-  border: 0;
-  color: #69c993;
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-  padding: 0;
-}
-.wechat-legal-dialog {
-  max-width: 600px;
-  width: calc(100vw - 72px);
-  max-height: 70vh;
-  background: #232323;
-  color: #eee;
-  border: 1px solid #555;
-  border-radius: 8px;
-  font: 14px/1.8 sans-serif;
-}
-.wechat-legal-dialog::backdrop {
-  background: #0009;
-}
-.wechat-legal-dialog div {
-  white-space: pre-wrap;
-  overflow: auto;
-  max-height: 50vh;
-}
-.wechat-legal-dialog button {
-  margin-top: 16px;
-  padding: 6px 16px;
-}
-.wechat-login-panel button:focus-visible,
-.wechat-login-entry:focus-visible {
-  outline: 2px solid #7faeff;
-  outline-offset: 4px;
+@media (max-width: 700px) and (max-height: 700px) {
+  .login-topbar { padding-block: 12px; }
+  html[data-runtime=tauri] .login-topbar { padding-top: 44px; }
+  .login-layout { padding-block: 8px; gap: 12px; }
+  .login-auth { padding-block: 16px; }
+  .wechat-code { width: 208px; }
+  .wechat-description { margin-bottom: 12px; }
+  .wechat-status { margin-top: 10px; }
+  .wechat-legal { padding-block: 8px; }
 }

@@ -39,7 +39,7 @@ try {
   await dialog.screenshot({path:'/tmp/onefolio-updater-ui.png'});
   await dialog.getByRole('button', {name:'立即更新',exact:true}).dblclick();
   await dialog.getByText('正在下载更新 50%', {exact:true}).waitFor();
-  assert(await dialog.getByRole('button',{name:'关闭',exact:true}).isDisabled());
+  assert.equal(await dialog.getByRole('button',{name:'关闭弹窗',exact:true}).count(), 0);
   assert.deepEqual(await page.evaluate(() => window.calls), ['check','download']);
   await page.evaluate(() => window.finishDownload());
   await page.waitForFunction(() => window.calls.includes('relaunch'));
@@ -59,7 +59,7 @@ try {
   assert.deepEqual(await page.evaluate(() => window.calls), ['close']);
   await dialog.getByRole('button', {name:'重新检查',exact:true}).click();
   await dialog.getByRole('button', {name:'立即更新',exact:true}).waitFor();
-  await dialog.getByRole('button', {name:'关闭',exact:true}).click();
+  await dialog.getByRole('button', {name:'关闭弹窗',exact:true}).click();
   await page.evaluate(async () => {
     const {createAppUpdater} = await import('/src/adapters/updater.ts');
     window.testUpdater = createAppUpdater({async check(){throw new Error('network unavailable');},async relaunch(){}});

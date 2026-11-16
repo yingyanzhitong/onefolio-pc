@@ -197,35 +197,7 @@ import { E as ae, a as le } from "./el-radio-B8vcGEdN.js";
                   {
                     default: n(() => [
                       a("div", ne, [
-                        a("div", ie, [
-                          a(
-                            "span",
-                            {
-                              class: d({ current: u.value === 0 }),
-                              onClick: s[0] || (s[0] = (e) => b(0)),
-                            },
-                            "作品布局",
-                            2,
-                          ),
-                          a(
-                            "span",
-                            {
-                              class: d({ current: u.value === 1 }),
-                              onClick: s[1] || (s[1] = (e) => b(1)),
-                            },
-                            "分类样式",
-                            2,
-                          ),
-                          a(
-                            "span",
-                            {
-                              class: d({ current: u.value === 2 }),
-                              onClick: s[2] || (s[2] = (e) => b(2)),
-                            },
-                            "作品名称",
-                            2,
-                          ),
-                        ]),
+                         i(window.__ONEFOLIO_UI__.ChoiceBar, {label: "配置分类", modelValue: u.value, options: [{label: "作品布局", value: 0}, {label: "分类样式", value: 1}, {label: "作品名称", value: 2}], onChange: b}, null, 8, ["modelValue"]),
                         k(
                           a(
                             "div",

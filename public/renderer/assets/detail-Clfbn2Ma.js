@@ -28,7 +28,6 @@ import {
   a as Ie,
   Q as Ul,
   L as ls,
-  eY as Rl,
   D as Zt,
   T as W,
   p as st,
@@ -155,7 +154,7 @@ const us =
   yo = { class: "h-[12px] w-[12px] mt-[2px]" },
   bo = ["src"],
   Io = { class: "ml-[9px]" },
-  So = { class: "absolute left-[24px] bottom-5 text-[12px] text-[#545455]" },
+  So = { class: "selection-project-id absolute left-[24px] bottom-5 text-[12px] text-[#545455]" },
   _o = ke({
     __name: "left",
     props: {
@@ -218,7 +217,7 @@ const us =
                   "div",
                   {
                     class:
-                      "text-[#fff] text-[15px] ml-[16px] mb-[16px] opacity-[0.25] mt-[24px]",
+                      "selection-folder-label text-[#fff] text-[15px] ml-[16px] mb-[16px] opacity-[0.25] mt-[24px]",
                   },
                   "项目文件夹",
                   -1,
@@ -251,11 +250,11 @@ const us =
                                 "img",
                                 {
                                   src: t(d) === Y.name ? Y.handleIcon : Y.icon,
-                                  class: "w-[100%] h-[100%]",
+                                  class: Xe(["selection-nav-icon w-[100%] h-[100%]", {"is-current": t(d) === Y.name}]),
                                   alt: "",
                                 },
                                 null,
-                                8,
+                                10,
                                 bo,
                               ),
                             ]),
@@ -301,7 +300,7 @@ const us =
             Oe,
             {
               visible: e.visible,
-              "class-name": "w-[400px]",
+              "class-name": "w-[400px] selection-dialog",
               "background-color": "#17181A",
               onClose: d[1] || (d[1] = (_) => o("close")),
             },
@@ -604,7 +603,7 @@ async function Xt(e, s) {
 }
 const Po = {
     class:
-      "fixed left-1/2 top-1/2 z-[999999] flex h-[645px] w-[983px] translate-x-[-50%] translate-y-[-50%] flex-col rounded-[8px] br-2 bg-[#121212]",
+      "selection-upload-preview fixed left-1/2 top-1/2 z-[999999] flex h-[645px] w-[983px] translate-x-[-50%] translate-y-[-50%] flex-col rounded-[8px] br-2 bg-[#121212]",
   },
   Uo = { class: "work-card" },
   Ro = ["data-path"],
@@ -861,10 +860,11 @@ const Po = {
             we = me ? me[H] : { limit: 0 };
           let pe = [];
           try {
-            const { data: ce } = await Rl({ id: n.projectInfo.id });
-            pe = (ce.selectPhotoDetails || []).filter((r) => r.type === T);
+            pe = await window.__ONEFOLIO_SELECTION__.photos(n.projectInfo.id, T);
           } catch (ce) {
             console.error("获取已上传图片列表失败:", ce);
+            W({message: "读取已上传照片失败，请关闭预览后重试"});
+            return;
           }
           const X = pe.length,
             Q = we.limit === 1 / 0 ? 1 / 0 : we.limit - X,
@@ -1232,13 +1232,15 @@ const Po = {
                           l("div", Wo, [
                             A(
                               H,
-                              { type: "primary", onClick: ee },
+                              { type: "primary", onClick: ee, disabled: !g.value.length || a.value },
                               {
                                 default: p(() => [
                                   ...(w[8] || (w[8] = [$("立即上传", -1)])),
                                 ]),
                                 _: 1,
                               },
+                              8,
+                              ["disabled"],
                             ),
                           ]),
                         ];
@@ -1997,7 +1999,10 @@ const Hn = { class: "p-6 pt-0 pb-[50px] rounded-b-[8px]" },
       const o = Pe(),
         n = ut(),
         a = x({
-          url: re(() => o.projectInfo.shareUrl),
+          url: re(() => {
+            e.selectShareUrl;
+            return window.onefolioSelectionShares?.[String(o.projectInfo.id)]?.url ?? o.projectInfo.shareUrl ?? "";
+          }),
           pwd: re(() => o.projectInfo.password),
         }),
         i = x(),
@@ -2031,6 +2036,10 @@ const Hn = { class: "p-6 pt-0 pb-[50px] rounded-b-[8px]" },
           );
         }),
         P = async () => {
+          if (!a.value.url) {
+            W({message: "请分享小程序码，当前未提供外部链接"});
+            return;
+          }
           const C = a.value.url,
             F = a.value.pwd,
             I = g.value
@@ -2095,7 +2104,7 @@ const Hn = { class: "p-6 pt-0 pb-[50px] rounded-b-[8px]" },
             Oe,
             {
               visible: e.visible,
-              "class-name": "w-[440px]",
+              "class-name": "w-[440px] selection-dialog",
               "background-color": "#17181A",
               onClose: F[5] || (F[5] = (H) => d("close")),
             },
@@ -2149,13 +2158,8 @@ const Hn = { class: "p-6 pt-0 pb-[50px] rounded-b-[8px]" },
                             l("div", Gn, ae(t(L)), 1),
                             l("div", Kn, "by " + ae(t(K)), 1),
                             l("div", Xn, [
-                              l(
-                                "img",
-                                { src: e.selectShareUrl, alt: "" },
-                                null,
-                                8,
-                                qn,
-                              ),
+                              e.selectShareUrl ? l("img", {src: e.selectShareUrl, alt: "微信选片码"}, null, 8, qn)
+                                : l("p", {class: "selection-share-error"}, "小程序码暂不可用，请切换电脑端分享链接。"),
                             ]),
                             t(g)
                               ? (v(), R("div", Zn, "密码：" + ae(t(a).pwd), 1))
@@ -2169,7 +2173,7 @@ const Hn = { class: "p-6 pt-0 pb-[50px] rounded-b-[8px]" },
                             {
                               class:
                                 "!bg-[#2C2C2C] !text-white !border-[#494949] !w-[92px]",
-                              onClick: Y,
+                              onClick: Y, disabled: !e.selectShareUrl,
                             },
                             {
                               default: p(() => [
@@ -2184,7 +2188,7 @@ const Hn = { class: "p-6 pt-0 pb-[50px] rounded-b-[8px]" },
                               type: "primary",
                               class:
                                 "!bg-[#0067FF] !text-white !border-[#0067FF] !w-[92px]",
-                              onClick: D,
+                              onClick: D, disabled: !e.selectShareUrl,
                             },
                             {
                               default: p(() => [
@@ -2690,7 +2694,7 @@ function rl(e) {
       var m;
       if (!((m = je.value) != null && m.wrapRef)) return 6;
       const c = je.value.wrapRef.offsetWidth;
-      return Math.floor((c + 10) / 137);
+      return Math.max(1, Math.floor((c + 16) / 144));
     },
     We = async (c) =>
       c.compress === "原图"
@@ -2707,7 +2711,9 @@ function rl(e) {
       var u, b, N, E;
       if (!c.isCanceled)
         try {
+          c.uploadPhase = "processing";
           const U = await We(c);
+          c.uploadPhase = "waiting";
           ((c.size = U.size), (c.shootingTime = U.shootingTime || ""));
           const le = Zt(c.name);
           return Se.startUpload(
@@ -2720,6 +2726,14 @@ function rl(e) {
             c,
           );
         } catch (U) {
+          if (!c.isCanceled && c.progress !== "上传失败") {
+            c.progress = "上传失败";
+            c.uploadPhase = "failed";
+            c.imageUrl = `上传失败_删除唯一值_${c.name}`;
+            c.isLoading = false;
+            c.error = U;
+            k.value++;
+          }
           throw (
             ((u = U == null ? void 0 : U.message) == null
               ? void 0
@@ -2856,7 +2870,7 @@ function rl(e) {
       (Se.reset(),
         (he.uploadPreview = !1),
         c.forEach((b) => {
-          ((b._uploadId =
+          ((b.uploadPhase = "waiting"), (b._uploadId =
             b._uploadId ||
             `${Date.now()}_${Math.random().toString(36).substr(2, 9)}`),
             (b.timestamp = b.timestamp || Date.now()));
@@ -2945,6 +2959,7 @@ function rl(e) {
     dl = async (c) => {
       (k.value--,
         (c.progress = 0),
+        (c.uploadPhase = "waiting"),
         (c.isLoading = !0),
         (c.imageUrl = ""),
         (c.toCosName = ""),
@@ -3485,7 +3500,7 @@ function rl(e) {
     Jt = (c) => {
       var m;
       ((m = C.projectInfo) == null ? void 0 : m.status) !== P &&
-        (localStorage.getItem(d) || (X.value = !0), gs(P));
+        gs(P);
     },
     gs = async (c, m) => {
       try {
@@ -3987,7 +4002,7 @@ const fs = ke({
                       {
                         key: 0,
                         class:
-                          "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none z-10 cursor-pointer",
+                          "selection-upload-empty",
                         onDragover: f[4] || (f[4] = Ne(() => {}, ["prevent"])),
                         onDragenter: f[5] || (f[5] = Ne(() => {}, ["prevent"])),
                         onDrop:
@@ -3997,116 +4012,7 @@ const fs = ke({
                             ["prevent"],
                           )),
                       },
-                      [
-                        !t(_e)(t(Ee).SELECT_PHOTO_F) &&
-                        !t(_e)(t(Ee).SELECT_PHOTO_J)
-                          ? (v(),
-                            Z(
-                              Me,
-                              { key: 0, trigger: "click", placement: "top" },
-                              {
-                                dropdown: p(() => [
-                                  A(Ve, null, {
-                                    default: p(() => [
-                                      A(
-                                        Se,
-                                        { onClick: t(oe) },
-                                        {
-                                          default: p(() => [
-                                            ...(f[17] ||
-                                              (f[17] = [
-                                                l(
-                                                  "img",
-                                                  { class: "up-icon", src: Tt },
-                                                  null,
-                                                  -1,
-                                                ),
-                                                $("选择文件夹 ", -1),
-                                              ])),
-                                          ]),
-                                          _: 1,
-                                        },
-                                        8,
-                                        ["onClick"],
-                                      ),
-                                      A(
-                                        Se,
-                                        { onClick: t(ie) },
-                                        {
-                                          default: p(() => [
-                                            ...(f[18] ||
-                                              (f[18] = [
-                                                l(
-                                                  "img",
-                                                  { class: "up-icon", src: Pt },
-                                                  null,
-                                                  -1,
-                                                ),
-                                                $("选择照片 ", -1),
-                                              ])),
-                                          ]),
-                                          _: 1,
-                                        },
-                                        8,
-                                        ["onClick"],
-                                      ),
-                                    ]),
-                                    _: 1,
-                                  }),
-                                ]),
-                                default: p(() => [
-                                  f[19] ||
-                                    (f[19] = l(
-                                      "span",
-                                      { class: "el-dropdown-link" },
-                                      [
-                                        l("img", {
-                                          class: "w-[228px] h-[228px]",
-                                          src: Bt,
-                                          draggable: "false",
-                                        }),
-                                        l(
-                                          "div",
-                                          {
-                                            class:
-                                              "text-[#ccc] text-[14px] text-center mt-[18px] select-none",
-                                          },
-                                          "点击或拖拽图片/文件夹到此处上传",
-                                        ),
-                                      ],
-                                      -1,
-                                    )),
-                                ]),
-                                _: 1,
-                              },
-                            ))
-                          : (v(),
-                            R(
-                              Be,
-                              { key: 1 },
-                              [
-                                l("img", {
-                                  class: "w-[228px] h-[228px]",
-                                  src: Bt,
-                                  onClick:
-                                    f[3] ||
-                                    (f[3] = (...j) => t(G) && t(G)(...j)),
-                                  draggable: "false",
-                                }),
-                                f[20] ||
-                                  (f[20] = l(
-                                    "div",
-                                    {
-                                      class:
-                                        "text-[#ccc] text-[14px] text-center mt-[18px] select-none",
-                                    },
-                                    "点击或拖拽图片/文件夹到此处上传",
-                                    -1,
-                                  )),
-                              ],
-                              64,
-                            )),
-                      ],
+                      [A(window.__ONEFOLIO_UI__.WorkUploadEmpty, {title: "上传选片图片", formats: "支持 JPG、PNG、WebP 等图片，可选择压缩尺寸或原图", onImages: !t(_e)(t(Ee).SELECT_PHOTO_F) && !t(_e)(t(Ee).SELECT_PHOTO_J) ? t(ie) : t(G), onFolder: !t(_e)(t(Ee).SELECT_PHOTO_F) && !t(_e)(t(Ee).SELECT_PHOTO_J) ? t(oe) : t(G)}, null, 8, ["onImages", "onFolder"])],
                       32,
                     ))
                   : V("", !0),
@@ -4279,7 +4185,7 @@ const fs = ke({
                                         key: j.id,
                                       },
                                       [
-                                        l("div", Aa, [
+                                        l("div", Aa, [A(window.__ONEFOLIO_UI__.ImageUploadProgress, {file: j}, null, 8, ["file"]),
                                           j.imageUrl
                                             ? (v(),
                                               Z(
@@ -4511,7 +4417,7 @@ const fs = ke({
                 it(
                   A(
                     Oe,
-                    { visible: t(S).fileuploadDialog, hideClose: !0 },
+                    { visible: t(S).fileuploadDialog, title: "上传任务", "class-name": "w-[960px] upload-task-dialog", onClose: t(te) },
                     {
                       default: p(() => [
                         A(
@@ -4553,7 +4459,7 @@ const fs = ke({
                   ? (v(),
                     Z(
                       Oe,
-                      { key: 2, visible: t(S).uploadPreview, hideClose: !0 },
+                      { key: 2, visible: t(S).uploadPreview, hideClose: !0, "class-name": "selection-dialog selection-upload-host" },
                       {
                         default: p(() => [
                           A(
@@ -4686,7 +4592,7 @@ const fs = ke({
           v(),
           Z(
             Oe,
-            { visible: e.visible, "class-name": "w-[330px]", onClose: d },
+            { visible: e.visible, "class-name": "w-[330px] selection-dialog", onClose: d },
             {
               title: p(() => [
                 ...(_[0] ||
@@ -4787,9 +4693,9 @@ const fs = ke({
     },
   }),
   Ba = $e(Fa, [["__scopeId", "data-v-ed050345"]]),
-  Ta = { class: "bg-[#17181A] pt-0 rounded-b-[8px] pl-[24px] h-[590px]" },
-  Pa = { class: "text-sm text-white opacity-85 flex" },
-  Ua = { class: "w-[316px] h-[525px] rounded-[4px] bg-[#0E0E0E] mt-[24px]" },
+  Ta = { class: "selection-match-body bg-[#17181A] pt-0 rounded-b-[8px] pl-[24px] h-[590px]" },
+  Pa = { class: "selection-match-columns text-sm text-white opacity-85 flex" },
+  Ua = { class: "selection-match-names w-[316px] h-[525px] rounded-[4px] bg-[#0E0E0E] mt-[24px]" },
   Ra = {
     class:
       "h-[40px] w-full bg-[#282828] pl-[14px] text-white flex items-center",
@@ -4797,7 +4703,7 @@ const fs = ke({
   Da = { class: "p-[14px] text-white space-y-2" },
   La = {
     class:
-      "relative w-[316px] h-[525px] rounded-[4px] bg-[#0E0E0E] ml-[40px] mt-[24px]",
+      "selection-match-files relative w-[316px] h-[525px] rounded-[4px] bg-[#0E0E0E] ml-[40px] mt-[24px]",
   },
   Qa = { key: 1 },
   ja = { class: "w-full bg-[#282828] pl-[14px] py-[10px] text-white flex" },
@@ -4810,7 +4716,7 @@ const fs = ke({
   Oa = { class: "text-[14px] text-white" },
   $a = {
     class:
-      "relative w-[306px] h-[645px] bg-[#282828] ml-[30px] top-[-56px] rounded-tr-[8px] rounded-br-[8px]",
+      "selection-match-options relative w-[306px] h-[645px] bg-[#282828] ml-[30px] top-[-56px] rounded-tr-[8px] rounded-br-[8px]",
   },
   Ha = { class: "gap-type" },
   za = { class: "ck-box" },
@@ -4840,12 +4746,7 @@ const fs = ke({
         ee = x([]),
         Y = async () => {
           try {
-            const { data: y } = await ct({
-              id: o.projectInfo.id,
-              pageIndex: 1,
-              pageSize: 99999,
-              type: 1,
-            });
+            const y = {items: await window.__ONEFOLIO_SELECTION__.photos(o.projectInfo.id)};
             ee.value = y.items || [];
           } catch (y) {
             console.error("获取待分片文件列表失败:", y);
@@ -5084,7 +4985,7 @@ const fs = ke({
                   Oe,
                   {
                     visible: e.visible,
-                    "class-name": "w-[1032px]",
+                    "class-name": "w-[1032px] selection-dialog selection-match-dialog",
                     onClose: r[6] || (r[6] = (ne) => L("closeSelectFileTips")),
                   },
                   {
@@ -5814,13 +5715,8 @@ const fs = ke({
             (F.value = ie()),
             (T.value = Math.max(F.value * 5, 20)));
           try {
-            const { data: k } = await ct({
-                id: i.projectInfo.id,
-                pageIndex: 1,
-                pageSize: T.value,
-                type: 1,
-              }),
-              B = k.items || [];
+            const B = await window.__ONEFOLIO_SELECTION__.photos(i.projectInfo.id),
+              k = {items: B, total: B.length};
             ((H.value = k.total || 0), (ve.value = B.length));
             const q = F.value * 2;
             ((D.value = B.slice(0, q).map((G) => ({
@@ -5838,6 +5734,7 @@ const fs = ke({
               (I.value = B.length > 0 && (Ae.value || C.value.length > 0)));
           } catch (k) {
             console.error("获取选片结果失败:", k);
+            W({message: k?.message || "获取选片结果失败，请刷新后重试"});
           }
         },
         ie = () => {
@@ -5899,9 +5796,9 @@ const fs = ke({
           if ([1, 2].includes((B = i.projectInfo) == null ? void 0 : B.status))
             return W({ message: "客户尚未完成选片" });
           if (me.value.length === 0) return W({ message: "暂无选片" });
-          const k = me.value;
           try {
             J.value = !0;
+            const k = await window.__ONEFOLIO_SELECTION__.photos(i.projectInfo.id);
             const G = k.map((te) => {
                 const de = wt(te.labelContent, te.selectNote);
                 let ye = de ? "_" + de : "";
@@ -6440,7 +6337,7 @@ const fs = ke({
                       {
                         key: 0,
                         class:
-                          "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none z-10 cursor-pointer",
+                          "selection-upload-empty",
                         onDragover: f[4] || (f[4] = Ne(() => {}, ["prevent"])),
                         onDragenter: f[5] || (f[5] = Ne(() => {}, ["prevent"])),
                         onDrop:
@@ -6450,116 +6347,7 @@ const fs = ke({
                             ["prevent"],
                           )),
                       },
-                      [
-                        !t(_e)(t(Ee).SELECT_PHOTO_F) &&
-                        !t(_e)(t(Ee).SELECT_PHOTO_J)
-                          ? (v(),
-                            Z(
-                              Me,
-                              { key: 0, trigger: "click", placement: "top" },
-                              {
-                                dropdown: p(() => [
-                                  A(Ve, null, {
-                                    default: p(() => [
-                                      A(
-                                        Se,
-                                        { onClick: t(oe) },
-                                        {
-                                          default: p(() => [
-                                            ...(f[17] ||
-                                              (f[17] = [
-                                                l(
-                                                  "img",
-                                                  { class: "up-icon", src: Tt },
-                                                  null,
-                                                  -1,
-                                                ),
-                                                $("选择文件夹", -1),
-                                              ])),
-                                          ]),
-                                          _: 1,
-                                        },
-                                        8,
-                                        ["onClick"],
-                                      ),
-                                      A(
-                                        Se,
-                                        { onClick: t(ie) },
-                                        {
-                                          default: p(() => [
-                                            ...(f[18] ||
-                                              (f[18] = [
-                                                l(
-                                                  "img",
-                                                  { class: "up-icon", src: Pt },
-                                                  null,
-                                                  -1,
-                                                ),
-                                                $("选择照片", -1),
-                                              ])),
-                                          ]),
-                                          _: 1,
-                                        },
-                                        8,
-                                        ["onClick"],
-                                      ),
-                                    ]),
-                                    _: 1,
-                                  }),
-                                ]),
-                                default: p(() => [
-                                  f[19] ||
-                                    (f[19] = l(
-                                      "span",
-                                      { class: "el-dropdown-link" },
-                                      [
-                                        l("img", {
-                                          class: "w-[228px] h-[228px]",
-                                          src: Bt,
-                                          draggable: "false",
-                                        }),
-                                        l(
-                                          "div",
-                                          {
-                                            class:
-                                              "text-[#ccc] text-[14px] text-center mt-[18px] select-none",
-                                          },
-                                          "点击或拖拽图片/文件夹到此处上传",
-                                        ),
-                                      ],
-                                      -1,
-                                    )),
-                                ]),
-                                _: 1,
-                              },
-                            ))
-                          : (v(),
-                            R(
-                              Be,
-                              { key: 1 },
-                              [
-                                l("img", {
-                                  class: "w-[228px] h-[228px]",
-                                  src: Bt,
-                                  onClick:
-                                    f[3] ||
-                                    (f[3] = (...j) => t(G) && t(G)(...j)),
-                                  draggable: "false",
-                                }),
-                                f[20] ||
-                                  (f[20] = l(
-                                    "div",
-                                    {
-                                      class:
-                                        "text-[#ccc] text-[14px] text-center mt-[18px] select-none",
-                                    },
-                                    "点击或拖拽图片/文件夹到此处上传",
-                                    -1,
-                                  )),
-                              ],
-                              64,
-                            )),
-                      ],
+                      [A(window.__ONEFOLIO_UI__.WorkUploadEmpty, {title: "上传选片图片", formats: "支持 JPG、PNG、WebP 等图片，可选择压缩尺寸或原图", onImages: !t(_e)(t(Ee).SELECT_PHOTO_F) && !t(_e)(t(Ee).SELECT_PHOTO_J) ? t(ie) : t(G), onFolder: !t(_e)(t(Ee).SELECT_PHOTO_F) && !t(_e)(t(Ee).SELECT_PHOTO_J) ? t(oe) : t(G)}, null, 8, ["onImages", "onFolder"])],
                       32,
                     ))
                   : V("", !0),
@@ -6726,7 +6514,7 @@ const fs = ke({
                                         key: j.id,
                                       },
                                       [
-                                        l("div", fr, [
+                                        l("div", fr, [A(window.__ONEFOLIO_UI__.ImageUploadProgress, {file: j}, null, 8, ["file"]),
                                           j.imageUrl
                                             ? (v(),
                                               Z(
@@ -6963,7 +6751,7 @@ const fs = ke({
                 it(
                   A(
                     Oe,
-                    { visible: t(I).fileuploadDialog, hideClose: !0 },
+                    { visible: t(I).fileuploadDialog, title: "上传任务", "class-name": "w-[960px] upload-task-dialog", onClose: t(te) },
                     {
                       default: p(() => [
                         A(
@@ -7005,7 +6793,7 @@ const fs = ke({
                   ? (v(),
                     Z(
                       Oe,
-                      { key: 2, visible: t(I).uploadPreview, hideClose: !0 },
+                      { key: 2, visible: t(I).uploadPreview, hideClose: !0, "class-name": "selection-dialog selection-upload-host" },
                       {
                         default: p(() => [
                           A(
@@ -7152,7 +6940,7 @@ const fs = ke({
             v(),
             Z(
               Oe,
-              { visible: e.visible, "class-name": "w-[400px]", onClose: _ },
+              { visible: e.visible, "class-name": "w-[400px] selection-dialog", onClose: _ },
               {
                 title: p(() => [
                   ...(P[3] ||
@@ -7338,7 +7126,7 @@ const fs = ke({
             v(),
             Z(
               Oe,
-              { visible: e.visible, "class-name": "w-[365px]", onClose: J },
+              { visible: e.visible, "class-name": "w-[365px] selection-dialog", onClose: J },
               {
                 title: p(() => [
                   ...(C[2] ||
@@ -7544,7 +7332,7 @@ const fs = ke({
             v(),
             Z(
               Oe,
-              { visible: e.visible, "class-name": "w-[400px]", onClose: h },
+              { visible: e.visible, "class-name": "w-[400px] selection-dialog", onClose: h },
               {
                 title: p(() => [
                   ...(K[3] ||
@@ -7703,7 +7491,7 @@ const fs = ke({
             Oe,
             {
               visible: e.visible,
-              "class-name": "w-[400px]",
+              "class-name": "w-[400px] selection-dialog",
               "background-color": "#17181A",
               onClose: d[2] || (d[2] = (L) => n("closeSelectFileTips")),
             },
@@ -8001,23 +7789,11 @@ const fs = ke({
       );
       const ce = async (y) => {
         try {
-          if ((y === 1 && ie({ value: 2 }), y === 2)) {
-            const { data: r } = await ct({
-                id: a.projectInfo.id,
-                pageIndex: 1,
-                pageSize: 99999,
-                type: 1,
-              }),
-              M = r.items || [];
-            if (M.length > 0) {
-              const k = M.map((B) => B.id);
-              (await Ps({ ids: k }), await ie({ value: 2 }), oe());
-            }
-          }
+          await window.__ONEFOLIO_SELECTION__.reopen(a.projectInfo.id, y === 1);
+          await oe();
           _.value = !1;
-        } catch {
-          W({ message: "操作失败" });
-        }
+          W({message: "已重新开放选片"});
+        } catch (error) { W({message: error?.data?.msg || error?.message || "重新选片失败"}); }
       };
       return (y, r) => {
         var fe, te, de, ye, he, ne, _e, Ee, Qe, je;
@@ -8029,38 +7805,7 @@ const fs = ke({
         return (
           v(),
           R("div", Nr, [
-            l("div", Or, [
-              l(
-                "span",
-                {
-                  class: Xe([
-                    "text-[15px]",
-                    t(L) === "info"
-                      ? "text-white"
-                      : "text-[#ffffff40] cursor-pointer",
-                  ]),
-                  onClick: r[0] || (r[0] = (ge) => (L.value = "info")),
-                },
-                " 项目信息 ",
-                2,
-              ),
-              r[16] ||
-                (r[16] = l("span", { class: "mx-3 text-gray-500" }, "|", -1)),
-              l(
-                "span",
-                {
-                  class: Xe([
-                    "text-[15px]",
-                    t(L) === "settings"
-                      ? "text-white"
-                      : "text-[#ffffff40] cursor-pointer",
-                  ]),
-                  onClick: r[1] || (r[1] = (ge) => (L.value = "settings")),
-                },
-                " 项目设置 ",
-                2,
-              ),
-            ]),
+            l("div", Or, [A(window.__ONEFOLIO_UI__.ChoiceBar, {modelValue: t(L), options: [{label: "项目信息", value: "info"}, {label: "项目设置", value: "settings"}], label: "选片项目配置", "onUpdate:modelValue": (value) => L.value = value}, null, 8, ["modelValue"])]),
             A(M, { class: "!border-[#323232]" }),
             t(L) === "info"
               ? (v(),
@@ -8590,11 +8335,12 @@ const fs = ke({
         ee = x(null),
         Y = x(!1),
         D = x(!1);
+      if (Yt.currentRoute.value.query.id) s.setProjectInfo({id: Yt.currentRoute.value.query.id});
       lo("uploadingState", D);
       const C = async () => {
           (o.value && (await o.value.stopTaskToCos()),
             n.value && (await n.value.stopTaskToCos()),
-            Yt.go(-1),
+            window.__ONEFOLIO_BACK__(),
             to.$emit("updateTable", s.projectInfo));
         },
         F = async (X) => {
@@ -8679,6 +8425,8 @@ const fs = ke({
               console.warn("[Detail] projectInfo.id is null");
               return;
             }
+            const member = ut();
+            if (!member.vipInfo) await member.memberGetCurrentLogin();
             const { data: O } = await pt({ id: s.projectInfo.id });
             ((O.sortSetting === void 0 || O.sortSetting === null) &&
               (O.sortSetting = 0),
@@ -8826,18 +8574,7 @@ const fs = ke({
                         },
                         {
                           default: p(() => [
-                            l("div", { class: "goBack", onClick: C }, [
-                              ...(Q[5] ||
-                                (Q[5] = [
-                                  l(
-                                    "img",
-                                    { class: "home-icon", src: ql },
-                                    null,
-                                    -1,
-                                  ),
-                                  $("退出 ", -1),
-                                ])),
-                            ]),
+                            A(window.__ONEFOLIO_UI__.BackButton, {onClick: C}),
                             Q[7] ||
                               (Q[7] = l("div", { class: "dropBar" }, null, -1)),
                             l("div", ci, [
@@ -8918,7 +8655,7 @@ const fs = ke({
                                 y,
                                 {
                                   class:
-                                    "relative !w-[210px] bg-[#1c1c1c] p-[8px]",
+                                    "selection-editor-folders relative !w-[210px] bg-[#1c1c1c] p-[8px]",
                                 },
                                 {
                                   default: p(() => [
@@ -9023,8 +8760,8 @@ const fs = ke({
                                         Z(
                                           cr,
                                           {
-                                            key: 2,
                                             ref_key: "centerRef",
+                                            key: "results:" + (s.projectInfo.updateTime || s.projectInfo.status),
                                             ref: a,
                                           },
                                           null,
@@ -9052,7 +8789,7 @@ const fs = ke({
                               ),
                               A(
                                 y,
-                                { class: "bg-[#1c1c1c] !w-[220px] pr-[20px]" },
+                                { class: "selection-editor-right bg-[#1c1c1c] !w-[220px] pr-[20px]" },
                                 {
                                   default: p(() => [
                                     A(ii, { leftMenu: i.value }, null, 8, [

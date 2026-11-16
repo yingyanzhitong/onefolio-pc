@@ -1,0 +1,982 @@
+/* Shared Element Plus tokens apply to the app and teleported overlays. */
+:root, #app-shell {
+  --el-font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --el-font-size-base: 14px;
+  --el-font-size-small: 12px;
+  --el-border-radius-base: 4px;
+  --el-border-radius-small: 4px;
+  --el-component-size: 32px;
+  --el-component-size-small: 24px;
+  --el-component-size-large: 40px;
+  --el-color-primary: var(--app-accent);
+  --el-color-primary-light-3: #79bbff;
+  --el-color-primary-light-5: #a0cfff;
+  --el-color-primary-light-7: #c6e2ff;
+  --el-color-primary-light-8: #d9ecff;
+  --el-color-primary-light-9: var(--app-accent-subtle);
+  --el-color-primary-dark-2: var(--app-accent-hover);
+  --el-bg-color: var(--app-panel);
+  --el-bg-color-page: var(--app-canvas);
+  --el-bg-color-overlay: var(--app-panel);
+  --el-fill-color: var(--app-subtle);
+  --el-fill-color-light: var(--app-subtle);
+  --el-fill-color-lighter: var(--app-canvas);
+  --el-fill-color-extra-light: var(--app-canvas);
+  --el-fill-color-blank: var(--app-panel);
+  --el-text-color-primary: var(--app-text);
+  --el-text-color-regular: var(--app-muted);
+  --el-text-color-secondary: #909399;
+  --el-text-color-placeholder: #909399;
+  --el-text-color-disabled: var(--app-muted);
+  --el-border-color: var(--app-border);
+  --el-border-color-light: var(--app-border);
+  --el-border-color-lighter: #363637;
+  --el-border-color-extra-light: var(--app-subtle);
+  --el-border-color-hover: var(--app-muted);
+  --el-disabled-bg-color: var(--app-subtle);
+  --el-disabled-text-color: var(--app-muted);
+  --el-disabled-border-color: var(--app-border);
+  --el-box-shadow-light: 0 4px 16px rgb(0 0 0 / 12%);
+  --el-box-shadow: 0 8px 32px rgb(0 0 0 / 16%);
+  --el-box-shadow-dark: 0 16px 48px rgb(0 0 0 / 24%);
+  --el-mask-color: rgb(18 18 18 / 80%);
+  --ui-page-padding: 24px;
+  --ui-upload-background: var(--app-subtle);
+  --ui-upload-border: var(--app-border);
+  --ui-elevation-popover: 0 4px 16px rgb(0 0 0 / 12%);
+  --ui-elevation-dialog: 0 16px 48px rgb(0 0 0 / 24%);
+}
+html[data-theme='light'], html[data-theme='light'] #app-shell {
+  --el-text-color-secondary: #6b7280;
+  --el-text-color-placeholder: #6b7280;
+  --el-border-color-lighter: #ebeef5;
+  --el-mask-color: rgb(255 255 255 / 85%);
+  --ui-elevation-dialog: 0 16px 48px rgb(24 39 64 / 16%);
+}
+#app-shell {
+  font-family: var(--el-font-family);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Let native control variants share the same dimensions, focus, and states. */
+#app-shell .el-button {
+  --el-button-text-color: var(--app-text) !important;
+  --el-button-bg-color: var(--app-panel) !important;
+  --el-button-border-color: var(--app-border) !important;
+  --el-button-hover-text-color: var(--app-accent-text) !important;
+  --el-button-hover-bg-color: var(--app-accent-subtle) !important;
+  --el-button-hover-border-color: var(--app-accent-text) !important;
+  --el-button-disabled-text-color: var(--app-muted);
+  --el-button-disabled-bg-color: var(--app-subtle);
+  --el-button-disabled-border-color: var(--app-border);
+  height: var(--el-component-size);
+  min-height: var(--el-component-size);
+  padding: 8px 15px;
+  border-radius: var(--el-border-radius-base);
+  font: 400 14px/1 var(--el-font-family);
+  color: var(--el-button-text-color) !important;
+  background: var(--el-button-bg-color) !important;
+  border: 1px solid var(--el-button-border-color) !important;
+  box-shadow: none !important;
+}
+#app-shell .el-button > span {
+  gap: 6px;
+}
+#app-shell .el-button * {
+  color: inherit !important;
+}
+#app-shell .el-button:not(:disabled, .is-disabled):hover {
+  color: var(--el-button-hover-text-color) !important;
+  background: var(--el-button-hover-bg-color) !important;
+  border-color: var(--el-button-hover-border-color) !important;
+}
+#app-shell
+  .el-button:is(
+    .el-button--primary,
+    [class~='!bg-[#0067ff]' i],
+    [class~='bg-[#0067ff]' i],
+    [style*='--el-button-bg-color: #0067ff' i]
+  ) {
+  --el-button-text-color: #fff !important;
+  --el-button-bg-color: var(--app-accent) !important;
+  --el-button-border-color: var(--app-accent) !important;
+  --el-button-hover-text-color: #fff !important;
+  --el-button-hover-bg-color: var(--app-accent-hover) !important;
+  --el-button-hover-border-color: var(--app-accent-hover) !important;
+}
+#app-shell .el-button--danger {
+  --el-button-text-color: #fff !important;
+  --el-button-bg-color: #c0342e !important;
+  --el-button-border-color: #c0342e !important;
+  --el-button-hover-text-color: #fff !important;
+  --el-button-hover-bg-color: #a92b25 !important;
+  --el-button-hover-border-color: #a92b25 !important;
+}
+#app-shell .el-button:is(.is-text, .is-link) {
+  --el-button-bg-color: transparent !important;
+  --el-button-border-color: transparent !important;
+  --el-button-text-color: var(--app-accent-text) !important;
+  --el-button-hover-border-color: transparent !important;
+}
+#app-shell .el-button:is(:disabled, .is-disabled) {
+  color: var(--el-button-disabled-text-color) !important;
+  background: var(--el-button-disabled-bg-color) !important;
+  border-color: var(--el-button-disabled-border-color) !important;
+}
+#app-shell .el-button--small {
+  height: 24px;
+  min-height: 24px;
+  padding: 5px 11px;
+  font-size: 12px;
+}
+#app-shell .el-button--large {
+  height: 40px;
+  min-height: 40px;
+  padding: 12px 19px;
+}
+#app-shell .el-button.is-circle {
+  width: 32px;
+  padding: 8px;
+  border-radius: 50%;
+}
+#app-shell .el-button.is-round {
+  border-radius: 16px;
+}
+#app-shell .el-button .el-icon {
+  font-size: 16px;
+}
+#app-shell .el-button img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+#app-shell .el-button:focus-visible {
+  outline: 2px solid var(--app-accent-text);
+  outline-offset: 2px;
+}
+#app-shell .el-button-group > .el-button:not(:first-child, :last-child) {
+  border-radius: 0;
+}
+#app-shell .el-button-group > .el-button:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+#app-shell .el-button-group > .el-button:last-child {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+#app-shell .theme-switch {
+  display: inline-flex;
+  flex-shrink: 0;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--app-subtle);
+}
+#app-shell .theme-switch .el-button {
+  height: 26px;
+  min-height: 26px;
+  padding: 5px 10px;
+  border: 0 !important;
+  border-radius: 4px !important;
+  font-size: 12px;
+  --el-button-text-color: var(--app-muted) !important;
+  --el-button-bg-color: transparent !important;
+}
+#app-shell .theme-switch .el-button[aria-pressed='true'] {
+  --el-button-text-color: var(--app-text) !important;
+  --el-button-bg-color: var(--app-panel) !important;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 8%) !important;
+}
+#app-shell .app-page-back {
+  width: auto !important;
+  min-width: 80px;
+  flex-shrink: 0;
+}
+
+#app-shell :is(.el-input__wrapper, .el-select__wrapper, .el-textarea__inner) {
+  background: var(--app-panel) !important;
+  color: var(--app-text) !important;
+  border: 0 !important;
+  border-radius: var(--el-border-radius-base) !important;
+  box-shadow: inset 0 0 0 1px var(--app-border) !important;
+  font-family: var(--el-font-family);
+}
+#app-shell :is(.el-input__wrapper, .el-select__wrapper) {
+  min-height: 32px;
+  box-sizing: border-box;
+  padding: 0 11px;
+}
+#app-shell :is(.el-input__wrapper, .el-select__wrapper):hover {
+  box-shadow: inset 0 0 0 1px var(--app-muted) !important;
+}
+#app-shell
+  :is(
+    .el-input__wrapper.is-focus,
+    .el-select__wrapper.is-focused,
+    .el-input__wrapper:focus-within,
+    .el-textarea__inner:focus
+  ) {
+  box-shadow: inset 0 0 0 1px var(--app-accent) !important;
+}
+#app-shell .el-input__inner {
+  height: 30px;
+  line-height: 30px;
+  color: var(--app-text) !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none;
+}
+#app-shell .el-textarea__inner {
+  padding: 8px 11px;
+  line-height: 22px;
+}
+#app-shell :is(.el-input__count, .el-input__count-inner, .el-textarea .el-input__count) {
+  background: transparent !important;
+  color: var(--app-muted) !important;
+}
+#app-shell :is(.el-select__placeholder, .el-radio__label) {
+  color: var(--app-text) !important;
+}
+#app-shell .el-select__placeholder.is-transparent,
+#app-shell input::placeholder,
+#app-shell textarea::placeholder {
+  color: var(--el-text-color-placeholder) !important;
+  opacity: 1;
+}
+#app-shell .el-form-item {
+  margin-bottom: 20px;
+}
+#app-shell .el-form-item__label {
+  color: var(--app-text);
+  line-height: 32px;
+  font-weight: 400;
+}
+#app-shell .el-switch {
+  --el-switch-on-color: var(--app-accent);
+  --el-switch-off-color: #626d7d;
+  height: 32px;
+}
+#app-shell .el-switch__core {
+  min-width: 40px;
+  height: 20px;
+}
+#app-shell .el-switch__action {
+  width: 16px;
+  height: 16px;
+}
+#app-shell .el-switch__inner {
+  padding-right: 6px;
+  padding-left: 20px;
+}
+#app-shell .el-switch.is-checked .el-switch__inner {
+  padding-right: 20px;
+  padding-left: 6px;
+}
+#app-shell .el-switch__core .el-switch__inner :is(.is-text, .is-icon) {
+  color: #fff !important;
+}
+
+/* The outer application already uses ElContainer, ElAside, ElHeader and ElMain. */
+#app-shell #app .el-header {
+  --el-header-padding: 0 var(--ui-page-padding);
+  height: 64px !important;
+  min-height: 64px;
+  align-items: center;
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-sidebar) !important;
+}
+#app-shell #app .el-aside {
+  border-right: 1px solid var(--app-border);
+}
+#app-shell #app .el-main {
+  --el-main-padding: var(--ui-page-padding);
+}
+#app-shell #app .app-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 0 12px 12px;
+}
+#app-shell #app .app-nav-button {
+  display: flex;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0 !important;
+  border-radius: 4px;
+  font-weight: 400;
+  --el-button-text-color: var(--app-text) !important;
+}
+#app-shell #app .app-nav-button > span {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+}
+#app-shell #app .app-nav-button.is-child {
+  padding-left: 40px;
+}
+#app-shell #app .app-nav-button.is-current {
+  --el-button-text-color: var(--app-accent-text) !important;
+  --el-button-bg-color: var(--app-accent-subtle) !important;
+  font-weight: 500;
+}
+#app-shell #app .app-nav-chevron {
+  margin-left: auto;
+  transition: transform 0.15s ease;
+}
+#app-shell #app .app-nav-chevron.is-open {
+  transform: rotate(180deg);
+}
+#app-shell #app .app-nav-children {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 8px;
+}
+
+#app-shell .el-popper {
+  border: 1px solid var(--app-border) !important;
+  border-radius: 4px !important;
+  box-shadow: var(--ui-elevation-popover) !important;
+}
+#app-shell :is(.el-dropdown-menu, .el-select-dropdown, .el-select__popper .el-scrollbar) {
+  background: var(--app-panel) !important;
+}
+#app-shell :is(.el-dropdown-menu__item, .el-select-dropdown__item) {
+  font-size: 14px;
+  line-height: 32px;
+  color: var(--app-text) !important;
+}
+#app-shell
+  :is(.el-dropdown-menu__item, .el-select-dropdown__item):not(.is-disabled):is(
+    :hover,
+    :focus,
+    .is-hovering
+  ) {
+  background: var(--app-accent-subtle) !important;
+  color: var(--app-accent-text) !important;
+}
+#app-shell .el-message {
+  border-radius: 4px;
+  box-shadow: var(--ui-elevation-popover);
+}
+#app-shell .element-system-dialog,
+#app-shell .element-system-confirm {
+  padding: 24px !important;
+  max-width: calc(100vw - 48px);
+  border: 1px solid var(--app-border);
+  border-radius: 8px !important;
+  background: var(--app-panel) !important;
+  color: var(--app-text) !important;
+  box-shadow: var(--ui-elevation-dialog) !important;
+}
+#app-shell .element-system-dialog {
+  height: auto !important;
+  max-height: calc(100dvh - 48px);
+  margin: 24px auto;
+}
+#app-shell .element-system-dialog .el-dialog__header {
+  margin: 0;
+  padding: 0 32px 20px 0;
+  background: transparent !important;
+  border-radius: 0;
+  line-height: 24px;
+  font-size: 16px;
+  font-weight: 600;
+}
+#app-shell .element-system-dialog .el-dialog__header > div {
+  height: auto !important;
+  padding: 0 !important;
+  font-size: 16px !important;
+}
+#app-shell .element-system-dialog .el-dialog__headerbtn {
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+}
+#app-shell .element-system-dialog .el-dialog__body {
+  padding: 0;
+  max-height: calc(100dvh - 152px);
+  overflow: auto;
+  color: var(--app-text);
+}
+#app-shell .element-system-dialog .el-dialog__body > :is(.el-main, div.p-6) {
+  padding: 0 !important;
+  background: transparent !important;
+}
+#app-shell .element-system-dialog .el-dialog__body > .el-main {
+  overflow: visible;
+}
+#app-shell .element-system-confirm .el-message-box__header {
+  padding: 0 32px 16px 0;
+}
+#app-shell .element-system-confirm .el-message-box__title {
+  color: var(--app-text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+#app-shell .element-system-confirm .el-message-box__headerbtn {
+  top: 20px;
+  right: 20px;
+}
+#app-shell .element-system-confirm .el-message-box__content {
+  padding: 0;
+  color: var(--app-text);
+  line-height: 22px;
+}
+#app-shell .element-system-confirm .el-message-box__btns {
+  padding: 24px 0 0;
+  gap: 12px;
+}
+#app-shell .element-system-confirm .el-message-box__btns .el-button {
+  margin-left: 0;
+  min-width: 80px;
+}
+#app-shell .app-modal-mask {
+  background: rgb(0 0 0 / 56%) !important;
+  opacity: 1 !important;
+}
+html[data-theme='light'] #app-shell .app-modal-mask {
+  background: rgb(15 23 42 / 35%) !important;
+}
+
+#app-shell .el-overlay-dialog:has(> .element-system-dialog) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#app-shell .element-system-dialog {
+  align-self: center;
+  flex: none;
+}
+#app-shell .app-choice-bar {
+  display: inline-flex;
+  margin-bottom: 24px;
+}
+#app-shell .app-choice-bar .el-button {
+  min-width: 96px;
+}
+#app-shell #app .work-upload-toolbar {
+  flex-wrap: wrap;
+}
+#app-shell .upload-compression-choice .app-choice-bar {
+  display: flex;
+  margin-bottom: 12px;
+}
+#app-shell .upload-compression-choice .el-button {
+  flex: 1;
+  min-width: 0;
+}
+#app-shell .upload-compression-label {
+  margin-bottom: 12px;
+  font-weight: 500;
+  color: var(--el-text-color-primary);
+}
+#app-shell .upload-compression-hint {
+  margin: 0;
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+#app-shell #app .homepage-choice-bar {
+  margin: 0 0 16px;
+  align-self: flex-start;
+}
+#app-shell #app .homepage-choice-bar .el-button {
+  min-width: 112px;
+  height: 40px;
+}
+#app-shell #app .app-choice-bar.is-tabs {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  gap: 24px;
+  padding: 0 24px;
+  margin-bottom: 0;
+  background: var(--app-panel);
+  border: 1px solid var(--el-border-color-lighter);
+  border-bottom: 1px solid var(--app-border);
+  border-radius: 6px 6px 0 0;
+}
+#app-shell #app .app-choice-bar.is-tabs .el-button {
+  position: relative;
+  min-width: 0;
+  height: 48px;
+  padding: 0 4px;
+  margin: 0;
+  border: 0 !important;
+  border-radius: 0;
+  --el-button-text-color: var(--app-muted) !important;
+  --el-button-bg-color: transparent !important;
+}
+#app-shell #app .app-choice-bar.is-tabs .el-button.current {
+  background: transparent !important;
+  color: var(--app-accent-text) !important;
+  --el-button-text-color: var(--app-accent-text) !important;
+  font-weight: 500;
+}
+#app-shell #app .app-choice-bar.is-tabs .el-button.current::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--app-accent);
+}
+#app-shell #app .work-preview-tabs {
+  margin: 16px 0 0;
+  padding: 0;
+  width: auto;
+  height: auto;
+  background: transparent !important;
+}
+#app-shell #app .work-preview-tabs .el-button {
+  min-width: 56px;
+  width: auto;
+  padding: 8px 12px;
+  border-radius: 0;
+}
+#app-shell #app .work-preview-tabs .el-button:first-child {
+  border-radius: 4px 0 0 6px;
+}
+#app-shell #app .work-preview-tabs .el-button:last-child {
+  border-radius: 0 6px 6px 0;
+}
+#app-shell .element-system-dialog .el-dialog__body > main {
+  height: auto !important;
+  min-height: 0;
+}
+#app-shell .element-system-dialog .el-dialog__body > div {
+  max-width: 100%;
+}
+#app-shell .element-system-dialog .el-dialog__body > :is(main, div) > .el-form {
+  padding: 0;
+}
+#app-shell .element-system-dialog .el-dialog__body > .el-main > .el-form {
+  padding: 0;
+}
+#app-shell .element-system-dialog .el-dialog__body > .el-main > div[class~='p-20'] {
+  padding: 0;
+}
+#app-shell .element-system-dialog .footer {
+  padding-top: 24px;
+}
+
+#app-shell .element-system-dialog .el-dialog__header div[class~='pl-6'] {
+  height: auto !important;
+  padding: 0 !important;
+  font-size: 16px;
+}
+#app-shell .element-system-dialog .footer {
+  position: static;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 0;
+}
+#app-shell .element-system-dialog .footer .el-button {
+  margin-left: 0;
+  min-width: 80px;
+}
+#app-shell .element-system-dialog .preview-images {
+  gap: 16px;
+  justify-content: space-between;
+}
+#app-shell .el-radio__label {
+  font-weight: 400;
+}
+#app-shell #app .work-preview-tabs .el-button.current {
+  background: var(--app-accent) !important;
+  color: #fff !important;
+}
+#app-shell #app .el-container.h-screen {
+  min-width: 0;
+}
+#app-shell #app .el-container.h-screen > .el-aside {
+  width: 224px;
+  flex-shrink: 0;
+}
+#app-shell #app .el-aside > .app-brand {
+  height: 64px;
+  min-height: 64px;
+}
+#app-shell #app .app-business-main {
+  padding: 0;
+  min-height: 0;
+}
+#app-shell .el-container.h-screen > .el-aside:has(.app-brand) {
+  background: var(--app-sidebar) !important;
+}
+#app-shell .el-switch {
+  --el-switch-off-color: #626d7d !important;
+  --el-switch-on-color: var(--app-accent) !important;
+}
+html[data-theme='light'] #app-shell .collection-common-badge {
+  background: var(--app-text) !important;
+  color: #fff !important;
+}
+
+#app-shell .legal-document {
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+#app-shell .wechat-legal .el-button {
+  padding: 0 4px;
+  min-height: 24px;
+  height: 24px;
+}
+#app-shell .login-auth {
+  border-radius: 12px;
+}
+#app-shell .wechat-refresh-control {
+  display: inline-flex;
+}
+
+html[data-theme='light'] #app-shell .el-button img {
+  filter: brightness(0) opacity(0.7);
+}
+html[data-theme='light'] #app-shell .el-button--primary img {
+  filter: brightness(0) invert(1);
+}
+#app-shell .el-input {
+  height: 32px !important;
+  line-height: 32px;
+}
+#app-shell :is(.el-input__wrapper, .el-select__wrapper) {
+  height: 32px;
+}
+#app-shell .el-input--small {
+  height: 24px !important;
+}
+#app-shell .el-input--small .el-input__wrapper {
+  height: 24px;
+  min-height: 24px;
+}
+#app-shell .el-input--large {
+  height: 40px !important;
+}
+#app-shell .el-input--large .el-input__wrapper {
+  height: 40px;
+}
+#app-shell .el-form-item {
+  margin-bottom: 20px !important;
+}
+#app-shell .app-container .work-list-row .el-image {
+  border-color: var(--app-border) !important;
+  border-radius: 4px;
+}
+#app-shell .element-system-dialog .el-dialog__body > div[class~='p-20'] {
+  padding: 0 !important;
+  background: transparent !important;
+}
+#app-shell .element-system-dialog .el-dialog__body > div:last-child[class~='justify-end'] {
+  padding: 24px 0 0 !important;
+  background: transparent !important;
+  gap: 12px;
+}
+#app-shell
+  .element-system-dialog
+  .el-dialog__body
+  > div:last-child[class~='justify-end']
+  .el-button {
+  min-width: 80px;
+  margin-left: 0;
+}
+
+#app-shell .app-container .work-list-row > .work-card:not(.unDrop) {
+  border-color: var(--app-border);
+  border-radius: 4px;
+}
+#app-shell .el-button--primary {
+  --ui-button-tone: var(--app-accent);
+}
+#app-shell .el-button--danger {
+  --ui-button-tone: #c0342e;
+}
+#app-shell .el-button--success {
+  --ui-button-tone: #28633a;
+  --el-button-text-color: #fff !important;
+  --el-button-bg-color: #28633a !important;
+  --el-button-border-color: #28633a !important;
+  --el-button-hover-text-color: #fff !important;
+  --el-button-hover-bg-color: #1d4e2b !important;
+  --el-button-hover-border-color: #1d4e2b !important;
+}
+#app-shell .el-button--warning {
+  --ui-button-tone: #80552e;
+  --el-button-text-color: #fff !important;
+  --el-button-bg-color: #80552e !important;
+  --el-button-border-color: #80552e !important;
+  --el-button-hover-text-color: #fff !important;
+  --el-button-hover-bg-color: #684324 !important;
+  --el-button-hover-border-color: #684324 !important;
+}
+#app-shell .el-button:is(.is-text, .is-link) {
+  --el-button-text-color: var(--ui-button-tone, var(--app-accent-text)) !important;
+  --el-button-bg-color: transparent !important;
+  --el-button-border-color: transparent !important;
+}
+#app-shell
+  .el-button.is-plain:is(
+    .el-button--primary,
+    .el-button--danger,
+    .el-button--success,
+    .el-button--warning
+  ) {
+  --el-button-text-color: var(--ui-button-tone) !important;
+  --el-button-bg-color: var(--app-panel) !important;
+  --el-button-border-color: var(--ui-button-tone) !important;
+  --el-button-hover-text-color: #fff !important;
+  --el-button-hover-bg-color: var(--ui-button-tone) !important;
+  --el-button-hover-border-color: var(--ui-button-tone) !important;
+}
+
+#app-shell :is(.el-radio__inner, .el-checkbox__inner) {
+  background: var(--app-panel) !important;
+  border-color: var(--app-border) !important;
+}
+#app-shell
+  :is(
+    .el-radio__input.is-checked .el-radio__inner,
+    .el-checkbox__input.is-checked .el-checkbox__inner,
+    .el-checkbox__input.is-indeterminate .el-checkbox__inner
+  ) {
+  background: var(--app-accent) !important;
+  border-color: var(--app-accent) !important;
+}
+#app-shell .el-radio__input.is-checked .el-radio__inner::after {
+  background: #fff !important;
+}
+#app-shell .el-checkbox__input:is(.is-checked, .is-indeterminate) .el-checkbox__inner::after {
+  border-color: #fff !important;
+}
+#app-shell :is(.el-radio.is-checked .el-radio__label, .el-checkbox.is-checked .el-checkbox__label) {
+  color: var(--app-accent-text) !important;
+}
+#app-shell
+  :is(
+    .el-radio__input.is-disabled .el-radio__inner,
+    .el-checkbox__input.is-disabled .el-checkbox__inner
+  ) {
+  background: var(--app-subtle) !important;
+  border-color: var(--app-border) !important;
+}
+
+html[data-theme='light'] {
+  --ui-upload-background: #f8fafc;
+  --ui-upload-border: #c5d1e1;
+}
+
+#app-shell .el-select .el-tag {
+  --el-tag-bg-color: var(--app-subtle);
+  --el-tag-border-color: var(--app-border);
+  --el-tag-text-color: var(--app-text);
+  background: var(--app-subtle) !important;
+  color: var(--app-text) !important;
+  border-color: var(--app-border) !important;
+}
+
+/* Confirmation content stays compact at every desktop width. */
+#app-shell .element-system-confirm {
+  width: 420px;
+  max-width: calc(100vw - 40px);
+  box-sizing: border-box;
+}
+#app-shell .element-system-confirm .el-message-box__message {
+  font-size: 14px;
+  line-height: 22px;
+}
+#app-shell .element-system-confirm .el-message-box__headerbtn {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+}
+#app-shell .element-system-confirm .el-message-box__headerbtn:hover {
+  background: var(--app-subtle);
+}
+#app-shell :is(.account-menu, .video-upload-menu).el-popper {
+  width: 160px;
+  min-width: 160px;
+  box-sizing: border-box;
+  padding: 6px !important;
+  border-radius: 6px !important;
+  background: var(--app-panel) !important;
+  box-shadow: var(--ui-elevation-popover) !important;
+}
+#app-shell :is(.account-menu, .video-upload-menu) .el-popper__arrow {
+  display: none;
+}
+#app-shell :is(.account-menu, .video-upload-menu) .el-dropdown-menu {
+  padding: 0 !important;
+  background: transparent !important;
+}
+#app-shell :is(.account-menu, .video-upload-menu) .el-dropdown-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--app-text) !important;
+}
+#app-shell
+  :is(.account-menu, .video-upload-menu)
+  .el-dropdown-menu__item:not(.is-disabled):is(:hover, :focus) {
+  background: var(--app-accent-subtle) !important;
+  color: var(--app-accent-text) !important;
+}
+#app-shell .account-menu .account-menu-icon {
+  flex-shrink: 0;
+  margin: 0;
+  font-size: 16px;
+  color: var(--app-muted);
+}
+#app-shell
+  :is(.account-menu, .video-upload-menu)
+  .el-dropdown-menu__item:is(:hover, :focus)
+  .account-menu-icon {
+  color: inherit;
+}
+#app-shell .account-trigger {
+  border-radius: 4px;
+}
+#app-shell .account-trigger:focus-visible {
+  outline: 2px solid var(--app-accent-text);
+  outline-offset: 4px;
+}
+#app-shell .account-trigger-chevron {
+  flex-shrink: 0;
+  margin-left: 8px;
+  font-size: 14px;
+  color: var(--app-muted);
+  transition: transform 0.15s ease;
+}
+#app-shell .account-trigger[aria-expanded='true'] .account-trigger-chevron {
+  transform: rotate(180deg);
+}
+
+#app-shell .video-upload-trigger {
+  display: flex;
+  width: 100%;
+}
+#app-shell .video-upload-menu.el-popper {
+  width: 192px;
+  min-width: 192px;
+}
+#app-shell .video-upload-menu .el-dropdown-menu__item > .el-icon {
+  margin: 0;
+  flex-shrink: 0;
+  font-size: 16px;
+  color: var(--app-muted);
+}
+#app-shell .video-upload-menu .el-dropdown-menu__item:is(:hover, :focus) > .el-icon {
+  color: inherit;
+}
+
+#app-shell #app .account-card {
+  max-height: none;
+}
+#app-shell .account-avatar {
+  flex-shrink: 0;
+}
+#app-shell .account-meta {
+  min-width: 0;
+}
+#app-shell .account-trigger .nameStyle {
+  width: auto;
+  max-width: 100%;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 18px;
+}
+
+#app-shell #app .app-sidebar {
+  padding: 0;
+  overflow: hidden;
+}
+#app-shell #app .app-sidebar > .app-brand {
+  width: 100%;
+  padding: 0 24px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--el-border-color-lighter);
+}
+#app-shell #app .app-sidebar-body {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: 0;
+}
+#app-shell #app .app-sidebar-scroll {
+  min-height: 0;
+  overflow-y: auto;
+  padding-top: 8px;
+}
+#app-shell #app .app-sidebar .account-card {
+  width: auto;
+  margin: 0 12px 12px;
+  padding: 12px;
+  border: 0;
+  border-radius: var(--el-border-radius-base);
+  background: transparent !important;
+}
+#app-shell #app .app-sidebar .account-trigger {min-height: 40px;}
+#app-shell #app .app-sidebar .account-avatar {width: 36px; height: 36px;}
+#app-shell #app .app-sidebar .account-trigger .nameStyle {font-size: 14px; line-height: 20px; font-weight: 500;}
+#app-shell #app .app-sidebar .account-membership {
+  margin-top: 12px;
+  background: var(--el-fill-color-light) !important;
+  color: var(--el-text-color-secondary) !important;
+  border-radius: var(--el-border-radius-base);
+}
+#app-shell #app .app-sidebar .sidebar-storage {
+  flex-shrink: 0;
+  width: 100%;
+  margin: 0;
+  padding: 20px 24px;
+  box-sizing: border-box;
+  border-top: 1px solid var(--el-border-color-lighter);
+}
+#app-shell #app .app-header {padding: 0 24px; gap: 16px;}
+#app-shell .app-location {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  font-size: 14px;
+  color: var(--el-text-color-regular);
+}
+#app-shell .app-location a {color: var(--el-text-color-secondary); cursor: pointer;}
+#app-shell .app-location a:hover {color: var(--el-color-primary);}
+#app-shell .app-location [aria-current] {overflow: hidden; text-overflow: ellipsis; color: var(--el-text-color-primary);}
+#app-shell .app-location-separator {color: var(--el-text-color-placeholder);}
+#app-shell .app-header .collection-btn {margin-left: 0 !important;}
+#app-shell .app-header .reset-el-style {width: 220px; min-width: 140px;}
+#app-shell .app-header-theme {margin-left: 0;}
+
+@media (max-width: 1200px) {
+  #app-shell .app-location {gap: 6px;}
+  #app-shell .app-location-parent, #app-shell .app-location-separator {display: none;}
+  #app-shell .app-header .reset-el-style {width: 180px;}
+}
+
+#app-shell .raw-preview-card {background: var(--app-subtle);}
+#app-shell .raw-format-badge {position: absolute; z-index: 1; top: 6px; left: 6px; padding: 2px 5px; border-radius: 4px; background: #303133; color: white; font-size: 12px; line-height: 16px;}
+#app-shell .raw-file-name {position: absolute; z-index: 1; bottom: 0; left: 0; right: 0; padding: 4px 6px; background: rgb(0 0 0 / 65%); color: white; font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+#app-shell .raw-preview-state {display: flex; align-items: center; justify-content: center; height: 100%; padding: 12px; color: var(--app-muted); font-size: 12px; text-align: center;}

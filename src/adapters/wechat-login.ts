@@ -1,3 +1,4 @@
+import {mountThemeSwitch} from "../theme";
 import { serverRequest, ServerError } from "./server";
 import "./wechat-login.css";
 
@@ -19,21 +20,44 @@ type LoginResult = {
 export function mountWechatLogin(
   host: HTMLElement,
   onLogin: (result: LoginResult) => Promise<void>,
-  onBack: () => void,
 ) {
   host.className = "wechat-login-panel";
-  host.innerHTML = `<button class="wechat-back" type="button">← 返回</button><h2>微信扫码登录</h2>
-    <p class="wechat-description">使用微信扫一扫，在手机上确认登录</p>
-    <div class="wechat-code"><img alt="微信登录小程序码" hidden><span>同意协议后生成二维码</span></div>
-    <p class="wechat-status" role="status">请先阅读并同意协议</p>
-    <label class="wechat-agreement"><input type="checkbox">我已阅读并同意</label>
-    <div class="wechat-legal"><button type="button" data-legal="terms">用户条款</button><span>和</span><button type="button" data-legal="privacy">隐私政策</button></div>
-    <button class="wechat-refresh" type="button" disabled>生成二维码</button>`;
-  const image = host.querySelector("img")!,
+  host.innerHTML = `<header class="login-topbar">
+      <a class="login-wordmark" href="#/login" aria-label="片刻留光管理后台"><img src="${import.meta.env.BASE_URL}brand/pianke-liuguang-login-192.png" alt=""><span>片刻留光</span></a>
+      <div class="login-theme"></div>
+    </header>
+    <div class="login-layout">
+      <section class="login-introduction" aria-labelledby="login-title">
+        <h1 id="login-title">片刻留光<span>管理后台</span></h1>
+        <p class="login-purpose">管理主页、作品、选片交付和客户资料。</p>
+      </section>
+      <section class="login-auth" aria-labelledby="wechat-login-title">
+        <h2 id="wechat-login-title">微信扫码登录</h2>
+        <p class="wechat-description">使用微信扫一扫，在小程序中确认登录</p>
+        <div class="wechat-code"><img alt="微信登录小程序码" hidden><span>正在生成二维码…</span></div>
+        <p class="wechat-status" role="status" aria-live="polite">正在连接微信登录服务</p>
+        <span class="wechat-refresh-control"></span>
+      </section>
+    </div>
+    <footer class="wechat-legal"><span>扫码并确认登录即表示同意</span><span data-legal="terms"></span><span>和</span><span data-legal="privacy"></span></footer>`;
+  mountThemeSwitch(host.querySelector<HTMLElement>(".login-theme"));
+  if ("__TAURI_INTERNALS__" in window) {
+    const bar = document.createElement("div");
+    bar.className = "wechat-window-bar";
+    bar.setAttribute("data-tauri-drag-region", "");
+    bar.innerHTML = `<button type="button" aria-label="最小化" data-window="window-min"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button><button type="button" aria-label="关闭窗口" data-window="window-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M7 17 17 7"/></svg></button>`;
+    for (const button of bar.querySelectorAll<HTMLButtonElement>("[data-window]"))
+      button.onclick = () => void window.ipcRenderer.invoke(button.dataset.window);
+    host.prepend(bar);
+  }
+  const image = host.querySelector<HTMLImageElement>(".wechat-code img")!,
     placeholder = host.querySelector(".wechat-code span")!;
   const status = host.querySelector(".wechat-status")!;
-  const accepted = host.querySelector<HTMLInputElement>("input")!,
-    refresh = host.querySelector<HTMLButtonElement>(".wechat-refresh")!;
+  const controls = [window.__ONEFOLIO_UI__.mountButton(host.querySelector<HTMLElement>(".wechat-refresh-control")!, {
+    label: "刷新二维码", class: "wechat-refresh", text: true, disabled: true, onClick: () => void generate(),
+  })];
+  const refresh = controls[0];
+  const dialogs = new Set<() => void>();
   let ticket: Ticket | undefined,
     timer: ReturnType<typeof setTimeout> | undefined;
   let active = true,
@@ -52,27 +76,19 @@ export function mountWechatLogin(
       }).catch(() => {});
   };
   async function showLegal(kind: string) {
-    const dialog = document.createElement("dialog");
-    dialog.className = "wechat-legal-dialog";
-    const title = document.createElement("h3"),
-      content = document.createElement("div"),
-      close = document.createElement("button");
-    title.textContent = kind === "terms" ? "用户条款" : "隐私政策";
-    close.textContent = "关闭";
+    const dialog = document.createElement("div");
+    const content = document.createElement("div");
     content.textContent = "正在加载…";
-    close.onclick = () => {
-      dialog.close();
-      dialog.remove();
-    };
-    dialog.addEventListener("close", () => dialog.remove(), { once: true });
-    dialog.append(title, content, close);
     document.body.append(dialog);
-    dialog.showModal();
+    content.className = "legal-document";
+    const panel = window.__ONEFOLIO_UI__.mountContentDialog(dialog, {title: kind === "terms" ? "用户条款" : "隐私政策", content, onClose: () => close()});
+    const close = () => {panel.dispose(); dialog.remove(); dialogs.delete(close);};
+    dialogs.add(close);
     try {
       const documentData = await serverRequest(`/v1/public/legal/${kind}`, {
         token: "",
       });
-      title.textContent = documentData.title;
+      panel.update({title: documentData.title});
       content.textContent = new DOMParser().parseFromString(
         documentData.html,
         "text/html",
@@ -82,9 +98,12 @@ export function mountWechatLogin(
         error instanceof Error ? error.message : "协议加载失败";
     }
   }
-  host.querySelector(".wechat-back")!.addEventListener("click", onBack);
-  for (const button of host.querySelectorAll<HTMLButtonElement>("[data-legal]"))
-    button.onclick = () => void showLegal(button.dataset.legal!);
+  for (const control of host.querySelectorAll<HTMLElement>("[data-legal]")) {
+    controls.push(window.__ONEFOLIO_UI__.mountButton(control, {
+      label: control.dataset.legal === "terms" ? "用户条款" : "隐私政策", text: true,
+      onClick: () => void showLegal(control.dataset.legal!),
+    }));
+  }
   async function poll(value: Ticket, current: number) {
     if (!active || generation !== current) return;
     if (Date.now() / 1000 >= value.expiresAt) {
@@ -112,12 +131,13 @@ export function mountWechatLogin(
         );
         if (!active || generation !== current) return;
         finished = true;
+        refresh.update({disabled: true});
         stopTimer();
-        status.textContent = "登录成功，正在进入工作区";
+        status.textContent = "登录成功，正在进入主页";
         await onLogin({
           ...result,
           userBaseInfo: profile.data,
-          staffInfo: null,
+          staffInfo: result.staffInfo ?? profile.data?.staffInfo ?? null,
         });
         return;
       }
@@ -137,6 +157,8 @@ export function mountWechatLogin(
           : "等待微信扫码";
     } catch (error) {
       if (!active || generation !== current) return;
+      finished = false;
+      refresh.update({disabled: false});
       status.textContent =
         error instanceof Error ? error.message : "连接失败，正在重试";
       if (
@@ -153,14 +175,14 @@ export function mountWechatLogin(
       timer = setTimeout(() => void poll(value, current), value.pollInterval);
   }
   async function generate() {
-    if (!accepted.checked || !active) return;
+    if (!active) return;
     const current = ++generation;
     stopTimer();
     controller.abort();
     controller = new AbortController();
     cancel(ticket);
     ticket = undefined;
-    refresh.disabled = true;
+    refresh.update({disabled: true});
     image.hidden = true;
     placeholder.textContent = "正在生成二维码…";
     placeholder.removeAttribute("hidden");
@@ -180,7 +202,6 @@ export function mountWechatLogin(
       image.src = value.imageUrl;
       image.hidden = false;
       placeholder.setAttribute("hidden", "");
-      refresh.textContent = "重新生成二维码";
       status.textContent = "等待微信扫码";
       void poll(value, current);
     } catch (error) {
@@ -190,31 +211,32 @@ export function mountWechatLogin(
         error instanceof Error ? error.message : "请稍后重试";
     } finally {
       if (active && generation === current)
-        refresh.disabled = !accepted.checked;
+        refresh.update({disabled: false});
     }
   }
-  refresh.onclick = () => void generate();
-  accepted.onchange = () => {
-    refresh.disabled = !accepted.checked;
-    if (accepted.checked) void generate();
-    else {
-      generation++;
-      stopTimer();
-      controller.abort();
-      cancel(ticket);
-      ticket = undefined;
-      image.hidden = true;
-      placeholder.textContent = "同意协议后生成二维码";
-      placeholder.removeAttribute("hidden");
-      status.textContent = "请先阅读并同意协议";
-    }
+  image.onerror = () => {
+    if (!active) return;
+    generation++;
+    controller.abort();
+    cancel(ticket);
+    ticket = undefined;
+    refresh.update({disabled: false});
+    image.hidden = true;
+    placeholder.textContent = "二维码加载失败";
+    placeholder.removeAttribute("hidden");
+    status.textContent = "请刷新二维码后重试";
+    stopTimer();
   };
+  void generate();
   return () => {
     active = false;
     generation++;
     stopTimer();
     controller.abort();
     if (!finished) cancel(ticket);
+    image.onerror = null;
+    for (const close of dialogs) close();
+    for (const control of controls) control.dispose();
     host.replaceChildren();
   };
 }

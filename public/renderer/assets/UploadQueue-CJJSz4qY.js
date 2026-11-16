@@ -5298,567 +5298,45 @@ function print() { __p += __j.call(arguments, '') }
   }).call(Ee);
 })(Tr, Tr.exports);
 var d0 = Tr.exports;
-const _0 = {
-    class:
-      "fixed left-1/2 top-1/2 flex justify-between w-[716px] translate-x-[-50%] translate-y-[-50%] rounded-lg bg-[#121212]",
+const b0 = ji({
+  __name: "UploadQueueView",
+  props: {files: {}, hasNum: {}},
+  emits: ["close", "cancelUpload", "restartUpload", "cancelAllTask", "uploadingNum", "cancelAllFailTask"],
+  setup(files, {expose, emit}) {
+    const active = Ps(0), tabs = Tt(() => [
+      {label: "正在上传", value: files.files.filter(file => typeof file.progress === "number" && file.progress < 100).length},
+      {label: "已完成", value: files.files.filter(file => file.progress === 100).length},
+      {label: "上传失败", value: files.files.filter(file => file.progress === "上传失败").length},
+    ]);
+    Ns(() => tabs.value, value => emit("uploadingNum", value[0].value), {deep: true, immediate: true});
+    const visible = Tt(() => files.files.filter(file => active.value === 0
+      ? typeof file.progress === "number" && file.progress < 100
+      : active.value === 1 ? file.progress === 100 : file.progress === "上传失败"));
+    const status = file => window.__ONEFOLIO_UI__.uploadProgress(file)?.label || (file.progress === "上传失败" ? "上传失败"
+      : file.progress === 100 ? file.imageUrl ? "上传完成" : "图片加载中..."
+      : file.progress > 0 ? `上传中 ${file.progress.toFixed(0)}%` : "等待中...");
+    const removeAll = async () => {
+      await Fs.confirm({title: "提示", message: active.value === 0 ? "是否移除全部正在上传中的图片？" : "是否移除全部上传失败的图片？"});
+      emit(active.value === 0 ? "cancelAllTask" : "cancelAllFailTask");
+    };
+    const retryAll = d0.throttle(() => visible.value.forEach(file => emit("restartUpload", file)), 2000);
+    const exportErrors = async () => {
+      try {
+        const records = visible.value.map(file => ({文件名: file.name,
+          失败原因: file.error?.message || file.error?.msg || JSON.stringify(file.error), 文件大小: file.size ? Ms(file.size) : ""}));
+        const message = await window.ipcRenderer.invoke("save-txt-file", {content: n0(records), defaultFilename: "图片上传失败.txt"});
+        if (message) Gs({message});
+      } catch {Gs({message: "导出失败"});}
+    };
+    expose({menuList: tabs});
+    return () => Xn(window.__ONEFOLIO_UI__.UploadQueuePanel, {
+      files: Un(visible), tabs: Un(tabs), active: Un(active), status, formatSize: Ms,
+      onChange: value => active.value = value,
+      onRetry: file => emit("restartUpload", file), onRemove: file => emit("cancelUpload", file),
+      onRetryAll: retryAll, onRemoveAll: removeAll, onExport: exportErrors, onClose: () => emit("close"),
+    });
   },
-  A0 = {
-    class:
-      "absolute right-[27px] top-[18px] h-4 w-4 cursor-pointer flex items-center justify-center",
-  },
-  v0 = { class: "w-[144px] h-[460px] bg-[#202023] py-[20px] px-[10px]" },
-  w0 = { class: "flex flex-col gap-[14px]" },
-  x0 = ["onClick"],
-  m0 = { class: "h-[36px] w-full" },
-  C0 = { class: "category-list" },
-  y0 = { key: 0, class: "no-data" },
-  I0 = { class: "right-actions" },
-  T0 = { class: "name" },
-  S0 = { class: "text-[#888888]" },
-  R0 = { class: "flex align-center" },
-  E0 = { class: "flex align-center gap-[15px] ml-auto" },
-  b0 = ji({
-    __name: "index",
-    props: { files: {}, hasNum: {} },
-    emits: [
-      "close",
-      "cancelUpload",
-      "restartUpload",
-      "cancelAllTask",
-      "uploadingNum",
-      "cancelAllFailTask",
-    ],
-    setup(M, { expose: A, emit: s }) {
-      const w = s,
-        W = Ps(),
-        U = Xd({ editTypeDialog: !1, confirmDialog: !1 }),
-        I = Ps(0),
-        H = M,
-        hn = Tt(() => {
-          const C = H.files.filter(
-              (z) =>
-                z.progress === 0 ||
-                (typeof z.progress == "number" && z.progress < 100),
-            ).length,
-            F = H.files.filter((z) => z.progress === 100).length,
-            vn = H.files.filter((z) => z.progress === "上传失败").length;
-          return [
-            { label: "正在上传", value: C },
-            { label: "已完成", value: F },
-            { label: "上传失败", value: vn },
-          ];
-        });
-      Ns(
-        () => hn.value,
-        (C) => {
-          w("uploadingNum", C[0].value);
-        },
-        { deep: !0, immediate: !0 },
-      );
-      const rn = Tt(() =>
-          H.files.filter((C) => {
-            switch (I.value) {
-              case 0:
-                return C.progress == 0 || C.progress < 100;
-              case 1:
-                return C.progress == 100;
-              case 2:
-                return C.progress == "上传失败";
-              default:
-                return !1;
-            }
-          }),
-        ),
-        Pt = (C) =>
-          C.progress < 100 && C.progress > 0 && !C.imageUrl
-            ? `上传中 ${C.progress.toFixed(0)}%`
-            : C.progress === 100 && C.imageUrl
-              ? "上传完成"
-              : C.progress === 100 && !C.imageUrl
-                ? "图片加载中..."
-                : C.progress === 0
-                  ? "等待中..."
-                  : C.progress === "上传失败"
-                    ? "上传失败"
-                    : "",
-        tt = (C) =>
-          C.progress <= 100 && C.progress > 0 && !C.imageUrl
-            ? "loading"
-            : C.progress === 100 && C.imageUrl
-              ? "end"
-              : C.progress === 0
-                ? "wait"
-                : C.progress === "上传失败"
-                  ? "error"
-                  : "",
-        un = async () => {
-          I.value === 0
-            ? (await Fs.confirm({
-                title: "提示",
-                message: "是否移除全部正在上传中的图片？",
-              }),
-              w("cancelAllTask"))
-            : I.value === 2 &&
-              (await Fs.confirm({
-                title: "提示",
-                message: "是否移除全部上传失败的图片？",
-              }),
-              w("cancelAllFailTask"));
-        },
-        qn = () => {
-          console.log(H.files);
-        },
-        Z = (C, F) => {
-          I.value = F;
-        };
-      Ns(
-        () => H.files,
-        (C) => {},
-        { deep: !0, immediate: !0 },
-      );
-      const In = (C) => {
-          ((U.editTypeDialog = !0),
-            qd(() => {
-              const F = {
-                id: C.id,
-                name: C.name,
-                orderNumber: C.orderNumber,
-                picUrl: C.picUrl,
-              };
-              ((W.value.form = F), C.picUrl && (W.value.imageUrl = C.picUrl));
-            }));
-        },
-        Bn = () => {
-          U.confirmDialog = !1;
-        },
-        on = (C) => {
-          w("cancelUpload", C);
-        },
-        Kn = (C) => {
-          w("restartUpload", C);
-        },
-        St = d0.throttle(() => {
-          rn.value.length !== 0 &&
-            rn.value.forEach((C) => {
-              w("restartUpload", C);
-            });
-        }, 2e3),
-        An = async () => {
-          try {
-            const C = rn.value.map((z) => ({
-                文件名: z.name,
-                失败原因: JSON.stringify(z.error),
-                文件大小: z.size ? Ms(z.size) : "",
-              })),
-              F = n0(C),
-              vn = await window.ipcRenderer.invoke("save-txt-file", {
-                content: F,
-                defaultFilename: "图片上传失败.txt",
-              });
-            vn && Gs({ message: vn });
-          } catch {
-            Gs({ message: "导出失败" });
-          }
-        };
-      return (
-        A({ menuList: hn }),
-        (C, F) => {
-          const vn = $d,
-            z = Yd,
-            et = c0,
-            ee = Vd,
-            Oe = jd,
-            Sr = o0,
-            Rr = Zd,
-            Er = kd;
-          return (
-            _n(),
-            te(
-              $i,
-              null,
-              [
-                cn("div", _0, [
-                  cn("div", A0, [
-                    Xn(Un(Hd), {
-                      class: "w-4 ml-auto text-white",
-                      onClick: F[0] || (F[0] = ($) => w("close")),
-                    }),
-                  ]),
-                  cn("div", v0, [
-                    cn("div", w0, [
-                      (_n(!0),
-                      te(
-                        $i,
-                        null,
-                        Ws(
-                          Un(hn),
-                          ($, Rt) => (
-                            _n(),
-                            te(
-                              "div",
-                              {
-                                class: Ir([
-                                  "px-[10px] py-[8px] flex justify-between cursor-pointer text-[14px] rounded-[4px] text-white",
-                                  I.value === Rt ? "bg-[#282828]" : "",
-                                ]),
-                                key: Rt,
-                                onClick: (re) => Z($, Rt),
-                              },
-                              [
-                                cn("div", null, be($.label), 1),
-                                cn("div", null, be($.value), 1),
-                              ],
-                              10,
-                              x0,
-                            )
-                          ),
-                        ),
-                        128,
-                      )),
-                    ]),
-                  ]),
-                  Xn(
-                    Er,
-                    { class: "bg-[#121212] p-6 rounded-b-[8px]" },
-                    {
-                      default: yn(() => [
-                        cn("div", m0, [
-                          [0, 2].includes(I.value) && Un(rn).length > 0
-                            ? (_n(),
-                              gt(
-                                vn,
-                                {
-                                  key: 0,
-                                  class: "!h-[36px] !w-[100px] !font-normal",
-                                  color: "#303030",
-                                  onClick: un,
-                                },
-                                {
-                                  default: yn(() => [
-                                    ...(F[1] || (F[1] = [yr("全部移除", -1)])),
-                                  ]),
-                                  _: 1,
-                                },
-                              ))
-                            : It("", !0),
-                          I.value === 2 && Un(rn).length > 0
-                            ? (_n(),
-                              gt(
-                                vn,
-                                {
-                                  key: 1,
-                                  class: "!h-[36px] !w-[100px] !font-normal",
-                                  color: "#303030",
-                                  onClick: Un(St),
-                                },
-                                {
-                                  default: yn(() => [
-                                    ...(F[2] || (F[2] = [yr("全部重试", -1)])),
-                                  ]),
-                                  _: 1,
-                                },
-                                8,
-                                ["onClick"],
-                              ))
-                            : It("", !0),
-                          I.value === 2 && Un(rn).length > 0
-                            ? (_n(),
-                              gt(
-                                vn,
-                                {
-                                  key: 2,
-                                  class: "!h-[36px] !w-[100px] !font-normal",
-                                  color: "#303030",
-                                  onClick: An,
-                                },
-                                {
-                                  default: yn(() => [
-                                    ...(F[3] || (F[3] = [yr("导出TXT", -1)])),
-                                  ]),
-                                  _: 1,
-                                },
-                              ))
-                            : It("", !0),
-                        ]),
-                        Xn(
-                          Rr,
-                          { class: "category-scrollbar" },
-                          {
-                            default: yn(() => [
-                              cn("div", C0, [
-                                Un(rn).length === 0
-                                  ? (_n(),
-                                    te("div", y0, [
-                                      Xn(
-                                        z,
-                                        { class: "no-data-icon", src: Un(p0) },
-                                        null,
-                                        8,
-                                        ["src"],
-                                      ),
-                                      F[4] ||
-                                        (F[4] = cn(
-                                          "div",
-                                          { class: "no-data-text" },
-                                          "暂无上传内容",
-                                          -1,
-                                        )),
-                                    ]))
-                                  : It("", !0),
-                                (_n(!0),
-                                te(
-                                  $i,
-                                  null,
-                                  Ws(
-                                    Un(rn),
-                                    ($, Rt) => (
-                                      _n(),
-                                      te(
-                                        "div",
-                                        { key: Rt, class: "category-item" },
-                                        [
-                                          Xn(
-                                            Sr,
-                                            { gutter: 0 },
-                                            {
-                                              default: yn(() => [
-                                                Xn(
-                                                  et,
-                                                  { span: 10 },
-                                                  {
-                                                    default: yn(() => [
-                                                      cn("div", I0, [
-                                                        Xn(
-                                                          z,
-                                                          {
-                                                            class: "item-icon",
-                                                            onClick: (re) =>
-                                                              In($),
-                                                            src: Un(g0),
-                                                            fit: "fill",
-                                                          },
-                                                          null,
-                                                          8,
-                                                          ["onClick", "src"],
-                                                        ),
-                                                        cn(
-                                                          "span",
-                                                          T0,
-                                                          be($.name),
-                                                          1,
-                                                        ),
-                                                      ]),
-                                                    ]),
-                                                    _: 2,
-                                                  },
-                                                  1024,
-                                                ),
-                                                Xn(
-                                                  et,
-                                                  { span: 7 },
-                                                  {
-                                                    default: yn(() => [
-                                                      cn(
-                                                        "span",
-                                                        S0,
-                                                        be(
-                                                          $.size
-                                                            ? Un(Ms)($.size)
-                                                            : "",
-                                                        ),
-                                                        1,
-                                                      ),
-                                                    ]),
-                                                    _: 2,
-                                                  },
-                                                  1024,
-                                                ),
-                                                Xn(
-                                                  et,
-                                                  { span: 7 },
-                                                  {
-                                                    default: yn(() => [
-                                                      cn("div", R0, [
-                                                        cn(
-                                                          "span",
-                                                          {
-                                                            class: Ir([
-                                                              "flex items-center",
-                                                              tt($),
-                                                            ]),
-                                                          },
-                                                          [
-                                                            yr(
-                                                              be(Pt($)) + " ",
-                                                              1,
-                                                            ),
-                                                            $.progress ===
-                                                            "上传失败"
-                                                              ? (_n(),
-                                                                gt(
-                                                                  ee,
-                                                                  {
-                                                                    key: 0,
-                                                                    class:
-                                                                      "box-item",
-                                                                    effect:
-                                                                      "dark",
-                                                                    content:
-                                                                      $ == null
-                                                                        ? void 0
-                                                                        : $.error,
-                                                                    placement:
-                                                                      "top-start",
-                                                                  },
-                                                                  {
-                                                                    default: yn(
-                                                                      () => [
-                                                                        ...(F[5] ||
-                                                                          (F[5] =
-                                                                            [
-                                                                              cn(
-                                                                                "img",
-                                                                                {
-                                                                                  class:
-                                                                                    "w-[14px] h-[14px] ml-[4px]",
-                                                                                  src: h0,
-                                                                                },
-                                                                                null,
-                                                                                -1,
-                                                                              ),
-                                                                            ])),
-                                                                      ],
-                                                                    ),
-                                                                    _: 1,
-                                                                  },
-                                                                  8,
-                                                                  ["content"],
-                                                                ))
-                                                              : It("", !0),
-                                                          ],
-                                                          2,
-                                                        ),
-                                                        cn("div", E0, [
-                                                          $.progress ===
-                                                          "上传失败"
-                                                            ? (_n(),
-                                                              gt(
-                                                                Oe,
-                                                                {
-                                                                  key: 0,
-                                                                  size: "14px",
-                                                                  color: "#fff",
-                                                                  class:
-                                                                    "relative top-[1px] cursor-pointer",
-                                                                  title:
-                                                                    "重新上传",
-                                                                  onClick: (
-                                                                    re,
-                                                                  ) => Kn($),
-                                                                },
-                                                                {
-                                                                  default: yn(
-                                                                    () => [
-                                                                      Xn(
-                                                                        Un(zd),
-                                                                      ),
-                                                                    ],
-                                                                  ),
-                                                                  _: 1,
-                                                                },
-                                                                8,
-                                                                ["onClick"],
-                                                              ))
-                                                            : It("", !0),
-                                                          I.value !== 1
-                                                            ? (_n(),
-                                                              gt(
-                                                                Oe,
-                                                                {
-                                                                  key: 1,
-                                                                  size: "14px",
-                                                                  color: "#fff",
-                                                                  class:
-                                                                    "cursor-pointer",
-                                                                  title:
-                                                                    I.value ===
-                                                                    3
-                                                                      ? "删除"
-                                                                      : "取消上传",
-                                                                  onClick: (
-                                                                    re,
-                                                                  ) => on($),
-                                                                },
-                                                                {
-                                                                  default: yn(
-                                                                    () => [
-                                                                      Xn(
-                                                                        Un(Qd),
-                                                                      ),
-                                                                    ],
-                                                                  ),
-                                                                  _: 1,
-                                                                },
-                                                                8,
-                                                                [
-                                                                  "title",
-                                                                  "onClick",
-                                                                ],
-                                                              ))
-                                                            : It("", !0),
-                                                        ]),
-                                                      ]),
-                                                    ]),
-                                                    _: 2,
-                                                  },
-                                                  1024,
-                                                ),
-                                              ]),
-                                              _: 2,
-                                            },
-                                            1024,
-                                          ),
-                                        ],
-                                      )
-                                    ),
-                                  ),
-                                  128,
-                                )),
-                              ]),
-                            ]),
-                            _: 1,
-                          },
-                        ),
-                      ]),
-                      _: 1,
-                    },
-                  ),
-                ]),
-                U.confirmDialog
-                  ? (_n(),
-                    gt(
-                      Jd,
-                      {
-                        key: 0,
-                        visible: U.confirmDialog,
-                        onClose: Bn,
-                        onSure: qn,
-                        title: "删除分类",
-                        message: "是否删除该分类？",
-                      },
-                      null,
-                      8,
-                      ["visible"],
-                    ))
-                  : It("", !0),
-              ],
-              64,
-            )
-          );
-        }
-      );
-    },
-  }),
+}),
   H0 = t0(b0, [["__scopeId", "data-v-484022ea"]]),
   Vi = new Map(),
   O0 = async (M) => {
@@ -6017,6 +5495,7 @@ class z0 {
             Region: A.region,
             Key: A.Key,
             Body: I,
+            purpose: A.purpose,
             onTaskReady: (Z) => {
               ((s.taskId = Z),
                 (s.toCosName = w),
@@ -6028,7 +5507,8 @@ class z0 {
             onProgress: (Z) => {
               var In, Bn;
               ((Bn = (In = this.options).onProgress) == null ||
-                Bn.call(In, { name: w, progress: Math.floor(Z.percent * 100) }),
+                Bn.call(In, { name: w, progress: Math.floor(Z.percent * 100), originFile: s }),
+                (s.uploadPhase = Z.stage || "uploading"),
                 (s.progress = Math.floor(Z.percent * 100)));
             },
             onFileFinish: (Z, In) => {
@@ -6040,7 +5520,7 @@ class z0 {
                 delete this.cosObj[w],
                 Z)
               )
-                ((on = (Bn = this.options).onError) == null ||
+                ((s.uploadPhase = "failed"), (on = (Bn = this.options).onError) == null ||
                   on.call(Bn, { name: w, originFile: s }, Z),
                   un("上传失败"));
               else {
@@ -6049,6 +5529,7 @@ class z0 {
                   ? An.replace(/^https?:\/\/(.*?)\//, A.cosDomain)
                   : An;
                 ((s.imageUrl = C),
+                  (s.uploadPhase = "complete"),
                   (s.isLoading = !1),
                   (St = (Kn = this.options).onSuccess) == null ||
                     St.call(Kn, { originFile: s }),

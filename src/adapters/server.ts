@@ -1,17 +1,25 @@
 import type { RequestOptions } from "../local/api";
 import {installSizedImages} from "./images";
+import {randomId} from '../id';
 
 export const serverMode =
   localStorage.getItem("onefolio.mode") !== "local" &&
   import.meta.env.VITE_DATA_MODE !== "local";
-export const apiBase = (
+const defaultApiBase = "https://folio.one-folio.cloud";
+const configuredApiBase = (
   localStorage.getItem("onefolio.apiBase") ||
   import.meta.env.VITE_API_BASE_URL ||
-  ("__TAURI_INTERNALS__" in window ? "http://43.142.59.122" : "/api")
+  defaultApiBase
 ).replace(/\/$/, "");
+export const apiBase = ["/api", "http://43.142.59.122", "https://folio.xyyamsz.cn", "https://api.one-folio.cloud", "https://live-raven-d3g1uj3v29f48b29d-1319909213.ap-shanghai.app.tcloudbase.com"].includes(configuredApiBase)
+  ? defaultApiBase
+  : configuredApiBase;
 const mediaUrls = new Set<string>();
 let session = localStorage.getItem("LOGIN_TOKEN") || "";
 let writes = Promise.resolve<unknown>(undefined);
+declare global {
+  interface Window {onefolioSelectionShares?: Record<string, {url: string; path: string; imageError?: string}>;}
+}
 
 export class ServerError extends Error {
   data: { code: number; msg: string };
@@ -44,7 +52,10 @@ export async function serverRequest(
   } = {},
 ) {
   const token = options.token ?? localStorage.getItem("LOGIN_TOKEN") ?? "";
-  if (token && token !== "yingji-local-session") session = token;
+  if (token && token !== "yingji-local-session" && token !== session) {
+    window.onefolioSelectionShares = {};
+    session = token;
+  }
   let response: Response;
   try {
     response = await fetch(apiBase + path, {
@@ -96,7 +107,7 @@ export function createServerApi() {
       }),
     );
     if (parsed.pathname.startsWith("/customerStorage/"))
-      input.requestKey ??= crypto.randomUUID();
+      input.requestKey ??= randomId();
     const method = (
       options.method || (options.data === undefined ? "GET" : "POST")
     ).toUpperCase();
@@ -127,6 +138,10 @@ export function createServerApi() {
         "/v1/desktop" + parsed.pathname + suffix,
         { method, ...(method === "GET" ? {} : { data: input }) },
       );
+      if (parsed.pathname === "/selectPhoto/generateQrCode") {
+        window.onefolioSelectionShares ||= {};
+        window.onefolioSelectionShares[String(input.id)] = {url: reply.shareUrl || "", path: reply.path || "", imageError: reply.imageError || ""};
+      }
       if (parsed.pathname === "/capacity/getCurrentLogin") {
         // The original sidebar renders these GB values directly in a fixed width.
         for (const key of ["usedStorage", "usableStorage"])
@@ -136,6 +151,7 @@ export function createServerApi() {
         for (const item of reply.data.items)
           item.url ||= item.imageUrl || item.picUrl || "";
       if (parsed.pathname === "/user/login") {
+        window.onefolioSelectionShares = {};
         session = reply.data.token;
         localStorage.setItem("LOGIN_TOKEN", session);
       }
@@ -169,7 +185,7 @@ export function installServerMedia() {
       options: any,
       callback?: (error: unknown, result?: any) => void,
     ) {
-      const id = crypto.randomUUID(),
+      const id = randomId(),
         controller = new AbortController();
       this.tasks.set(id, controller);
       options.onTaskReady?.(id);
@@ -193,7 +209,10 @@ export function installServerMedia() {
         const reserve = await serverRequest("/v1/me/uploads", {
           method: "POST",
           signal,
-          data: { name, mime, size: blob.size, requestKey: id },
+          data: {
+            name, mime, size: blob.size, requestKey: id,
+            ...(options.purpose ? { purpose: options.purpose } : {}),
+          },
         });
         let complete = reserve;
         if (reserve.status !== "complete") {
@@ -202,13 +221,35 @@ export function installServerMedia() {
             form.append(key, String(value));
           form.append("file", blob, name);
           options.onProgress?.({ percent: 0, loaded: 0, total: blob.size });
-          const response = await fetch(reserve.upload.url, {
-            method: "POST",
-            body: form,
-            signal,
+          await new Promise<void>((resolve, reject) => {
+            const request = new XMLHttpRequest();
+            const cancel = () => request.abort();
+            const finish = (error?: Error) => {
+              signal.removeEventListener("abort", cancel);
+              request.upload.onprogress = null;
+              if (error) reject(error);
+              else resolve();
+            };
+            if (signal.aborted) {
+              reject(new DOMException("上传已取消", "AbortError"));
+              return;
+            }
+            request.open("POST", reserve.upload.url);
+            request.timeout = 5 * 60 * 1000;
+            request.upload.onprogress = event => {
+              if (!event.lengthComputable || !event.total) return;
+              const percent = Math.min(.99, event.loaded / event.total * .99);
+              options.onProgress?.({percent, loaded: Math.floor(blob.size * percent), total: blob.size});
+            };
+            request.onload = () => finish(request.status >= 200 && request.status < 300
+              ? undefined : new ServerError(request.status, "媒体上传失败，请重试"));
+            request.onerror = () => finish(new ServerError(0, "媒体上传连接中断，请重试"));
+            request.ontimeout = () => finish(new ServerError(0, "媒体上传超时，请重试"));
+            request.onabort = () => finish(new DOMException("上传已取消", "AbortError"));
+            signal.addEventListener("abort", cancel, {once: true});
+            request.send(form);
           });
-          if (!response.ok)
-            throw new ServerError(response.status, "媒体上传失败，请重试");
+          options.onProgress?.({percent: .99, loaded: blob.size, total: blob.size, stage: 'confirming'});
           complete = await serverRequest(
             `/v1/me/uploads/${reserve.id}/complete`,
             { method: "POST", signal },
@@ -242,6 +283,21 @@ export function installServerMedia() {
     }
     sliceUploadFile(options: any, callback?: any) {
       return this.uploadFile(options, callback);
+    }
+    deleteObject(options: any, callback?: any) {
+      return this.deleteMultipleObject({Objects:[{Key:options.Key}]},callback);
+    }
+    async deleteMultipleObject(options: any, callback?: any) {
+      try {
+        const keys=[...new Set<string>((options.Objects || []).map((item:any)=>String(item.Key || '').split('?')[0]).filter((key:string)=>key.startsWith('yingji/published/')))];
+        const release=keys.length?await serverRequest('/v1/me/media/releases',{method:'POST',data:{keys}}):{queued:0,unchanged:0};
+        const result={statusCode:202,...release};
+        callback?.(null,result);
+        return result;
+      } catch(error) {
+        if(callback)callback(error);
+        else throw error;
+      }
     }
     cancelTask(id: string) {
       this.tasks.get(id)?.abort();

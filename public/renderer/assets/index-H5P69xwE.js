@@ -22294,119 +22294,7 @@ jo.install = (e) => {
 const DO = jo,
   dy =
     "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB8AAAAfCAYAAAAfrhY5AAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAEoSURBVEiJzZfhccIwDIU/MUAWYAIW6AAMwgKdJwvAGlwH6AK9DMACXeD1B4bjCHYkOyXRn+TO0nvvbFmWAJDUSeolDZJOkjpmtBy+pZ8jsHvw/wEOZvY7B3EWX9IJ+HgR1ywgQ3yzs0kaCvHVAiaIAdgA5wLGDjhGc8BDDHznzvzZ3DsQwgsHFAREcaw2sJUYwB5XagXUxtmzRxSoZcdG5EEBn0BfQ5wlDwiYsmKSZslnEDB5O4rkDQJcdWGSvEKAuyC5yJOALfDlcN2b2cWDuXESd1yz2mO99y1Y75kvlu3vuOcvzzxQ4fbpm7NiPzAiD9bqC3CoFbCOV22x93yxTmbRHq7Qt4eJgwLW27c3TSwprnQNs337W2a1u0OaHoc0Tf7HlDrC/wOycE+MtC6/SQAAAABJRU5ErkJggg==",
-  FO = { class: "flex-1 min-w-0" },
-  io = ie({
-    __name: "index",
-    props: {
-      className: {},
-      showTitle: { type: Boolean },
-      hideClose: { type: Boolean },
-      visible: { type: Boolean },
-      closeHandler: { type: Function },
-      zIndex: {},
-      titleBackgroundColor: {},
-      backgroundColor: {},
-    },
-    emits: ["close"],
-    setup(e, { emit: t }) {
-      const n = e,
-        o = n.zIndex ?? 2e3,
-        r = t,
-        s = M(() => n.titleBackgroundColor || n.backgroundColor);
-      function i() {
-        if (n.closeHandler) return n.closeHandler();
-        r("close");
-      }
-      return (a, l) =>
-        e.visible
-          ? (C(),
-            H(
-              "div",
-              {
-                key: 0,
-                class: "fixed bottom-0 left-0 right-0 top-0",
-                style: Ue({ zIndex: A(o) }),
-              },
-              [
-                l[1] ||
-                  (l[1] = _(
-                    "div",
-                    {
-                      class:
-                        "fixed left-0 top-0 z-10 h-full w-full bg-[#000] opacity-70",
-                    },
-                    null,
-                    -1,
-                  )),
-                _(
-                  "div",
-                  {
-                    class: oe([
-                      "absolute left-1/2 top-1/2 z-20 translate-x-[-50%] translate-y-[-50%] rounded-[8px] bg-[#232323]",
-                      e.className,
-                    ]),
-                    style: Ue(
-                      e.backgroundColor
-                        ? { backgroundColor: e.backgroundColor }
-                        : "",
-                    ),
-                  },
-                  [
-                    e.showTitle
-                      ? ne("", !0)
-                      : (C(),
-                        H(
-                          "div",
-                          {
-                            key: 0,
-                            class:
-                              "relative h-[56px] w-full rounded-t-[8px] bg-[#232323] modify-style flex items-center",
-                            style: Ue(
-                              s.value ? { backgroundColor: s.value } : "",
-                            ),
-                          },
-                          [
-                            _("div", FO, [be(a.$slots, "title")]),
-                            e.hideClose === !1
-                              ? (C(),
-                                H(
-                                  "div",
-                                  {
-                                    key: 0,
-                                    class:
-                                      "flex-shrink-0 mr-3 cursor-pointer flex items-center justify-center w-[30px] h-[30px] z-[100]",
-                                    onClick: i,
-                                  },
-                                  [
-                                    ...(l[0] ||
-                                      (l[0] = [
-                                        _(
-                                          "img",
-                                          {
-                                            src: dy,
-                                            class: "h-[8px] w-[8px]",
-                                            alt: "",
-                                          },
-                                          null,
-                                          -1,
-                                        ),
-                                      ])),
-                                  ],
-                                ))
-                              : ne("", !0),
-                          ],
-                          4,
-                        )),
-                    be(a.$slots, "default"),
-                  ],
-                  6,
-                ),
-              ],
-              4,
-            ))
-          : ne("", !0);
-    },
-  }),
+  io = {},
   $O = "" + new URL("dlsy-u8Wgd5Sn.png", import.meta.url).href,
   UO = "" + new URL("slsy-CUXec7UZ.png", import.meta.url).href,
   VO = "" + new URL("slst-BGTYvLZv.png", import.meta.url).href,
@@ -27643,7 +27531,7 @@ const ud = nr("work", {
                 _(
                   "div",
                   {
-                    class: "p-6 pt-0 pb-4 rounded-b-[8px]",
+                    class: "app-confirm-body p-6 pt-0 pb-4 rounded-b-[8px]",
                     style: Ue(
                       e.unifiedBackgroundColor
                         ? { backgroundColor: e.unifiedBackgroundColor }
@@ -27718,25 +27606,7 @@ const ud = nr("work", {
   },
   D5 = an(L5, [["__scopeId", "data-v-2ad50669"]]),
   tr = {
-    confirm(e) {
-      return new Promise((t, n) => {
-        const o = Tl({
-          render() {
-            return Yn(D5, {
-              ...e,
-              unifiedBackgroundColor: e.unifiedBackgroundColor || "#202023",
-              onClose() {
-                (o.unmount(), n(!1));
-              },
-              onSure() {
-                (o.unmount(), t(!0));
-              },
-            });
-          },
-        });
-        document.body.appendChild(o.mount(document.createElement("div")).$el);
-      });
-    },
+    confirm(options) {return window.__ONEFOLIO_UI__.confirm(options);},
   },
   vg = ["work-manage", "package-manage", "schedule", "select-online"],
   Zl = nr("keepAlive", {
@@ -27924,42 +27794,11 @@ const ud = nr("work", {
         this.packageType = n;
       },
     },
-  }),
-  j5 = { class: "toast-wrapper" },
-  H5 = { class: "toast" },
-  z5 = ie({
-    __name: "toast",
-    setup(e, { expose: t }) {
-      const n = L("");
-      return (
-        t({
-          show: (r) => {
-            n.value = r;
-          },
-        }),
-        (r, s) => (
-          C(),
-          ce(
-            Oo,
-            { name: "fade" },
-            {
-              default: Z(() => [_("div", j5, [_("div", H5, Oe(n.value), 1)])]),
-              _: 1,
-            },
-          )
-        )
-      );
-    },
-  }),
-  K5 = an(z5, [["__scopeId", "data-v-8a397c64"]]);
-function Ze({ message: e, duration: t = 2e3, onClose: n }) {
-  let o = Tl(K5).mount(document.createElement("div"));
-  (document.body.appendChild(o.$el),
-    o.show(e),
-    setTimeout(() => {
-      (n && n(), document.body.removeChild(o.$el), (o = null));
-    }, t));
+  });
+function Ze({ message, duration = 2000, onClose }) {
+  return Pr({message, duration, onClose, offset: 76, showClose: true, grouping: true});
 }
+
 const q5 = Object.defineProperty(
     { __proto__: null, default: Ze },
     Symbol.toStringTag,
@@ -28631,7 +28470,7 @@ const bB = { class: "rounded-b-[8px] bg-[#1B1B1C] px-5 pb-5 pt-2" },
   IB = {
     key: 2,
     class:
-      "absolute left-[5px] top-[7px] rounded-tl-none bg-[#000000] text-[9px] text-white w-[24px] h-[13px] flex items-center justify-center",
+      "collection-common-badge absolute left-[5px] top-[7px] rounded-tl-none bg-[#000000] text-[9px] text-white w-[24px] h-[13px] flex items-center justify-center",
   },
   OB = { class: "mt-[10px] flex items-center justify-between" },
   PB = { class: "min-w-0 flex-1 ml-[2px] truncate text-[13px] text-white" },
@@ -29535,7 +29374,7 @@ const jB = L({
   zB =
     "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAbCAYAAABr/T8RAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAExSURBVEiJ7ZXBbYNAEEXfIK6kASqggjSQBqggBcS5uwQaSANwjykgcgFxAZELcAUU8HPIIq1WGO9iuET+0kqws/MfWmk+sECSSklHSSdJ1RKPJdDKQc9unSS9pPpYKhRogaeJ8t7MDrFeWQK0BnoPenBrVCNpF+sXC915V3v2AXO1zaCbwVMMJ842S6FNYPQa0VMHPZ2kIhZYSOqDcakTPrh2PWN/fxPuBYMPTQ4IN+s+/CipTIFOH14Bno1QoAN80GBml6VgM/sBBm+rBLrxBjP30AfQrVQCraQqBwrgzSt+MB2J9+gC7L135Wb27Z+QNGwAJuREZ/XaWgQOgiJ6xu8Gr6EH+AH+f+B8plZKaq/U/GR7n5nlq//hOTDA8406/AV/8g9m6qq/Uk0i9Blu/AK/dXxqtmv4cQAAAABJRU5ErkJggg==",
   KB = {
-    class: "flex items-center justify-between pr-6 h-[56px] bg-[#232323]",
+    class: "app-header flex items-center justify-between pr-6 h-[56px] bg-[#232323]",
   },
   qB = { class: "collection-name" },
   WB = { key: 2, class: "w-[262px] reset-el-style" },
@@ -29688,7 +29527,7 @@ const jB = L({
           );
         },
         te = () => {
-          eo.back();
+          window.__ONEFOLIO_BACK__();
         };
       return (
         _s(async () => {
@@ -29725,35 +29564,10 @@ const jB = L({
               Be,
               null,
               [
-                _("div", KB, [
-                  ["ScheduleSet", "ScheduleOrder", "CustomerDetail"].includes(
-                    w.value,
-                  )
-                    ? (C(),
-                      H(
-                        "div",
-                        {
-                          key: 0,
-                          class:
-                            "flex items-center justify-center mt-[14px] mb-[14px] w-[66px] h-[28px] rounded-[2px] text-[14px] text-[rgba(255,255,225,0.85)] transition-all duration-300 cursor-pointer hover:bg-[#303030] ml-[20px]",
-                          onClick: te,
-                        },
-                        [
-                          W(
-                            Te,
-                            {
-                              class: "w-[14px] mr-[4px]",
-                              src: A(zB),
-                              fit: "fill",
-                            },
-                            null,
-                            8,
-                            ["src"],
-                          ),
-                          re[12] || (re[12] = $e("返回 ", -1)),
-                        ],
-                      ))
-                    : ne("", !0),
+                W(i9, KB, {default: Z(() => [
+                  ["ScheduleSet", "ScheduleOrder", "CustomerDetail"].includes(w.value)
+                    ? W(window.__ONEFOLIO_UI__.BackButton, {onClick: te}) : ne("", !0),
+                  W(window.__ONEFOLIO_UI__.LocationTrail),
                   w.value === "WorkManage"
                     ? (C(),
                       ce(
@@ -29821,7 +29635,7 @@ const jB = L({
                                 ref_key: "inputSchedultRef",
                                 ref: y,
                                 class: "search",
-                                placeholder: "搜索档期名称、手机号",
+                                placeholder: "搜索联系人、公司、地点或备注",
                                 "prefix-icon": A(Vs),
                                 onKeydown: go($, ["enter"]),
                               },
@@ -29995,6 +29809,7 @@ const jB = L({
                             ])),
                         ],
                       )),
+                  _("div", { class: "app-header-theme", ref: window.__ONEFOLIO_THEME_MOUNT__ }),
                   P.value === "win32"
                     ? (C(),
                       ce(ae, {
@@ -30045,7 +29860,7 @@ const jB = L({
                         ),
                       ]))
                     : ne("", !0),
-                ]),
+                ]), _: 1}),
                 r.value
                   ? (C(),
                     ce(
@@ -30591,87 +30406,9 @@ const jB = L({
   }),
   Ma =
     "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAADlSURBVEiJ1ZXNCcJAEEbfeNcG0oAVpALvgvdgHdaTAtKAeBcLUAtIA1rA5yEbCMb9cdeLDxYCS763ZGay8O+Yb0PSEtgAFdCZWf9Ts6S9pLtbF0nrnJxFYO8xeV4BbY4kJDgC08+SJfEKzOwJNKUSb5FHJFVAy1DskQfQmNmtWFAqSRKUSJIFAUkPbF3NZoS6aH6aYdjeC18xDORHvhI4lm4l8ZXAtWfL0K4jZzPrigWe8B44hN5LbVNfeBP7CaYMWnZ4VFAaHhS4++BUEg7hIu9Kw2OC6X1wzQmPIqmWVP809O94AesXcITAXHTtAAAAAElFTkSuQmCC",
-  AM =
-    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAD7SURBVEiJ3ZaxjcJAEEW/EQRIBASEBBRAARdcQOgy6ABCOqAEWkCiAEICQq4LAgICCjDSIxlgBbtmvTjg+Mlao/nzxruzsiVHwBDYka4dMFRIbxa/QcoAVzWDSWFv82p24w1fcpZl56qAkMcLqFPJAOAHOAGTWgBABxjYc0/SSlJXUrtKV0+HZPE+cAAKYAysLXXrDkTIXwqw6dg6E1bYegT6MQ2+AswtvAeWDiiP3YFgApA7Xf/a20x9xVMBCwvNgqY3AV1gFFM8CVBVPv/n3uT/BQA2PGtTG0BSyxPLIr13fc8UkfjJjAH82Vp4DrVUkoqHGt4uav9tuQDCEk3ILGAZEwAAAABJRU5ErkJggg==",
-  SM =
-    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAATCAYAAAB/TkaLAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAACPSURBVDiN1dSxDcIwEEbhd5LrLMACMAELZALmIHu4R+zBACzABmEAFmCBRxOaQGUukfglN5b8XeG7g8aoVa2t77+BvXqfzpAJD0vBdTW4qBegS6pxVCnALgl8ZxvqIRm9JXv/llA3wD4bPQN9JlqAcYY+fjSf8DnHqZtnFXixldb0gWV+ERGnqc2IiGsL+gL0bJVKbRVN/gAAAABJRU5ErkJggg==",
-  _M =
-    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAHTSURBVEiJtZW9a1NhFMZ/p9EGhAiFSykUHDI46WIgS6l068fQoZObS8TFqfgPCP4LHYolUArdHFwKbaGkn0PF0iEgIeDsIAgtBBzkcci55s3lJveGNs9y7n3f5z3PeV/OB4wZNmxTUglYBF4Cz4Ap3/oNNIETYN/MbkcSkFQE3gCvgccZQd4A28AnM/uTKSApAjY9YoALYA/4Bvz0tRmgAqwCVV9rAm/N7NfAUCRFks4ktSQdSKoOJPfOVJ3bknQsqTCIWJT02Ym7/v65IKkkaUPSzjDSuyDy3M5HieCrC2Q+yyh44HaJbrZcmNllUhx4D0wmzrbNrB7wNoACsG5mnaTAvNu9lCCeA6/SopN0ZWbX/vsUeAJsSarFIubEI2AWWDazHymOFugVWRH44N9zcVpKKgM7QEQ3pWtm1olvELmN87wPZtYIxCrB1rmkkPoQmHb7EVif8I2/aY4H4DvdospCr4glHXkGlUcQ6oOksqTzoI4eAcQ3iCOqpB/PhU0S7x8KnLpduYNAG2iEzv9jnIUWioyvVbjAXZrdVGazc2IUZMK9tOs8A+cS+AJc0T9wXgBr9DIvdeDc18isA/VcIzMhVKLbaedJH/oN4HDY0B87/gG4yD57pniqOQAAAABJRU5ErkJggg==",
-  EM = "" + new URL("appcode-C8P9IIfg.png", import.meta.url).href,
-  CM = ie({
-    __name: "app-code",
-    props: { visible: { type: Boolean } },
-    emits: ["close"],
-    setup(e, { emit: t }) {
-      De();
-      const n = t;
-      return (o, r) => {
-        const s = qi;
-        return (
-          C(),
-          ce(
-            io,
-            {
-              visible: e.visible,
-              "class-name": "w-[390px]",
-              "background-color": "#17181A",
-              onClose: r[0] || (r[0] = (i) => n("close")),
-            },
-            {
-              title: Z(() => [
-                ...(r[1] ||
-                  (r[1] = [
-                    _(
-                      "div",
-                      {
-                        class:
-                          "flex h-full w-full items-center pl-6 text-base text-white",
-                      },
-                      null,
-                      -1,
-                    ),
-                  ])),
-              ]),
-              default: Z(() => [
-                W(
-                  s,
-                  { class: "p-6 !pb-[40px]" },
-                  {
-                    default: Z(() => [
-                      ...(r[2] ||
-                        (r[2] = [
-                          _(
-                            "div",
-                            { class: "layout" },
-                            [
-                              _("div", { class: "title" }, "移动端APP"),
-                              _("div", { class: "image" }, [
-                                _("img", { src: EM, alt: "app下载二维码" }),
-                              ]),
-                              _("div", { class: "tips" }, "扫一扫下载APP"),
-                            ],
-                            -1,
-                          ),
-                        ])),
-                    ]),
-                    _: 1,
-                  },
-                ),
-              ]),
-              _: 1,
-            },
-            8,
-            ["visible"],
-          )
-        );
-      };
-    },
-  }),
-  xM = an(CM, [["__scopeId", "data-v-f30253bb"]]),
-  TM = { class: "max-h-[92px] w-40 rounded-lg bg-[#242425] p-3" },
-  IM = { class: "flex cursor-pointer items-center flex-1 outline-none" },
-  OM = ["src"],
-  PM = { class: "ml-2 flex-1" },
+  TM = { class: "account-card max-h-[92px] w-40 rounded-lg bg-[#242425] p-3" },
+  IM = { class: "account-trigger flex cursor-pointer items-center flex-1 outline-none" },
+  PM = { class: "account-meta ml-2 flex-1" },
   RM = { class: "text-xs text-white nameStyle" },
   kM = { class: "mt-0.5 text-[11px] text-white opacity-50" },
   BM = ie({
@@ -30679,7 +30416,6 @@ const jB = L({
     setup(e) {
       const t = De(),
         n = L(!1),
-        o = L(!1),
         r = L(!1);
       console.log("会员等级", t.vipInfo);
       const s = () => {
@@ -30722,45 +30458,18 @@ const jB = L({
               _("div", TM, [
                 W(
                   h,
-                  { class: "w-[100%] drop" },
+                  { class: "w-[100%] drop", "popper-class": "account-menu", showArrow: false, placement: "bottom-start", popperOptions: {modifiers: [{name: "offset", options: {offset: [0, 8]}}]} },
                   {
                     dropdown: Z(() => [
                       W(g, null, {
                         default: Z(() => [
                           W(
                             p,
-                            { onClick: d[0] || (d[0] = (m) => (o.value = !0)) },
-                            {
-                              default: Z(() => [
-                                ...(d[6] ||
-                                  (d[6] = [
-                                    _(
-                                      "img",
-                                      { src: AM, class: "w-[12px] mr-1" },
-                                      null,
-                                      -1,
-                                    ),
-                                    $e("移动端APP ", -1),
-                                  ])),
-                              ]),
-                              _: 1,
-                            },
-                          ),
-                          W(
-                            p,
                             { onClick: d[1] || (d[1] = (m) => (r.value = !0)) },
                             {
                               default: Z(() => [
-                                ...(d[7] ||
-                                  (d[7] = [
-                                    _(
-                                      "img",
-                                      { src: SM, class: "w-[12px] mr-1" },
-                                      null,
-                                      -1,
-                                    ),
-                                    $e("切换账号 ", -1),
-                                  ])),
+                                W(window.__ONEFOLIO_UI__.AccountIcon, {action: "switch"}),
+                                $e("切换账号"),
                               ]),
                               _: 1,
                             },
@@ -30770,16 +30479,8 @@ const jB = L({
                             { onClick: u },
                             {
                               default: Z(() => [
-                                ...(d[8] ||
-                                  (d[8] = [
-                                    _(
-                                      "img",
-                                      { src: _M, class: "w-[12px] mr-1" },
-                                      null,
-                                      -1,
-                                    ),
-                                    $e("退出登录 ", -1),
-                                  ])),
+                                W(window.__ONEFOLIO_UI__.AccountIcon, {action: "logout"}),
+                                $e("退出登录"),
                               ]),
                               _: 1,
                             },
@@ -30789,42 +30490,41 @@ const jB = L({
                       }),
                     ]),
                     default: Z(() => {
-                      var m, v;
+                      var m;
                       return [
                         _("div", IM, [
-                          _(
-                            "img",
+                          W(
+                            U8,
                             {
-                              src:
-                                (m = A(t).indexInfo) != null && m.logoUrl
-                                  ? A(t).indexInfo.logoUrl +
-                                    "?imageView2/2/w/400/q/85"
-                                  : "",
-                              alt: "",
-                              class: "object-cover h-8 w-8 rounded-full",
+                              src: (m = A(t).indexInfo) != null && m.logoUrl
+                                ? window.__ONEFOLIO_IMAGE_URL__(m.logoUrl, 400)
+                                : new URL("../../brand/pianke-liuguang-128.png", import.meta.url).href,
+                              alt: "账号头像",
+                              fit: "cover",
+                              class: "account-avatar h-8 w-8 rounded-full",
                             },
-                            null,
+                            {
+                              error: Z(() => [_("img", {
+                                src: new URL("../../brand/pianke-liuguang-128.png", import.meta.url).href,
+                                alt: "默认头像",
+                                class: "h-full w-full object-cover",
+                              })]),
+                              _: 1,
+                            },
                             8,
-                            OM,
+                            ["src"],
                           ),
                           _("div", PM, [
                             _(
                               "div",
-                              RM,
-                              Oe(
-                                (v = A(t).indexInfo) == null ? void 0 : v.name,
-                              ),
-                              1,
+                              {...RM, title: A(t).indexInfo?.name || "未命名账号"},
+                              Oe(A(t).indexInfo?.name || "未命名账号"),
+                              9,
+                              ["title"],
                             ),
                             _("div", kM, Oe(A(i)), 1),
                           ]),
-                          d[5] ||
-                            (d[5] = _(
-                              "img",
-                              { src: Ma, alt: "", class: "h-3 w-3" },
-                              null,
-                              -1,
-                            )),
+                          W(window.__ONEFOLIO_UI__.AccountChevron),
                         ]),
                       ];
                     }),
@@ -30844,7 +30544,7 @@ const jB = L({
                         key: 0,
                         onClick: s,
                         class:
-                          "flex items-center justify-between mt-3 h-6 rounded-[4px] p-1 pl-[8px] bg-[#3C3836] text-center text-[11px] leading-6 text-[#EBCEAF] cursor-pointer",
+                          "account-membership flex items-center justify-between mt-3 h-6 rounded-[4px] p-1 pl-[8px] bg-[#3C3836] text-center text-[11px] leading-6 text-[#EBCEAF] cursor-pointer",
                       },
                       [
                         $e(
@@ -30870,7 +30570,7 @@ const jB = L({
                         key: 1,
                         onClick: s,
                         class:
-                          "flex items-center justify-between mt-3 h-6 rounded-[4px] p-1 pl-[8px] bg-[#3C3836] text-center text-[11px] leading-6 text-[#EBCEAF] cursor-pointer",
+                          "account-membership flex items-center justify-between mt-3 h-6 rounded-[4px] p-1 pl-[8px] bg-[#3C3836] text-center text-[11px] leading-6 text-[#EBCEAF] cursor-pointer",
                       },
                       [
                         ...(d[10] ||
@@ -30895,20 +30595,6 @@ const jB = L({
                       key: 0,
                       visible: n.value,
                       onClose: d[2] || (d[2] = (m) => (n.value = !1)),
-                    },
-                    null,
-                    8,
-                    ["visible"],
-                  ))
-                : ne("", !0),
-              o.value
-                ? (C(),
-                  ce(
-                    xM,
-                    {
-                      key: 1,
-                      visible: o.value,
-                      onClose: d[3] || (d[3] = (m) => (o.value = !1)),
                     },
                     null,
                     8,
@@ -30966,7 +30652,7 @@ const UM = [
     name: "我的主页",
     path: "/",
     icon: NM,
-    isOpen: !0,
+    isOpen: !1,
     children: [
       { name: "主页管理", path: "/home/home-manage" },
       { name: "作品管理", path: "/home/work-manage" },
@@ -30976,7 +30662,6 @@ const UM = [
   { name: "档期管理", path: "/home/schedule", icon: LM },
   { name: "选片交付", path: "/home/select", icon: DM },
   { name: "客户管理", path: "/home/customer-manage", icon: $M },
-  { name: "前台大屏", path: "/home/front-screen", icon: FM },
 ];
 class Ae {}
 (We(Ae, "HOME_MANAGE", "home_manage"),
@@ -31254,136 +30939,8 @@ function VM() {
     PermissionAction: r1,
   };
 }
-const jM = {
-    class: "mt-6 text-sm text-white select-none",
-    style: { "-webkit-app-region": "no-drag" },
-  },
-  HM = ["onClick"],
-  zM = ["src"],
-  KM = { class: "ml-[10px] flex-1" },
-  qM = { key: 0 },
-  WM = ["onClick"],
-  GM = ie({
-    __name: "nav",
-    setup(e) {
-      const {
-        hasPermission: t,
-        checkSubAccountPermission: n,
-        PermissionCodes: o,
-      } = VM();
-      De();
-      const r = Yy(),
-        s = t5(),
-        i = L(UM);
-      function a(c) {
-        if (c.name === "客户管理" && t(o.CUSTOMER_MANAGE_NOT_C)) return n();
-        c.children && c.children.length > 0
-          ? (c.isOpen = !c.isOpen)
-          : s.push({ path: c.path });
-      }
-      function l(c) {
-        if (
-          (c.name === "作品管理" && t(o.OPUS_MANAGE_J)) ||
-          (c.name === "套餐管理" && t(o.SERVICE_PACKAGE_MANAGE_J)) ||
-          (c.name === "选片交付" && t(o.SELECT_PHOTO_J))
-        )
-          return n();
-        s.push({ path: c.path });
-      }
-      return (c, u) => (
-        C(),
-        H("div", jM, [
-          (C(!0),
-          H(
-            Be,
-            null,
-            Xt(
-              i.value,
-              (f, d) => (
-                C(),
-                H("div", { key: d }, [
-                  _(
-                    "div",
-                    {
-                      class: oe([
-                        "mt-2 flex h-10 cursor-pointer items-center pl-4",
-                        A(r).path === f.path ? "rounded-lg bg-[#303030]" : "",
-                      ]),
-                      onClick: (p) => a(f),
-                    },
-                    [
-                      _(
-                        "img",
-                        { src: f.icon, alt: "", class: "h-4 w-4" },
-                        null,
-                        8,
-                        zM,
-                      ),
-                      _("div", KM, Oe(f.name), 1),
-                      f.children && f.children.length > 0
-                        ? (C(),
-                          H(
-                            "img",
-                            {
-                              key: 0,
-                              src: Ma,
-                              alt: "",
-                              class: oe([
-                                "h-3 w-3",
-                                f.isOpen ? "rotate-[-90deg]" : "",
-                              ]),
-                            },
-                            null,
-                            2,
-                          ))
-                        : ne("", !0),
-                    ],
-                    10,
-                    HM,
-                  ),
-                  f.children && f.children.length > 0 && f.isOpen
-                    ? (C(),
-                      H("div", qM, [
-                        (C(!0),
-                        H(
-                          Be,
-                          null,
-                          Xt(
-                            f.children,
-                            (p) => (
-                              C(),
-                              H(
-                                "div",
-                                {
-                                  key: p.path,
-                                  class: oe([
-                                    "mt-2 block h-10 cursor-pointer pl-10 leading-10",
-                                    A(r).path === p.path
-                                      ? "rounded-lg bg-[#303030]"
-                                      : "",
-                                  ]),
-                                  onClick: (g) => l(p),
-                                },
-                                Oe(p.name),
-                                11,
-                                WM,
-                              )
-                            ),
-                          ),
-                          128,
-                        )),
-                      ]))
-                    : ne("", !0),
-                ])
-              ),
-            ),
-            128,
-          )),
-        ])
-      );
-    },
-  }),
-  JM = { class: "mt-6 text-sm text-white" },
+const GM = {},
+  JM = { class: "sidebar-storage mt-6 text-sm text-white" },
   YM = { class: "flex items-center text-[#8D8D8D] justify-between flex-1" },
   QM = { class: "text-[#fff] flex items-center" },
   XM = { class: "text-[#8D8D8D]" },
@@ -31578,12 +31135,12 @@ function pN(e, t) {
 }
 const hN = {
     class:
-      "flex h-full w-[208px] flex-col items-center border-r border-[#323232] bg-[#1B1B1C] px-6",
+      "app-sidebar flex h-full w-[224px] flex-col items-center border-r border-[#323232] bg-[#1B1B1C]",
   },
-  gN = { class: "flex h-[56px] items-center justify-center w-[100%]" },
+  gN = { class: "app-brand flex h-[56px] items-center w-[100%]" },
   mN = { key: 0, class: "flex items-center gap-[7px] barIcon" },
-  vN = { key: 0, class: "ml-2 text-base font-bold text-white" },
-  yN = { key: 1, class: "flex-1 flex flex-col justify-between pb-[32px]" },
+  vN = { class: "app-brand-name" },
+  yN = { key: 1, class: "app-sidebar-body flex flex-1 flex-col justify-between" },
   bN = { class: "flex justify-end gap-2" },
   wN = ie({
     __name: "sidebar",
@@ -31611,6 +31168,14 @@ const hN = {
         },
         f = () => {
           c.value && (clearTimeout(c.value), (c.value = null));
+        },
+        goHome = (event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          void eo.push("/home/home-manage").then(() => {
+            if (eo.currentRoute.value.path === "/home/home-manage")
+              window.dispatchEvent(new Event("onefolio:navigate-home"));
+          });
         },
         d = async () => {
           var p;
@@ -31649,7 +31214,6 @@ const hN = {
         };
       return (p, g) => {
         const h = st,
-          y = Lv,
           m = zl,
           v = Bv,
           b = kv,
@@ -31657,7 +31221,7 @@ const hN = {
           S = D6;
         return (
           C(),
-          H("div", hN, [
+          W(s9, hN, {default: Z(() => [
             _("div", gN, [
               r.value === "darwin"
                 ? (C(),
@@ -31713,69 +31277,42 @@ const hN = {
                     ),
                   ]))
                 : ne("", !0),
-              W(
-                y,
+              _("a", {
+                class: "app-brand-home",
+                href: "#/home/home-manage",
+                "aria-label": "我的主页 - 主页管理",
+                onClick: goHome,
+              }, [_(
+                "img",
                 {
-                  class: "box-item",
-                  effect: "dark",
-                  content: `v${e.version}`,
-                  placement: "right-start",
-                },
-                {
-                  default: Z(() => [
-                    _(
-                      "img",
-                      {
-                        src: XB,
-                        alt: "",
-                        class: oe([
-                          "h-6 w-6 select-none",
-                          { "ml-auto": r.value === "darwin" },
-                        ]),
-                        draggable: "false",
-                        onMousedown: bt(u, ["prevent"]),
-                        onMouseup: f,
-                        onMouseleave: f,
-                        onTouchstart: bt(u, ["prevent"]),
-                        onTouchend: f,
-                        onContextmenu:
-                          g[3] || (g[3] = bt(() => {}, ["prevent"])),
-                        onDragstart: g[4] || (g[4] = bt(() => {}, ["prevent"])),
-                      },
-                      null,
-                      34,
-                    ),
+                  src: XB,
+                  alt: "",
+                  class: oe([
+                    "app-brand-icon h-6 w-6 select-none",
                   ]),
-                  _: 1,
+                  draggable: "false",
+                  onMousedown: bt(u, ["prevent"]),
+                  onMouseup: f,
+                  onMouseleave: f,
+                  onTouchstart: u,
+                  onTouchend: f,
+                  onContextmenu:
+                    g[3] || (g[3] = bt(() => {}, ["prevent"])),
+                  onDragstart: g[4] || (g[4] = bt(() => {}, ["prevent"])),
                 },
-                8,
-                ["content"],
+                null,
+                34,
               ),
-              W(
-                y,
-                {
-                  class: "box-item",
-                  effect: "dark",
-                  content: `v${e.version}`,
-                  placement: "right-start",
-                },
-                {
-                  default: Z(() => [
-                    r.value === "win32"
-                      ? (C(), H("div", vN, "片刻留光"))
-                      : ne("", !0),
-                  ]),
-                  _: 1,
-                },
-                8,
-                ["content"],
-              ),
+              _("span", vN, "片刻留光")]),
+              e.version
+                ? _("span", {class: "app-brand-version"}, "v" + Oe(e.version), 1)
+                : ne("", !0),
             ]),
             A(s)
               ? (C(), ce(dN, { key: 0 }))
               : (C(),
                 H("div", yN, [
-                  _("div", null, [W(MM, { class: "mt-3" }), W(GM)]),
+                  _("div", {class: "app-sidebar-scroll"}, [W(MM), W(GM)]),
                   W(eN),
                 ])),
             W(
@@ -31874,7 +31411,7 @@ const hN = {
               8,
               ["modelValue"],
             ),
-          ])
+          ]), _: 1})
         );
       };
     },
@@ -32040,14 +31577,15 @@ const hN = {
   }),
   LN = an(NN, [["__scopeId", "data-v-5ab67cf3"]]),
   DN = { class: "flex h-screen w-screen" },
-  FN = { class: "flex flex-1 flex-col" },
+  FN = { class: "flex min-w-0 flex-1 flex-col", direction: "vertical" },
   $N = {
-    class: "w-full flex-1 min-w-[1192px] overflow-x-auto bg-[#121212]",
+    class: "app-business-main w-full flex-1 min-w-0 overflow-x-auto bg-[#121212]",
     style: { "-webkit-app-region": "no-drag" },
   },
   UN = ie({
     __name: "index",
     setup(e) {
+      const adminRoute = Yy();
       const t = Fo(() =>
           et(
             () => import("./packageDownload-BOm5aoia.js"),
@@ -32169,11 +31707,11 @@ const hN = {
         const m = yt("router-view");
         return (
           C(),
-          H("div", DN, [
+          W(r9, {...DN, class: [DN.class, {"has-admin-page": adminRoute.meta.admin}]}, {default: Z(() => [
             W(wN, { version: i.value, onBarAction: p }, null, 8, ["version"]),
-            _("div", FN, [
+            W(r9, FN, {default: Z(() => [
               W(QB, { class: "h-[56px] w-full bg-[#232323]" }),
-              _("div", $N, [
+              W(qv, $N, {default: Z(() => [
                 A(s).isNeedShowSkeleton
                   ? (C(), ce(LN, { key: 0, class: "p-6" }))
                   : (C(),
@@ -32207,8 +31745,8 @@ const hN = {
                         _: 1,
                       },
                     )),
-              ]),
-            ]),
+              ]), _: 1}),
+            ]), _: 1}),
             l.value
               ? (C(),
                 ce(
@@ -32227,7 +31765,7 @@ const hN = {
                   ["visible", "package-info"],
                 ))
               : ne("", !0),
-          ])
+          ]), _: 1})
         );
       };
     },
@@ -32238,6 +31776,7 @@ const hN = {
       { path: "/", redirect: "/home/" + un.HOME_MANAGE },
       {
         path: "/home",
+        name: "Home",
         component: UN,
         meta: { login: !0 },
         children: [
@@ -32368,12 +31907,6 @@ const hN = {
             meta: { keepAlive: !0, cacheKey: "customer-detail" },
           },
           {
-            name: "FrontScreen",
-            path: un.FRONT_SCREEN,
-            component: () =>
-              et(() => import("./index-BA0bFVJc.js"), [], import.meta.url),
-          },
-          {
             name: "Strong",
             path: un.STRONG,
             component: () =>
@@ -32440,6 +31973,7 @@ const hN = {
     ],
   });
 eo.beforeEach(async (e, t, n) => {
+  if (e.path === "/home/front-screen") return n({path: "/home/home-manage", replace: true});
   var s, i, a;
   const o = De(),
     r = Zl();
@@ -32639,26 +32173,11 @@ const WN = (e, t) => {
     return `${t[n.getDay()]}`;
   },
   bU = (e) => {
-    if (e.status === 1) return "#555555";
-    if (!e.paidAmount && e.isSettle === 0) return "#F4A738";
-    if (e.paidAmount && e.isSettle === 0) return "#4099FF";
-    if (e.isSettle === 1) return "#9AD122";
+    return window.__ONEFOLIO_SCHEDULE__.scheduleStatus(e).color;
   },
   wU = (e) => {
-    if (e.status === 0)
-      return {
-        text: "待服务",
-        bgColor: "#FF963A",
-        textColor: "#111111",
-        type: "pending",
-      };
-    if (e.status === 1)
-      return {
-        text: "已完成",
-        bgColor: "#555555",
-        textColor: "#111111",
-        type: "completed",
-      };
+    const status = window.__ONEFOLIO_SCHEDULE__.scheduleStatus(e);
+    return {text: status.label, bgColor: status.color, textColor: "#ffffff", type: status.value};
   },
   AU = (e) => {
     const t = new Date(e),
@@ -32799,15 +32318,15 @@ const WN = (e, t) => {
   TU = (e) => {
     switch (e) {
       case 1:
-        return "background: rgba(0, 168, 255, 0.2);border-color: #00A8FF;color: #00A8FF";
+        return "background: var(--selection-upload-background, rgba(0, 168, 255, 0.2));border-color: var(--selection-upload-color, #00A8FF);color: var(--selection-upload-color, #00A8FF)";
       case 2:
-        return "background: rgba(234, 179, 234, 0.2);border-color: #EAB3EA;color: #EAB3EA";
+        return "background: var(--selection-pick-background, rgba(234, 179, 234, 0.2));border-color: var(--selection-pick-color, #EAB3EA);color: var(--selection-pick-color, #EAB3EA)";
       case 3:
-        return "background: rgba(253, 185, 114, 0.2);border-color: #FDB972;color: #FDB972";
+        return "background: var(--selection-retouch-background, rgba(253, 185, 114, 0.2));border-color: var(--selection-retouch-color, #FDB972);color: var(--selection-retouch-color, #FDB972)";
       case 4:
-        return "background: rgba(176, 229, 165, 0.2);border-color: #B0E5A5;color: #B0E5A5";
+        return "background: var(--selection-download-background, rgba(176, 229, 165, 0.2));border-color: var(--selection-download-color, #B0E5A5);color: var(--selection-download-color, #B0E5A5)";
       case 5:
-        return "background: rgba(204, 204, 204, 0.2);border-color: #CCCCCC;color: #CCCCCC";
+        return "background: var(--selection-complete-background, rgba(204, 204, 204, 0.2));border-color: var(--selection-complete-color, #CCCCCC);color: var(--selection-complete-color, #CCCCCC)";
       default:
         return "";
     }
@@ -36571,11 +36090,9 @@ const mF = { class: "" },
                 A(l)
                   ? (C(),
                     ce(
-                      A(t),
-                      { key: 0, visible: A(l), hideClose: !0 },
-                      { default: Z(() => [W(A(n), { onClose: b })]), _: 1 },
-                      8,
-                      ["visible"],
+                      A(n),
+                      { key: 0, onClose: b },
+                      null,
                     ))
                   : ne("", !0),
                 A(g)
@@ -36684,10 +36201,50 @@ window.ipcRenderer.on("main-process-message", (e, ...t) => {
 });
 async function yF() {
   var u, f, d, p, g, h, y, m;
+  const elementLocale = {...qE, name: "zh-cn", el: {...qE.el,
+          dialog: {close: "关闭弹窗"},
+          pagination: {...qE.el.pagination, total: "共 {total} 条", goto: "前往", pagesize: "条/页", pageClassifier: "页", prev: "上一页", next: "下一页"},
+          messagebox: {title: "提示", confirm: "确定", cancel: "取消", close: "关闭弹窗", error: "输入有误"},
+        }};
+  const elementUI = window.__ONEFOLIO_INSTALL_UI__({
+    h: Yn, defineComponent: ie, ref: L, render: Ga,
+    ConfigProvider: t9, locale: elementLocale,
+    Button: so, ButtonGroup: g8, Icon: st,
+    ArrowLeft: O3, ArrowDown: T3, User: bx, Setting: QF, Calendar: M3, Picture: ax, Form: kv, FormItem: Bv, Dialog: D6,
+    Dropdown: sy, DropdownMenu: ay, DropdownItem: iy, Link: tx,
+    Message: Pr, MessageBox: DO, useRoute: Yy, useRouter: t5,
+    navigation: UM, permissions: VM, router: eo, Input: zl, Image: U8, onUnmounted: Es,
+    async loadAdminComponents() {
+      const styles = ["el-table-column-N5leTd2B.css", "el-select-Di9SzCnt.css"];
+      await Promise.all(styles.map(name => new Promise((resolve, reject) => {
+        const id = "admin-style-" + name;
+        if (document.getElementById(id)) return resolve();
+        const link = document.createElement("link");
+        link.id = id; link.rel = "stylesheet"; link.href = new URL(name, import.meta.url).href;
+        link.onload = resolve; link.onerror = reject; document.head.append(link);
+      })));
+      const [table, select] = await Promise.all([
+        import("./el-table-column-FuWDKbsR.js"), import("./el-select-Dbs4rbt-.js"),
+      ]);
+      return {Table: table.E, Column: table.a, Pagination: table.b, Select: select.E, Option: select.a};
+    },
+  });
+  Object.assign(io, elementUI.Dialog);
+  Object.assign(GM, elementUI.Navigation);
+  window.__ONEFOLIO_UI__ = elementUI;
+  window.__ONEFOLIO_NAVIGATION__(eo);
+  window.dispatchEvent(new Event("onefolio:ui-ready"));
   nL();
   const e = window.location.hash,
-    t = e === "#/business-update" || e === "#/updateApp",
-    n = Tl(vF),
+    t = e === "#/business-update" || e === "#/updateApp" || e.startsWith("#/selection/"),
+    n = Tl(ie({
+      name: "ElementSystemRoot",
+      setup: () => () => Yn(t9, {
+        size: "default", button: {autoInsertSpace: false},
+        locale: elementLocale,
+        message: {max: 4, grouping: true, offset: 76},
+      }, {default: () => Yn(vF)}),
+    })),
     o = f2();
   if ((n.use(o), n.use(eo), n.mount("#app"), t)) {
     (console.log("[Renderer] 检测到更新窗口，跳过用户初始化"),

@@ -1,5 +1,6 @@
 use crate::files::{authorize, local_path, FileAccess};
-use image::{codecs::jpeg::JpegEncoder, DynamicImage, ImageDecoder, ImageReader};
+use image::{DynamicImage, ImageReader};
+use onefolio_image_core::{self as core, EncodedImage};
 use serde_json::{json, Value};
 use std::{
     fs,
@@ -11,34 +12,53 @@ use tauri::{AppHandle, Manager, State};
 use tauri_plugin_dialog::DialogExt;
 
 pub fn decode_image(path: &Path) -> Result<DynamicImage, String> {
-    let mut reader = ImageReader::open(path)
-        .map_err(|e| e.to_string())?
-        .with_guessed_format()
-        .map_err(|e| e.to_string())?;
-    let mut limits = image::Limits::default();
-    limits.max_image_width = Some(18000);
-    limits.max_image_height = Some(18000);
-    limits.max_alloc = Some(512 * 1024 * 1024);
-    reader.limits(limits);
-    let mut decoder = reader
-        .into_decoder()
-        .map_err(|e| format!("无法解码图片：{e}"))?;
-    let orientation = decoder.orientation().map_err(|e| e.to_string())?;
-    let mut image = DynamicImage::from_decoder(decoder).map_err(|e| e.to_string())?;
-    image.apply_orientation(orientation);
-    Ok(image)
+    core::decode(ImageReader::open(path).map_err(|e| e.to_string())?)
 }
 
 fn exif_date(path: &Path) -> String {
     let Ok(file) = fs::File::open(path) else {
         return String::new();
     };
-    let Ok(exif) = exif::Reader::new().read_from_container(&mut BufReader::new(file)) else {
-        return String::new();
-    };
-    exif.get_field(exif::Tag::DateTimeOriginal, exif::In::PRIMARY)
-        .map(|f| f.display_value().to_string())
-        .unwrap_or_default()
+    core::shooting_time(&mut BufReader::new(file))
+}
+
+fn image_metadata(output: &EncodedImage, name: String, shooting_time: String) -> Value {
+    let mut value = json!({"name":name,"width":output.width,"height":output.height,"size":output.bytes.len(),"format":"jpeg","shootingTime":shooting_time});
+    if output.compressed {
+        value["compressed"] = json!(true);
+    }
+    value
+}
+
+fn image_value(output: EncodedImage, name: String, shooting_time: String) -> Value {
+    let mut value = image_metadata(&output, name, shooting_time);
+    value["buffer"] = json!(output.bytes);
+    value
+}
+
+fn binary_response(
+    metadata: Value,
+    mut bytes: Vec<u8>,
+    on_chunk: Option<tauri::ipc::Channel<tauri::ipc::Response>>,
+) -> Result<tauri::ipc::Response, String> {
+    let metadata = serde_json::to_vec(&metadata).map_err(|e| e.to_string())?;
+    let mut payload = Vec::with_capacity(4 + metadata.len() + bytes.len());
+    payload.extend_from_slice(&(metadata.len() as u32).to_le_bytes());
+    payload.extend_from_slice(&metadata);
+    payload.append(&mut bytes);
+    if let Some(channel) = on_chunk {
+        if payload.len() > 512 * 1024 {
+            for chunk in payload.chunks(512 * 1024) {
+                channel
+                    .send(tauri::ipc::Response::new(chunk.to_vec()))
+                    .map_err(|e| e.to_string())?;
+            }
+            return Ok(tauri::ipc::Response::new(
+                json!({"binaryBytes":payload.len()}).to_string(),
+            ));
+        }
+    }
+    Ok(tauri::ipc::Response::new(payload))
 }
 
 pub fn info(path: &Path, include_buffer: bool) -> Result<Value, String> {
@@ -60,19 +80,25 @@ pub async fn image_info(
     access: State<'_, FileAccess>,
     path: String,
     include_buffer: bool,
-) -> Result<Value, String> {
+    on_chunk: tauri::ipc::Channel<tauri::ipc::Response>,
+) -> Result<tauri::ipc::Response, String> {
     let path = authorize(&app, &access, &path)?;
-    tauri::async_runtime::spawn_blocking(move || info(&path, include_buffer))
-        .await
-        .map_err(|e| e.to_string())?
-}
-
-fn jpeg_bytes(image: &DynamicImage, quality: u8) -> Result<Vec<u8>, String> {
-    let mut bytes = Vec::new();
-    JpegEncoder::new_with_quality(&mut bytes, quality)
-        .encode_image(&image.to_rgb8())
-        .map_err(|e| e.to_string())?;
-    Ok(bytes)
+    tauri::async_runtime::spawn_blocking(move || {
+        let metadata = info(&path, false)?;
+        if include_buffer {
+            binary_response(
+                metadata,
+                fs::read(path).map_err(|e| e.to_string())?,
+                Some(on_chunk),
+            )
+        } else {
+            Ok(tauri::ipc::Response::new(
+                serde_json::to_string(&metadata).map_err(|e| e.to_string())?,
+            ))
+        }
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 
 #[tauri::command]
@@ -96,8 +122,8 @@ pub async fn create_thumbnail(
         metadata.modified().ok().hash(&mut hash);
         let output = directory.join(format!("{:x}.jpg", hash.finish()));
         if !output.exists() {
-            let image = decode_image(&path)?.thumbnail(480, 480);
-            fs::write(&output, jpeg_bytes(&image, 75)?).map_err(|e| e.to_string())?;
+            let thumbnail = core::thumbnail(decode_image(&path)?)?;
+            fs::write(&output, thumbnail.bytes).map_err(|e| e.to_string())?;
         }
         Ok(output)
     })
@@ -110,30 +136,14 @@ pub async fn create_thumbnail(
 }
 
 pub fn compress(path: &Path, target_mb: f64) -> Result<Value, String> {
-    if !target_mb.is_finite() || !(0.01..=256.0).contains(&target_mb) {
-        return Err("目标大小需为 0.01–256 MB。".into());
-    }
-    let mut image = decode_image(path)?;
-    let target = (target_mb * 1024.0 * 1024.0) as usize;
-    for _ in 0..8 {
-        for quality in [95, 90, 85, 80, 70, 60, 45] {
-            let bytes = jpeg_bytes(&image, quality)?;
-            if bytes.len() <= target {
-                return Ok(
-                    json!({ "name": path.file_stem().unwrap_or_default().to_string_lossy().to_string() + ".jpg", "size":bytes.len(), "buffer":bytes, "width":image.width(), "height":image.height(), "format":"jpeg", "shootingTime":exif_date(path), "compressed":true }),
-                );
-            }
-        }
-        if image.width() < 128 || image.height() < 128 {
-            break;
-        }
-        image = image.resize(
-            (image.width() * 3 / 4).max(1),
-            (image.height() * 3 / 4).max(1),
-            image::imageops::FilterType::Lanczos3,
-        );
-    }
-    Err("无法压缩至指定大小，请提高目标大小。".into())
+    let output = core::compress(decode_image(path)?, target_mb)?;
+    let name = path
+        .file_stem()
+        .unwrap_or_default()
+        .to_string_lossy()
+        .to_string()
+        + ".jpg";
+    Ok(image_value(output, name, exif_date(path)))
 }
 
 #[tauri::command]
@@ -144,69 +154,64 @@ pub async fn compress_image(
     target_mb: Option<f64>,
     fixed_width: Option<u32>,
     quality: Option<u8>,
-) -> Result<Value, String> {
+    on_chunk: tauri::ipc::Channel<tauri::ipc::Response>,
+) -> Result<tauri::ipc::Response, String> {
     let path = authorize(&app, &access, &path)?;
-    tauri::async_runtime::spawn_blocking(move || match target_mb {
-        Some(target) => compress(&path, target),
-        None => resize_for_upload(&path, fixed_width.unwrap_or(2000), quality.unwrap_or(90)),
+    if crate::smoke_mode() {
+        println!(
+            "Smoke codec received: {}",
+            path.file_name().unwrap_or_default().to_string_lossy()
+        );
+    }
+    tauri::async_runtime::spawn_blocking(move || {
+        let image = decode_image(&path)?;
+        let output = match target_mb {
+            Some(target) => core::compress(image, target)?,
+            None => {
+                core::resize_for_upload(image, fixed_width.unwrap_or(2000), quality.unwrap_or(90))?
+            }
+        };
+        let name = if output.compressed {
+            path.file_stem()
+                .unwrap_or_default()
+                .to_string_lossy()
+                .to_string()
+                + ".jpg"
+        } else {
+            path.file_name()
+                .unwrap_or_default()
+                .to_string_lossy()
+                .into_owned()
+        };
+        if crate::smoke_mode() {
+            println!("Smoke codec encoded: {name} {} bytes", output.bytes.len());
+        }
+        binary_response(
+            image_metadata(&output, name, exif_date(&path)),
+            output.bytes,
+            Some(on_chunk),
+        )
     })
     .await
     .map_err(|e| e.to_string())?
 }
 
-pub fn resize_for_upload(path: &Path, fixed_width: u32, quality: u8) -> Result<Value, String> {
-    if !(128..=18000).contains(&fixed_width) || !(1..=100).contains(&quality) {
-        return Err("图片尺寸或质量不在有效范围内。".into());
-    }
-    let mut image = decode_image(path)?;
-    let shorter_side = image.width().min(image.height());
-    if shorter_side > fixed_width {
-        let ratio = f64::from(fixed_width) / f64::from(shorter_side);
-        image = image.resize(
-            (f64::from(image.width()) * ratio).round() as u32,
-            (f64::from(image.height()) * ratio).round() as u32,
-            image::imageops::FilterType::Lanczos3,
-        );
-    }
-    let bytes = jpeg_bytes(&image, quality)?;
-    if bytes.len() > 30 * 1024 * 1024 {
-        return compress(path, 30.0);
-    }
-    Ok(
-        json!({"name":path.file_name().unwrap_or_default().to_string_lossy(),"width":image.width(),"height":image.height(),"buffer":bytes,"size":bytes.len(),"format":"jpeg","shootingTime":exif_date(path)}),
-    )
-}
-
 #[tauri::command]
 pub async fn compress_buffer(
-    app: AppHandle,
     bytes: Vec<u8>,
     name: String,
     fixed_width: u32,
     quality: u8,
-) -> Result<Value, String> {
-    if bytes.len() > 256 * 1024 * 1024 {
-        return Err("图片超过 256 MB。".into());
-    }
-    let directory = app
-        .path()
-        .app_cache_dir()
-        .map_err(|e| e.to_string())?
-        .join("image-buffers");
-    fs::create_dir_all(&directory).map_err(|e| e.to_string())?;
+    on_chunk: tauri::ipc::Channel<tauri::ipc::Response>,
+) -> Result<tauri::ipc::Response, String> {
     tauri::async_runtime::spawn_blocking(move || {
-        let stamp = std::time::SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .map_err(|e| e.to_string())?
-            .as_nanos();
-        let path = directory.join(format!("{stamp}.tmp"));
-        fs::write(&path, bytes).map_err(|e| e.to_string())?;
-        let mut result = resize_for_upload(&path, fixed_width, quality);
-        if let Ok(value) = &mut result {
-            value["name"] = json!(name);
-        }
-        let _ = fs::remove_file(path);
-        result
+        let output = core::resize_for_upload(core::decode_bytes(&bytes)?, fixed_width, quality)?;
+        let metadata = image_metadata(
+            &output,
+            name,
+            core::shooting_time(&mut std::io::Cursor::new(&bytes)),
+        );
+        binary_response(metadata, output.bytes, Some(on_chunk))
     })
     .await
     .map_err(|e| e.to_string())?
@@ -218,28 +223,9 @@ pub fn render_export(
     quality: u8,
     watermark: Option<&Path>,
 ) -> Result<Vec<u8>, String> {
-    if !(128..=18000).contains(&max_dimension) || !(1..=100).contains(&quality) {
-        return Err("尺寸需为 128–18000 px，JPEG 质量需为 1–100。".into());
-    }
-    let mut image = decode_image(source)?;
-    if image.width() > max_dimension || image.height() > max_dimension {
-        image = image.resize(
-            max_dimension,
-            max_dimension,
-            image::imageops::FilterType::Lanczos3,
-        );
-    }
-    if let Some(path) = watermark {
-        let original = decode_image(path)?;
-        let width = (image.width() / 3).max(1);
-        let height = (image.height() / 3).max(1);
-        let mark = original.thumbnail(width, height);
-        let margin = ((image.width().min(image.height()) as f32 * 0.03) as u32).max(4);
-        let x = image.width().saturating_sub(mark.width() + margin);
-        let y = image.height().saturating_sub(mark.height() + margin);
-        image::imageops::overlay(&mut image, &mark, i64::from(x), i64::from(y));
-    }
-    jpeg_bytes(&image, quality)
+    let image = decode_image(source)?;
+    let watermark = watermark.map(decode_image).transpose()?;
+    Ok(core::render_export(image, max_dimension, quality, watermark.as_ref())?.bytes)
 }
 
 pub fn export_unique(directory: &Path, name: &str, bytes: &[u8]) -> Result<PathBuf, String> {
@@ -339,6 +325,62 @@ pub async fn export_images(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn binary_reply_preserves_utf8_metadata_and_image_bytes() {
+        use tauri::ipc::{InvokeResponseBody, IpcResponse};
+        let metadata = json!({"name":"照片.jpg","width":320,"height":240,"size":4});
+        let response =
+            binary_response(metadata.clone(), vec![0xff, 0xd8, 0xff, 0xd9], None).unwrap();
+        let InvokeResponseBody::Raw(bytes) = response.body().unwrap() else {
+            panic!("图片应通过二进制返回");
+        };
+        let length = u32::from_le_bytes(bytes[..4].try_into().unwrap()) as usize;
+        assert_eq!(
+            serde_json::from_slice::<Value>(&bytes[4..4 + length]).unwrap(),
+            metadata
+        );
+        assert_eq!(&bytes[4 + length..], &[0xff, 0xd8, 0xff, 0xd9]);
+    }
+    #[test]
+    fn large_binary_reply_streams_bounded_chunks_in_order() {
+        use std::sync::{Arc, Mutex};
+        use tauri::ipc::{InvokeResponseBody, IpcResponse};
+        let received = Arc::new(Mutex::new(Vec::new()));
+        let lengths = Arc::new(Mutex::new(Vec::new()));
+        let received_copy = received.clone();
+        let lengths_copy = lengths.clone();
+        let channel = tauri::ipc::Channel::new(move |body| {
+            let InvokeResponseBody::Raw(bytes) = body else {
+                panic!("分块应使用二进制");
+            };
+            lengths_copy.lock().unwrap().push(bytes.len());
+            received_copy.lock().unwrap().extend_from_slice(&bytes);
+            Ok(())
+        });
+        let original = vec![17; 1024 * 1024 + 37];
+        let metadata = json!({"name":"分块.jpg","size":original.len()});
+        let response = binary_response(metadata.clone(), original.clone(), Some(channel)).unwrap();
+        let InvokeResponseBody::Json(manifest) = response.body().unwrap() else {
+            panic!("应返回长度清单");
+        };
+        let received = received.lock().unwrap();
+        assert_eq!(
+            serde_json::from_str::<Value>(&manifest).unwrap()["binaryBytes"],
+            json!(received.len())
+        );
+        assert_eq!(lengths.lock().unwrap().len(), 3);
+        assert!(lengths
+            .lock()
+            .unwrap()
+            .iter()
+            .all(|length| *length <= 512 * 1024));
+        let length = u32::from_le_bytes(received[..4].try_into().unwrap()) as usize;
+        assert_eq!(
+            serde_json::from_slice::<Value>(&received[4..4 + length]).unwrap(),
+            metadata
+        );
+        assert_eq!(&received[4 + length..], original.as_slice());
+    }
     #[test]
     fn export_resizes_watermarks_and_never_overwrites() {
         let dir = tempfile::tempdir().unwrap();

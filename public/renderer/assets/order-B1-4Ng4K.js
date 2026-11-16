@@ -673,7 +673,7 @@ const et = {
                       we,
                       {
                         data: N.value,
-                        border: "",
+                        border: !1,
                         size: "large",
                         "max-height": B.value,
                         "empty-text": "暂无数据",

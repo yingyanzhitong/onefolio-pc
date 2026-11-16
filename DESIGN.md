@@ -1,196 +1,196 @@
 ---
-name: "一帧 · OneFolio"
-description: "沿用图秀原版深色业务界面的本地桌面客户端"
+name: "片刻留光管理后台"
+description: "Vue 3 与 Element Plus 统一的摄影业务后台，支持亮色和暗色"
 colors:
-  primary: "#0067ff"
-  canvas: "#121212"
-  sidebar: "#1b1b1c"
-  panel: "#232323"
-  card: "#202023"
-  control: "#343436"
-  action: "#303030"
-  secondary-button: "#2c2c2c"
-  border: "#323232"
-  button-border: "#494949"
-  text: "#ffffff"
-  text-regular: "#ffffffd9"
-  text-muted: "#999999"
-  placeholder: "#ffffff40"
-  focus: "#76abff"
+  primary: "#2563eb"
+  primary-hover: "#1d4ed8"
+  white: "#ffffff"
+  light-canvas: "#f5f7fa"
+  light-border: "#dcdfe6"
+  light-text: "#303133"
+  light-muted: "#606266"
+  canvas: "#141414"
+  sidebar: "#1d1e1f"
+  panel: "#1d1e1f"
+  control: "#262727"
+  border: "#414243"
+  text: "#e5eaf3"
+  text-muted: "#a3a6ad"
+  focus: "#79bbff"
+  mask-dark: "rgb(0 0 0 / 56%)"
+  mask-light: "rgb(15 23 42 / 35%)"
+  photo-overlay: "rgb(0 0 0 / 65%)"
 typography:
   body:
-    fontFamily: "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
     fontSize: "14px"
     fontWeight: 400
     lineHeight: 1.5
   label:
-    fontFamily: "ui-sans-serif, system-ui, sans-serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\", \"Noto Color Emoji\""
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
     fontSize: "12px"
     fontWeight: 400
-  local-title:
-    fontFamily: "-apple-system, BlinkMacSystemFont, \"PingFang SC\", sans-serif"
-    fontSize: "20px"
+  compact:
+    fontSize: "13px"
+    fontWeight: 400
+  heading:
+    fontSize: "18px"
+    fontWeight: 500
+  title:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif"
+    fontSize: "16px"
     fontWeight: 600
-  local-body:
-    fontFamily: "-apple-system, BlinkMacSystemFont, \"PingFang SC\", sans-serif"
-    fontSize: "14px"
-    lineHeight: 1.6
+    lineHeight: 1.5
 rounded:
   control: "4px"
-  local-control: "6px"
-  navigation: "8px"
-  local-panel: "12px"
+  navigation: "4px"
+  panel: "4px"
+  popover: "4px"
+  small: "4px"
+  round-button: "16px"
+  dialog: "8px"
+  menu: "6px"
+  login: "12px"
 spacing:
   xs: "4px"
   sm: "8px"
   md: "12px"
   lg: "16px"
-  xl: "24px"
-  local-panel: "28px"
+  form-row: "20px"
+  page: "24px"
 components:
   button-primary:
     backgroundColor: "{colors.primary}"
-    textColor: "{colors.text}"
+    textColor: "#ffffff"
     rounded: "{rounded.control}"
     typography: "{typography.body}"
     padding: "8px 15px"
     height: "32px"
   button-secondary:
-    backgroundColor: "{colors.secondary-button}"
+    backgroundColor: "{colors.panel}"
     textColor: "{colors.text}"
     rounded: "{rounded.control}"
     padding: "8px 15px"
     height: "32px"
   input:
-    backgroundColor: "{colors.control}"
+    backgroundColor: "{colors.panel}"
     textColor: "{colors.text}"
     rounded: "{rounded.control}"
     height: "32px"
   navigation-active:
-    backgroundColor: "{colors.action}"
-    textColor: "{colors.text}"
+    backgroundColor: "#18222c"
+    textColor: "#79bbff"
     rounded: "{rounded.navigation}"
     height: "40px"
-  local-panel:
+  dialog:
     backgroundColor: "{colors.panel}"
-    rounded: "{rounded.local-panel}"
-    typography: "{typography.local-body}"
-    padding: "{spacing.local-panel}"
-    width: "min(760px, calc(100vw - 64px))"
+    rounded: "{rounded.panel}"
+    padding: "24px"
 ---
 
-# Design System: 一帧 · OneFolio
+# 片刻留光界面规范
 
-## Overview
+2026-11-14 更新。主界面采用 Vue 3 与 Element Plus，网页端和桌面端共用业务组件。
 
-**Creative North Star: "图秀原版还原"**
+## 组件入口
 
-以用户确认的“尽量还原图秀原版”为视觉依据。当前界面沿用恢复的 Vue 与 Element Plus 资源：固定左侧业务导航、顶部工具栏、深色内容区、紧凑表单与图片卡片。摄影作品和客户操作是画面的主体，界面沿用原版密度，不增加新的品牌视觉。
+- `src/ui/element-system.ts` 复用渲染器现有 Vue 运行时和 Element Plus 组件，提供公共返回按钮、弹窗、确认框、消息提示、导航与配置切换。主页配置按页签语义使用同一组 Element Plus 按钮，支持方向键、Home/End 和循环切换。
+- `src/ui/element-system.css` 管理公共组件尺寸、布局、边框、状态和浮层样式。
+- `src/ui/element-message-box.css` 从现有运行时提取原生 MessageBox 基础样式，随应用启动加载；确认框不依赖先访问主页。
+- `src/ui/page-layout.css` 管理业务页面的分栏、工具栏、表格、表单和上传区域；通过路由语义标记限定影响范围。
+- `src/theme.css` 保存应用色层及图片卡片、日历等业务主题规则。新控件颜色使用语义变量。
+- `ElConfigProvider` 统一默认尺寸和按钮文字配置。公共布局采用 `ElContainer`、`ElAside`、`ElHeader` 和 `ElMain`。
 
-本地工作区是迁移中新增的辅助入口，沿用深色分层与蓝色主操作，使用系统无衬线字。此文档记录当前落地规则，未建立新的风格选择；原版未修改渲染器与 OneFolio 使用固定合成数据进行同引擎截图对照；不声称完成真实原站账号或 WKWebView 跨引擎像素比对。
+## 布局与尺寸
 
-**Key Characteristics:**
-- 原版深色业务界面与固定侧栏。
-- 蓝色标记主要创建、确认及导出操作。
-- 以图片、表格和表单组织信息，保持业务密度。
-- 新增本地工具遵循现有色层，明确显示本地模式。
+桌面侧栏宽 224px，顶部工具栏高 64px，页面外边距及弹窗内边距为 24px，列表面板内边距为 20px。表单行间距为 20px，按钮之间通常相距 12px。
 
-## Colors
+常规按钮、输入框和选择器高 32px。显式小尺寸为 24px，大尺寸为 40px。控件圆角为 4px，弹窗圆角为 8px。导航行高 40px，子导航保持缩进和展开状态。
 
-颜色从恢复的业务样式和本地工具样式提取；frontmatter 为精确值。sidecar 的色阶条为面板展示合成色阶，不是新增的页面用色。Element Plus 自带的浅色默认变量不代表当前业务页面的主视觉。
+作品编辑区保留表单、图片工作区与手机预览的分栏。图片工作区与预览各自滚动，预览内的分类栏、状态栏固定在顶部。
 
-### Primary
+## 颜色与主题
 
-- **图秀操作蓝**（`primary`）：主要用于新建、确认、选中边界与本地导出。
-- **浅蓝焦点**（`focus`）：新增按钮和输入的键盘焦点轮廓。
+| 用途 | 亮色 | 暗色 |
+| --- | --- | --- |
+| 页面背景 | #f5f7fa | #141414 |
+| 侧栏 | #ffffff | #1d1e1f |
+| 面板与输入框 | #ffffff | #1d1e1f |
+| 边界 | #dcdfe6 | #414243 |
+| 正文 | #303133 | #e5eaf3 |
+| 辅助文字 | #606266 | #a3a6ad |
+| 主操作 | #2563eb | #2563eb |
+| 选中背景 | #ecf5ff | #18222c |
+| 选中文字 | #1d4ed8 | #79bbff |
 
-### Neutral
+右上角通过低强调的 `ElButtonGroup` 选择跟随系统、亮色或暗色，外层高 32px，设置保存到本地。选中导航采用浅强调色，创建、保存与确认操作使用蓝底白字。普通按钮、文字按钮和禁用按钮分别使用 Element Plus 对应状态。
 
-- **内容墨黑**（`canvas`）：作品等主内容区域。
-- **侧栏炭黑**（`sidebar`）：常驻左侧导航。
-- **浮层深灰**（`panel`）：顶部栏及本地工作区面板。
-- **卡片深灰**（`card`）：图片容器、上传占位与业务卡片。
-- **控件灰**（`control`）、**操作灰**（`action`）、**次按钮灰**（`secondary-button`）：表单、次操作与导航选中背景。
-- **分隔灰**（`border`）、**按钮边界灰**（`button-border`）：细边框与分隔，不承担装饰性强调。
-- **正文白**（`text`）、**常规白**（`text-regular`）、**说明灰**（`text-muted`）、**占位白**（`placeholder`）：遵循原版文本层级。占位色只用于占位，不用于说明正文。
+输入框只保留外层边界，聚焦时显示主色边界。浮层跟随当前主题，遮罩和阴影用于建立模态层级。照片、小程序页面预览与二维码按其内容显示。
 
-**The Original Identity Rule.** 扩展界面沿用图秀原版颜色、业务字号、导航层级与交互组件，不替换为新的品牌风格。
+## 文字和图标
 
-## Typography
+正文与表单使用 14px 系统字体，辅助说明使用 12px，弹窗标题使用 16px、600 字重。图标常规尺寸为 16px，返回按钮采用 Element Plus 的 ArrowLeft。主导航复用同一运行时内的 Element Plus 图标，统一 16px 尺寸；照片内容及原有业务状态标识保留。
 
-**Body Font:** 原版基础层使用系统无衬线；Element Plus 的既有组件字体栈为 Helvetica Neue、Helvetica、PingFang SC、Hiragino Sans GB、Microsoft YaHei、Arial、sans-serif。保持组件原有继承关系。
+品牌标识采用现有图标，右侧显示“片刻留光”。
 
-**Character:** 使用紧凑、清晰的业务字号。系统字体承担操作界面职责，不引入展示字体。
+## 弹窗与交互
 
-### Hierarchy
+公共业务弹窗采用 `ElDialog`，确认操作采用 `ElMessageBox`，消息提示采用 `ElMessage`。确认框宽 420px，并受视口边距约束。账号菜单宽 160px，采用 6px 圆角、36px 菜单行与 Element Plus 矢量图标，定位在账号卡片下方。上传视频菜单采用 `ElDropdown`，宽 192px，与账号菜单共用背景、阴影、圆角和行间距。菜单使用链接与摄像机图标，在空间不足时向上展开并保持左对齐。登录协议、存储扩容和版本更新共用弹窗入口。表单与操作区域使用统一间距，底部按钮排在内容之后。
 
-- **正文**：使用 `body`，用于导航、筛选项、表单与业务内容。
-- **辅助标签**：使用 `label`，用于说明、状态与次要信息；既有业务资源另含局部小字号，不将其提升为新增正文规范。
-- **本地面板标题**：使用 `local-title`；本地分组标题为中等加粗（15px、600）。
-- **本地面板正文**：使用 `local-body`；缩略图文件名为局部紧凑标签（11px），仅限该组件。
-- 原版另有页面标题与弹窗标题（18–20px），按原组件保留；不建立营销展示字级。
+弹窗保持键盘焦点约束、Esc 关闭和关闭后的焦点恢复。关闭回调继续执行原有业务检查。作品离开页面时保留未保存确认，上传、保存与更新期间的禁用状态由业务状态驱动。
 
-## Layout
+## 登录与响应式
 
-桌面采用固定侧栏与可伸缩主区。侧栏为原版宽度（208px），内侧留白（24px）；顶部栏高度（56px）。一级、二级导航行高（40px），行间留白（8px）；子项通过缩进表达层级。主内容延续原版工具栏、筛选、图片卡片或表格的密度，不设置新的居中营销容器。
+登录页保留品牌介绍和微信扫码区域，在窄窗口中改为纵向布局。登录刷新与协议入口使用 Element Plus 按钮，扫码状态与错误重试持续可见。
 
-间距沿用 frontmatter 的常见步长；局部既有组件的非标准值保持原样。工作区面板居中、内部滚动，最高为视口高度减（96px）；面板分组以（24px）间距和细分隔线组织。图片工具按可用宽度自动排列，列最小宽度（90px）、间隔（12px），图片预览高度（84px），使用 contain 保持完整内容。
+桌面业务页面以 1280px 和 1442px 验证工具栏和弹窗，登录页额外覆盖 320px 至 1920px。尊重 `prefers-reduced-motion`，主题切换时短暂关闭过渡。
 
-当前验收视口为（1442×900）与（1280×800）。窗口宽度小于等于（1399px）时，移除主区原版（1192px）的最小宽度限制，保持主操作可见。此补丁不等于移动端重设计，也不改变侧栏结构。
 
-**The Action Reachability Rule.** 保持侧栏结构；缩窄桌面窗口时优先释放主内容的最小宽度，使顶部主操作可达。
+## 全站页面布局约定
 
-## Elevation & Depth
+- 列表页：24px 页面内边距，筛选项和操作项分组，12px 控件间距，组间 16–24px。工具栏允许换行，主操作保持可见。表格默认横向分隔线，表头为浅填充；分页右对齐。
+- 配置页：资料摘要、配置切换与内容区分组。常规配置内容最大宽度 760px，长内容在内容区内滚动。首页内容模块可以点击，也支持 Enter/空格键。
+- 作品编辑：左侧资料表单 280px，中间图片工作区弹性伸缩，右侧手机预览 280px；1200px 以下依次收至 260px / 弹性 / 270px。保存与排序紧邻图片区。空状态提供明确标题、文件和文件夹按钮、格式和大小说明，不放大缩略图上传占位图。
+- 上传预览：使用公共 ElDialog 的标题与关闭按钮，图片区域和 240px 状态区域分栏；上传方式和执行按钮固定在状态区内。关闭继续取消缩略图任务，RAW 转换与压缩逻辑不受布局影响。
+- 档期设置：保留日历入口与配置分组，星期用 Element Plus 按钮显示可切换状态；子页面头部只保留一个返回按钮并显示路径。
+- 品牌与社交资料：输入使用 ElInput，操作使用 ElButton，布局采用清晰的标签、32px 控件和分组间隔。带金额单位的输入使用原生输入组边框，不能只剩下划线。
+- 弹窗：短表单按内容高度展示，长表单限制内容高度并滚动；操作区右对齐，以浅边界分隔。关闭、取消与保存继续使用原有回调。
+- 网页版本更新页说明桌面更新入口，桌面客户端保留原有更新流程。
 
-主要依靠深色明度层次、细边框与图片内容建立层级。保留原版 Element Plus 弹层的阴影机制；新增本地面板以半透明黑色遮罩（65%）强调模态关系，不给常驻卡片增加悬浮装饰。本地通知采用柔和阴影，精确值记录在 sidecar。
+## 验证方式与范围
 
-**The Tonal Layers Rule.** 常驻界面用深色明度差与细边界区分层级；遮罩和阴影用于浮层及通知。
+`npm run test:page-layout` 使用隔离的本地数据，在 1100、1280 和 1442px 验证主要页面、32px 操作控件、弹窗边界、取消与 Esc、未保存保护、档期星期键盘操作及保存。它禁止访问正式服务。
 
-## Shapes
+全站视觉巡检另覆盖登录、主页五个配置页、作品、套餐、档期及设置/订单、选片及编辑、客户及详情、存储、版本页和管理五个路由，以及上传、账号、资料、设置等二级浮层。亮色和暗色分别检查；照片与小程序内容预览保持业务展示样式。测试中的账号、模板和资源余额为合成样本，不代表正式数据或接口验收。
 
-应用品牌图标独立于业务控件：当前暂定 A「相聚成光」，以冰蓝、暖杏和象牙白的三片光影交叠，在炭黑底座上汇成明亮中心，表达相聚与共同记忆。采用用户提供的选定母版；资产与来源见 `docs/brand/README.md`，业务页面结构保持原版。
+图标尺寸独立于文字字号：常规图标 16px，上传空状态主图标 32px。旧渲染器中的 `text-[20px]` / `text-[18px]` 只作为匹配既有节点的选择器，最终以本规范实际字号为准。
 
-遵循原版矩形控件与轻圆角：常规控件使用 `control`，选中导航使用 `navigation`。新增本地按钮使用 `local-control`，本地面板使用 `local-panel`，不把模态面板圆角推广到全部业务卡片。缩略图保持裁切边界；全图预览采用完整适配，封面可继续沿用原版 cover 方式。
+## 在线选片的原版基线
 
-## Components
+在线选片按用户要求先复刻 1.2.8 暗色版，再适配亮色。该模块的尺寸与颜色以未修改的原包为依据，由 `src/ui/selection-reference.css` 限定到选片编辑器和带 `selection-dialog` 标记的弹窗，优先于上面的公共布局约定。
 
-### Buttons
+选片编辑器顶部高 60px，左侧文件夹宽 210px，右侧项目栏宽 220px；项目栏使用 24px 文本页签。快速分片弹窗宽 1032px，文件名、文件夹和选项三栏分别宽 316px、316px、306px。项目设置宽 668px，内容左右内边距 80px，页签与表单保持原版位置。上传预览保留原版 983×645px 面板和 258px 选项栏，自带关闭入口，外层 ElDialog 提供遮罩和焦点约束。
 
-主操作使用图秀操作蓝、白字及原版控件圆角。常规 Element Plus 按钮高度与内边距见 `button-primary`；部分业务按钮沿用自身宽度和较大高度（40px）。取消操作使用灰色填充与细边界。原版主色被业务样式固定，不额外设计新的蓝色悬浮渐变。
+暗色使用原版的 #121212 页面、#17181a 内容、#282828 选项区域和 #303030 输入背景。亮色保持相同布局，以白色内容、#f5f7fa 文件区域、#f0f2f5 选项区域及 #303133 正文区分层次；小号链接使用 #175dc8。照片内的标签与备注继续保留白字遮罩。原版深色文件路径字色过暗，当前版本保留可读文字，不复制该低对比度问题。
 
-本地工具按钮内边距（7px 12px），默认背景为操作灰，悬浮变为更亮深灰；禁用时降低透明度（0.5）。按钮与输入的键盘焦点采用（2px）浅蓝轮廓、外偏移（3px）。
+`scripts/fidelity/compare-selection-visual.ts` 校验原包完整性，使用相同合成数据拍摄原版暗色、当前暗色和当前亮色。关键弹窗、三栏和表单行测量偏差须不超过 1px；亮色分片表单文字对比度须不低于 4.5:1。原版上传预览的 `thumb://` 图片协议依赖 Electron，浏览器对照只验证该面板的布局；当前预览另外验证真实文件选择与图片加载。
 
-### Cards / Containers
+选片上传的空状态复用作品上传入口，提供 32px 的照片/文件夹按钮，使用主题变量绘制图标、背景和虚线边界。
 
-作品以图片为主，标题和浏览操作置于卡片底部；沿用当前原版卡片比例与边框，不变成统一的大留白面板。图片工具的缩略图网格使用 contain，文件名超出时单行省略。新增工作区面板保留分组标题、分隔线和滚动能力。
+上传任务为公共 `ElDialog + ElTable` 组件，作品和选片共用。弹窗宽 960px、内容内边距 24px，包含标题、右上关闭按钮和底部关闭操作。顶部放置任务分类及数量，主要操作为“全部重试”，导出记录和清除失败为次要操作。文件名、大小、状态和操作独立列；失败原因在文件名下直接显示。表格采用分隔线，文件行最小高 64px，单元格上下内边距 12px，工具栏按钮高 32px、间距 8px。支持单张重试、批量重试、错误 TXT 导出、Esc 关闭；关闭列表继续后台上传。对应样式在 `src/ui/upload-queue.css`，不套用原版暗色弹窗的布局覆盖。
 
-### Inputs / Fields
+底片与精修图片工具栏高 32px，下方间距 16px；排序组取消额外底部外边距，与全选操作垂直居中。缩略图及上传入口为 128×128px，图片间距 16px，分页填充按 144px 列宽计算，保持懒加载数量与网格一致。
 
-原版表单与选择器使用控件灰填充、白色输入文字与低强调占位色。常规高度（32px），圆角遵循 `input`；原版组件拥有自己的尺寸变体。部分表单采用操作灰填充与细边框，hover/focus-within 转操作蓝；不强行覆盖所有页面差异。新增本地数值输入沿用黑色底、细灰边与小圆角。
+每张待上传图片在卡片底部显示进度条及状态，采用照片遮罩的深底白字，保持亮暗色一致的可读性。本地图片处理使用不确定进度，排队显示“等待上传”，传输显示实际百分比，后端确认显示“确认中 99%”。完成后收起遮罩，处理或传输失败进入失败列表，不停留在占位状态。上传自动更新项目状态，不再弹出仅包含“知道了”的状态提示。浏览器必须的目录授权不属于应用弹窗，不通过页面样式或脚本屏蔽。
 
-### Navigation
+## 2026-11-14：操作型后台精修
 
-固定深色左栏，白色业务名称及原版图标。选中项以操作灰圆角背景表达，不额外增加彩色轨道或卡片化菜单。子项通过缩进、折叠展开和行高保持原版层次。本地模式标签保留辅助说明身份；本地工作区通过系统菜单“工作区 → 本地工作区…”和 ⌘⇧L / Ctrl+Shift+L 打开，不在业务页面常驻浮动按钮。
+依据 Element Plus 官方设计、导航、表单文档和开源后台案例，保持现有 Vue 运行时及业务流程。具体来源与取舍见 [本轮设计审查](docs/element-plus-design-review.md)。32px 控件、40px 导航和 20/24px 间距是本项目的标准密度选择，不声称是官方强制尺寸。
 
-### Motion
-
-保留 Element Plus 的短状态过渡：按钮（0.1s），常规过渡（0.3s）及快速过渡（0.2s）；不新增入场编排。减少动态效果偏好生效时，现有补丁将动画与过渡压到近乎即时，并关闭平滑滚动。
-
-## Do's and Don'ts
-
-### Do:
-
-- **Do** 沿用原版 Vue 与 Element Plus 组件的业务密度及蓝色主操作。
-- **Do** 在 1442×900 和 1280×800 桌面视口检查主操作是否可见，并在图片实际加载后采集证据。
-- **Do** 为新增按钮和输入保留键盘焦点轮廓，并遵循减少动态效果偏好。
-- **Do** 用本地工作区入口承载新增文件工具，保留原版业务导航。
-
-### Don't:
-
-- **Don't** 在还原任务中引入新的展示字体、品牌配色或替代效果图。
-- **Don't** 把窄窗口主按钮裁切、未加载图片的截图当作布局或图片规范。
-- **Don't** 用成功态视觉暗示尚未接入的账号、支付或在线发布已经完成。
-
-未规范化的漂移：既有资源中的局部低对比占位色、较小字号及页面间控件差异仅作现状记录，不提升为新增表面的通用规则。本次未重设计这些既有材料。窄窗口裁切与缩略图截图时序已修复。当前配对覆盖和差异阈值以 docs/FIDELITY-ACCEPTANCE.md 及 reports/fidelity/comparison.json 为准，不扩展为未验证的线上业务结论。
-
-依据：`PRODUCT.md`、`docs/UI-DIRECTION.md`、`README.md`；`public/renderer/assets/index-BpL7mE_8.css`、`index-ftzi46Or.css`、`newWorks-DM8T8HD8.css` 及主界面模块；`src/shell.css`。截图证据见 `reports/screenshots/` 中的作品重载、客户、套餐、选片、档期、主页、本地工具与 1280 桌面视口记录。
+- 主色正常态使用 #2563eb，悬停使用 #1d4ed8，白色按钮文字对比度均达到 4.5:1。亮色辅助文字与占位色使用 #6b7280。
+- 筛选区、内容区和分页位于同一列表面板，面板只保留细边界；缩略图工作区独立滚动。客户表格跟随内容高度，取消旧版按窗口计算的固定高度，避免分页和操作被裁切。
+- 主页资料作为摘要呈现。五个配置页签与内容面板等宽连接，选中项使用下划线；上传方式等即时选项继续保留分段按钮。
+- 主导航行高 40px、项间距 4px，子路由保持所属导航选中。保留权限校验，配置页签支持单一 Tab 停靠点和方向键切换。
+- 管理页以 18px 页面标题、16px 分组标题和紧凑的标签／数值行组织数据；不将每项计数包装成大数字卡片。
+- 登录页保留品牌和扫码流程，移除重复大 Logo 与营销句；品牌标题 32px，后台说明 20px，其余使用既有 12/13/14/16/18px 字阶。
+- 在线选片继续保留原版三栏与上传行为；字体和主操作颜色统一到公共规范。本轮不继续把历史原版像素偏差作为新视觉的验收门槛。

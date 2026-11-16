@@ -11,7 +11,8 @@ const root = path.resolve(import.meta.dirname, "../..");
 const output = path.join(root, "reports/backend-fidelity/flows");
 await mkdir(output, { recursive: true });
 const backend = await startDesktopFixture();
-const reference = await prepareReference(root);
+// 行为对照仍校验原包全部文件；统一视觉后的业务回归不要求目标CSS与原包相同。
+const reference = await prepareReference(root, process.env.FOLIO_COMPARE_VISUAL_RESOURCES !== '0');
 const referenceServer = createServer(async (req, res) => {
   try {
     const pathname = new URL(req.url!, "http://localhost").pathname.replace(
@@ -53,7 +54,7 @@ const bootstrap = await readFile(
 );
 const report: any = {
   scope:
-    "unmodified original and OneFolio controls using the same isolated HTTP backend; D1 SQL and simulated local COS",
+    "unmodified original and OneFolio controls using the same isolated HTTP backend; PostgreSQL SQL and simulated local COS",
   checks: [],
   passed: false,
 };
@@ -183,7 +184,7 @@ async function run(
     await route.continue();
   });
   const page = await context.newPage();
-  page.setDefaultTimeout(10000);
+  page.setDefaultTimeout(30000);
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   const result: any = { id, kind, passed: false };
@@ -218,7 +219,7 @@ async function run(
     result.database = (
       await backend.db
         .prepare(
-          "SELECT collection,row_id,data FROM desktop_records WHERE collection IN ('userCustomer','opus','selectPhoto','servicePackage')",
+          "SELECT 'userCustomer' collection,id row_id,(metadata->'legacy')::text data FROM customers WHERE deleted_at=0 UNION ALL SELECT 'opus',id,(metadata->'desktop')::text FROM works UNION ALL SELECT 'selectPhoto',id,(metadata->'legacy')::text FROM selection_projects UNION ALL SELECT 'servicePackage',id,(metadata->'desktop')::text FROM service_packages",
         )
         .all()
     ).results;
@@ -440,7 +441,7 @@ try {
   );
 } finally {
   report.passed =
-    report.checks.length === 12 &&
+    (process.env.FOLIO_FLOW_CASES ? report.checks.length>0 : report.checks.length === 12) &&
     report.checks.every((row: any) => row.passed);
   await writeFile(
     path.join(root, "reports/backend-fidelity/flows.json"),

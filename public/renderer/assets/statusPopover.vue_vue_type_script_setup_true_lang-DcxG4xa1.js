@@ -119,7 +119,7 @@ const Mt =
           d(),
           b(
             pe,
-            { visible: U.visible, "class-name": "w-[400px]", onClose: E },
+            { visible: U.visible, "class-name": "w-[400px] selection-dialog", onClose: E },
             {
               title: n(() => [
                 s("div", Ot, [
@@ -251,7 +251,7 @@ const Mt =
   kl = {
     class: "flex justify-end pl-6 pr-6 pb-4 pt-5 bg-[#17181A] rounded-b-[8px]",
   },
-  Se = "https://image.toshow.cc/config/xcx/default-water-maker.png",
+  Se = window.__ONEFOLIO_SYSTEM_ASSET_URL__("default-watermark.png"),
   bl = se({
     __name: "editSetting",
     props: { visible: { type: Boolean }, openType: {}, tabIndex: {} },
@@ -751,7 +751,7 @@ const Mt =
                   pe,
                   {
                     visible: U.visible,
-                    "class-name": "w-[668px]",
+                    "class-name": "w-[668px] selection-dialog selection-settings-dialog",
                     onClose: we,
                   },
                   {
@@ -911,44 +911,7 @@ const Mt =
                                     },
                                   )),
                               s("div", Qt, [
-                                s("div", Yt, [
-                                  s(
-                                    "span",
-                                    {
-                                      class: te({ current: t(R) === 0 }),
-                                      onClick: e[2] || (e[2] = (r) => ee(0)),
-                                    },
-                                    "选片设置",
-                                    2,
-                                  ),
-                                  s(
-                                    "span",
-                                    {
-                                      class: te({ current: t(R) === 1 }),
-                                      onClick: e[3] || (e[3] = (r) => ee(1)),
-                                    },
-                                    "下载设置",
-                                    2,
-                                  ),
-                                  s(
-                                    "span",
-                                    {
-                                      class: te({ current: t(R) === 3 }),
-                                      onClick: e[4] || (e[4] = (r) => ee(3)),
-                                    },
-                                    "备注标签",
-                                    2,
-                                  ),
-                                  s(
-                                    "span",
-                                    {
-                                      class: te({ current: t(R) === 2 }),
-                                      onClick: e[5] || (e[5] = (r) => ee(2)),
-                                    },
-                                    "版权保护",
-                                    2,
-                                  ),
-                                ]),
+                                 i(window.__ONEFOLIO_UI__.ChoiceBar, {label: "配置分类", modelValue: t(R), options: [{label: "选片设置", value: 0}, {label: "下载设置", value: 1}, {label: "备注标签", value: 3}, {label: "版权保护", value: 2}], onChange: ee}, null, 8, ["modelValue"]),
                                 le(
                                   s(
                                     "div",
@@ -2510,7 +2473,7 @@ const Mt =
             [
               i(
                 pe,
-                { visible: U.visible, "class-name": "w-[668px]", onClose: I },
+                { visible: U.visible, "class-name": "w-[668px] selection-dialog", onClose: I },
                 {
                   title: n(() => [
                     ...(u[1] ||

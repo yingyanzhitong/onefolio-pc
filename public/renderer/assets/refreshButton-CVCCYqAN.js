@@ -50,7 +50,7 @@ const B = h({
           m(),
           _(
             i,
-            { color: e.buttonColor, class: o(e.buttonClass), onClick: l },
+            { class: o(e.buttonClass), onClick: l, disabled: r(s) },
             {
               default: a(() => [
                 n(
@@ -65,7 +65,7 @@ const B = h({
               _: 1,
             },
             8,
-            ["color", "class"],
+            ["class", "disabled"],
           )
         );
       };

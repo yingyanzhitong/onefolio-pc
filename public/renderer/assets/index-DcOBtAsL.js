@@ -1593,10 +1593,7 @@ const Fa = {
             userId: t.userInfo.id,
           });
           s.value = f.map((c) => {
-            if (c.startTime) {
-              const x = c.startTime.split(" ")[1];
-              c.hourAndMinute = x.split(":").slice(0, 2).join(":");
-            }
+            c.hourAndMinute = window.__ONEFOLIO_SCHEDULE__.scheduleTime(c);
             return c;
           });
         };
@@ -1649,7 +1646,7 @@ const Fa = {
                       Q(
                         x,
                         {
-                          placeholder: "搜索档期名称、手机号",
+                          placeholder: "搜索联系人、公司、地点或备注",
                           modelValue: i.value,
                           "onUpdate:modelValue":
                             c[0] || (c[0] = (u) => (i.value = u)),
@@ -1698,8 +1695,8 @@ const Fa = {
                                           null,
                                           Te(
                                             u.phone
-                                              ? u.customerName + " / " + u.phone
-                                              : u.customerName,
+                                              ? window.__ONEFOLIO_SCHEDULE__.scheduleTitle(u) + " / " + u.phone
+                                              : window.__ONEFOLIO_SCHEDULE__.scheduleTitle(u),
                                           ),
                                           1,
                                         ),
@@ -1842,7 +1839,7 @@ const Fa = {
               nameOrPhone: l.value,
               userId: t.userInfo.id,
             });
-            o.value = h;
+            o.value = h.map((row) => ({...row, hourAndMinute: window.__ONEFOLIO_SCHEDULE__.scheduleTime(row)}));
           } catch (h) {
             (console.error("查询待定档期失败:", h),
               Me({
@@ -1893,7 +1890,7 @@ const Fa = {
                       Q(
                         d,
                         {
-                          placeholder: "搜索档期名称、手机号",
+                          placeholder: "搜索联系人、公司、地点或备注",
                           modelValue: l.value,
                           "onUpdate:modelValue":
                             h[0] || (h[0] = (T) => (l.value = T)),
@@ -1944,8 +1941,8 @@ const Fa = {
                                             !ee(a)(
                                               ee(i).CUSTOMER_MANAGE_NOT_C,
                                             ) && T.phone
-                                              ? T.customerName + " / " + T.phone
-                                              : T.customerName,
+                                              ? window.__ONEFOLIO_SCHEDULE__.scheduleTitle(T) + " / " + T.phone
+                                              : window.__ONEFOLIO_SCHEDULE__.scheduleTitle(T),
                                           ),
                                           1,
                                         ),
@@ -20179,25 +20176,11 @@ const wp = (e, r, t = "data.xlsx") => {
                         null,
                         Vt(
                           h.value,
-                          (Ee, Ve) => (
-                            ne(),
-                            ue(
-                              "div",
-                              {
-                                key: Ve,
-                                onClick: (Ge) => v(Ee),
-                                class: vt([
-                                  "flex items-center justify-center cursor-pointer border-[2px] bg-[#303030] text-[#fffc] w-[70px] h-[30px] rounded-[22px] border-[#303030] text-[14px]",
-                                  Ee.checked
-                                    ? "!border-[#00A8FF] !text-[#00A8FF]"
-                                    : "",
-                                ]),
-                              },
-                              Te(Ee.name),
-                              11,
-                              Bp,
-                            )
-                          ),
+                          (Ee, Ve) => Q(window.__ONEFOLIO_UI__.Button, {
+                            key: Ve, type: Ee.checked ? "primary" : undefined, plain: true,
+                            class: "schedule-week-button", "aria-pressed": Ee.checked,
+                            onClick: () => v(Ee),
+                          }, {default: le(() => [Fe(Te(Ee.name), 1)])}, 8, ["type", "aria-pressed"]),
                         ),
                         128,
                       )),
@@ -20627,12 +20610,12 @@ const Qp = { key: 0 },
   dv = { key: 0, class: "mt-[4px]" },
   xv = {
     key: 0,
-    class: "w-[100%] text-[11px] text-white flex justify-between",
+    class: "schedule-calendar-row w-[100%] text-[11px] text-white flex justify-between",
   },
-  pv = { class: "flex items-center w-[70%]" },
-  vv = { class: "w-[100%] truncate" },
-  mv = { key: 0, class: "w-[30%] shrink-0 text-right" },
-  gv = { key: 1, class: "w-[30%] shrink-0 text-right" },
+  pv = { class: "schedule-calendar-customer flex items-center" },
+  vv = { class: "schedule-calendar-title truncate" },
+  mv = { key: 0, class: "schedule-calendar-time text-right" },
+  gv = { key: 1, class: "schedule-calendar-time text-right" },
   _v = {
     class:
       "absolute p-2 bottom-0 text-[10px] left-0 right-0 flex justify-between",
@@ -20655,7 +20638,7 @@ const Qp = { key: 0 },
   Iv = { class: "flex justify-between text-white text-[12px]" },
   Rv = { key: 0 },
   Nv = { key: 1 },
-  Pv = { class: "flex items-center" },
+  Pv = { class: "flex items-center whitespace-nowrap shrink-0 ml-2" },
   Lv = { class: "text-[12px] text-white flex items-center mt-[10px]" },
   Bv = { class: "truncate" },
   Mv = { key: 0, class: "shrink-0" },
@@ -20952,9 +20935,8 @@ const Qp = { key: 0 },
           return (
             J.forEach((xe) => {
               if (!xe.startTime) return;
-              const me = xe.startTime.split(" ")[0],
-                De = xe.startTime.split(" ")[1];
-              ((xe.hourAndMinute = De.split(":").slice(0, 2).join(":")),
+              const me = xe.startTime.split(" ")[0];
+              ((xe.hourAndMinute = window.__ONEFOLIO_SCHEDULE__.scheduleTime(xe)),
                 z[me] || (z[me] = []),
                 z[me].push(xe));
             }),
@@ -21015,6 +20997,11 @@ const Qp = { key: 0 },
             const De = [
                 { header: "创建时间", key: "createTime" },
                 { header: "开始时间", key: "startTime" },
+                { header: "档期状态", key: "scheduleStatusLabel" },
+                { header: "时段", key: "timeSlotLabel" },
+                { header: "公司", key: "company" },
+                { header: "其他联系人", key: "contactsLabel" },
+                { header: "预留天数", key: "reservedDays" },
                 { header: "客户姓名", key: "customerName" },
                 { header: "电话", key: "phone" },
                 { header: "总价", key: "amount" },
@@ -21027,7 +21014,14 @@ const Qp = { key: 0 },
                 { header: "服务地点", key: "servicePlace" },
               ],
               xt = Zl(b.value);
-            (wp(me, De, xt.substring(0, 8) + "档期数据.xlsx"),
+            (wp(me.map((row) => ({
+                ...row,
+                paidAmount: row.isSettle ? row.amount : row.paidAmount,
+                unpaidAmount: row.isSettle ? 0 : row.unpaidAmount,
+                scheduleStatusLabel: window.__ONEFOLIO_SCHEDULE__.scheduleStatus(row).label,
+                timeSlotLabel: window.__ONEFOLIO_SCHEDULE__.scheduleTimeSlots.find((slot) => slot.value === row.timeSlot)?.label || "具体时间",
+                contactsLabel: (row.contacts || []).map((contact) => [contact.role, contact.name, contact.phone].filter(Boolean).join(" ")).join("、"),
+              })), De, xt.substring(0, 8) + "档期数据.xlsx"),
               Me({ message: "导出成功" }));
           } catch (z) {
             (console.error("导出Excel失败:", z),
@@ -21662,7 +21656,7 @@ const Qp = { key: 0 },
                                                                       "span",
                                                                       vv,
                                                                       Te(
-                                                                        Bt.customerName,
+                                                                        window.__ONEFOLIO_SCHEDULE__.scheduleTitle(Bt),
                                                                       ),
                                                                       1,
                                                                     ),
@@ -21673,7 +21667,7 @@ const Qp = { key: 0 },
                                                                         "div",
                                                                         mv,
                                                                         Te(
-                                                                          Bt.hourAndMinute,
+                                                                          window.__ONEFOLIO_SCHEDULE__.scheduleTime(Bt).split(" ")[0],
                                                                         ),
                                                                         1,
                                                                       ))
@@ -21740,7 +21734,7 @@ const Qp = { key: 0 },
                                                           Te(
                                                             L.value[_e.day]
                                                               .length,
-                                                          ) + "单",
+                                                          ) + "条",
                                                           1,
                                                         )),
                                                   ]))
@@ -21768,7 +21762,7 @@ const Qp = { key: 0 },
                                       K(
                                         "div",
                                         kv,
-                                        "今日单量：" + Te(Ae.value.length),
+                                        "当日档期：" + Te(Ae.value.length) + "条",
                                         1,
                                       ),
                                       K(
@@ -21817,8 +21811,7 @@ const Qp = { key: 0 },
                                                             "span",
                                                             Nv,
                                                             Te(
-                                                              (_e.phone,
-                                                              _e.customerName),
+                                                              window.__ONEFOLIO_SCHEDULE__.scheduleTitle(_e),
                                                             ),
                                                             1,
                                                           ))
@@ -21828,10 +21821,10 @@ const Qp = { key: 0 },
                                                             Rv,
                                                             Te(
                                                               _e.phone
-                                                                ? _e.customerName +
+                                                                ? window.__ONEFOLIO_SCHEDULE__.scheduleTitle(_e) +
                                                                     " / " +
                                                                     _e.phone
-                                                                : _e.customerName,
+                                                                : window.__ONEFOLIO_SCHEDULE__.scheduleTitle(_e),
                                                             ),
                                                             1,
                                                           )),
@@ -21854,7 +21847,11 @@ const Qp = { key: 0 },
                                                         ),
                                                       ]),
                                                     ]),
-                                                    K("div", Lv, [
+                                                    K("div", {class: "schedule-card-meta"},
+                                                      [_e.company, _e.servicePlace, _e.typeName].filter(Boolean).join(" · "),
+                                                      1,
+                                                    ),
+                                                    K("div", {...Lv, style: _e.status === "blocked" ? {display: "none"} : null}, [
                                                       K(
                                                         "span",
                                                         Bv,
@@ -21913,7 +21910,7 @@ const Qp = { key: 0 },
                                                             1,
                                                           ))
                                                         : be("", !0),
-                                                    ]),
+                                                    ], 4),
                                                     _e.remark
                                                       ? (ne(),
                                                         ue("div", Vv, [

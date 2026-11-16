@@ -24,7 +24,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self' ipc: http://ipc.localhost; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' http://127.0.0.1:* https://*.myqcloud.com https://image.toshow.cc asset: http://asset.localhost data: blob:; media-src 'self' http://127.0.0.1:* https://*.myqcloud.com asset: http://asset.localhost data: blob:; connect-src 'self' http://127.0.0.1:* http://43.142.59.122 https://api.one-folio.cloud https://*.myqcloud.com ipc: http://ipc.localhost asset: http://asset.localhost; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-src 'self' blob:",
+      "csp": "default-src 'self' ipc: http://ipc.localhost; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' http://127.0.0.1:* https://*.myqcloud.com https://media.one-folio.cloud https://folio.one-folio.cloud/v1/public/system-assets/ https://image.toshow.cc asset: http://asset.localhost data: blob:; media-src 'self' http://127.0.0.1:* https://*.myqcloud.com https://media.one-folio.cloud asset: http://asset.localhost data: blob:; connect-src 'self' http://127.0.0.1:* https://folio.one-folio.cloud https://*.myqcloud.com https://media.one-folio.cloud ipc: http://ipc.localhost asset: http://asset.localhost; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; frame-src 'self' blob:",
       "assetProtocol": {
         "enable": true,
         "scope": [

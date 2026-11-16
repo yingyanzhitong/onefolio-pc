@@ -38,6 +38,11 @@ jobs:
           node --input-type=module -e 'import fs from "node:fs"; const v=JSON.parse(fs.readFileSync("package.json")).version; if(!fs.readFileSync("src-tauri/Cargo.toml","utf8").includes(`version = "${v}"`)) throw Error("Rust版本不一致");'
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
       - run: npm ci
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - name: 安装图片 WASM 构建工具
+        run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
       - run: npm test
       - run: npm run build
       - name: 检查更新发布脚本
@@ -69,6 +74,8 @@ jobs:
           node-version: 24
           cache: npm
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
@@ -76,6 +83,8 @@ jobs:
       - name: 检查运行架构
         run: node -e "if(process.arch!==process.argv[1])throw Error('Runner架构不匹配')" ${{ matrix.arch }}
       - run: npm ci
+      - name: 安装图片 WASM 构建工具
+        run: cargo install wasm-bindgen-cli --version 0.2.130 --locked
       - name: 构建签名安装包
         env:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}

@@ -1,0 +1,285 @@
+/* Selection geometry follows the verified 1.2.8 renderer. Keep these local:
+   shared admin controls and other business pages retain their own layout. */
+#app-shell[data-page='selection-editor'],
+#app-shell .selection-dialog {
+  --selection-canvas: #121212;
+  --selection-sidebar: #1c1c1c;
+  --selection-header: #232323;
+  --selection-surface: #17181a;
+  --selection-well: #0e0e0e;
+  --selection-toolbar: #282828;
+  --selection-input: #303030;
+  --selection-placeholder: #a8abb2;
+  --selection-radio: #121212;
+  --selection-radio-checked: #000;
+  --selection-border: #323232;
+  --selection-text: #fff;
+  --selection-muted: #ccc;
+  --selection-link: #00a8ff;
+  --app-canvas: var(--selection-canvas);
+  --app-panel: var(--selection-sidebar);
+  --app-sidebar: var(--selection-sidebar);
+  --app-subtle: var(--selection-input);
+  --app-text: var(--selection-text);
+  --app-muted: var(--selection-muted);
+  --app-border: var(--selection-border);
+  --app-accent: #2563eb;
+  --app-accent-text: var(--selection-link);
+}
+#app-shell[data-page='selection-editor'] #app .el-header {
+  height: 60px !important;
+  min-height: 60px;
+  padding: 0 20px;
+  background: var(--selection-header) !important;
+  border-bottom: 0;
+}
+#app-shell[data-page='selection-editor'] #app .el-aside {
+  background: var(--selection-sidebar) !important;
+  border-right: 0;
+}
+#app-shell[data-page='selection-editor'] #app .selection-editor-folders {padding: 8px;}
+#app-shell[data-page='selection-editor'] #app .selection-editor-right {
+  width: 220px !important;
+  padding: 0 20px 0 0;
+  overflow-y: auto;
+}
+#app-shell[data-page='selection-editor'] #app .el-main {
+  padding: 20px;
+  background: var(--selection-canvas) !important;
+}
+#app-shell[data-page='selection-editor'] .selection-editor-right .app-choice-bar {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+}
+#app-shell[data-page='selection-editor'] .selection-editor-right .app-choice-bar .el-button {
+  flex: none;
+  min-width: 0;
+  height: 24px;
+  min-height: 24px;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0;
+  color: #808080 !important;
+}
+#app-shell[data-page='selection-editor'] .selection-editor-right .app-choice-bar .el-button.current {color: var(--selection-text) !important;}
+#app-shell[data-page='selection-editor'] .selection-editor-right .el-form-item {margin-bottom: 0;}
+#app-shell[data-page='selection-editor'] .selection-editor-right .el-form-item__label {font-size: 12px; line-height: 20px;}
+#app-shell[data-page='selection-editor'] .selection-editor-right .el-textarea__inner {min-height: 117px; height: 117px; padding: 5px 11px; line-height: 21px;}
+#app-shell .selection-dialog.element-system-dialog {
+  padding: 0 !important;
+  border: 0;
+  border-radius: 8px !important;
+  margin: auto;
+  background: var(--selection-header) !important;
+  box-shadow: none !important;
+  font-size: 16px;
+}
+#app-shell .selection-dialog.element-system-dialog .el-dialog__header {
+  height: 56px;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  background: var(--selection-header) !important;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 24px;
+  border-radius: 8px 8px 0 0;
+}
+#app-shell .selection-dialog.element-system-dialog .el-dialog__header > div {height: 56px !important; padding: 0 !important;}
+#app-shell .selection-dialog.element-system-dialog .el-dialog__header div[class~='pl-6'] {height: 56px !important; padding-left: 24px !important;}
+#app-shell .selection-dialog.element-system-dialog .el-dialog__headerbtn {top: 16px; right: 16px; width: 24px; height: 24px; z-index: 2;}
+#app-shell .selection-dialog.element-system-dialog .el-dialog__body {
+  padding: 0;
+  max-height: calc(100dvh - 104px);
+  overflow: auto;
+  color: var(--selection-text);
+}
+#app-shell .selection-modal-mask.app-modal-mask {background: rgb(0 0 0 / 60%) !important;}
+#app-shell .selection-match-dialog .selection-match-body {
+  height: 590px;
+  background: var(--selection-surface) !important;
+}
+#app-shell .selection-match-dialog.element-system-dialog .el-dialog__body {overflow: visible; max-height: none;}
+#app-shell .selection-match-dialog .selection-match-columns {color: var(--selection-text) !important;}
+#app-shell .selection-match-dialog :is(.selection-match-names, .selection-match-files) {
+  flex: 0 0 316px;
+  width: 316px;
+  background: var(--selection-well) !important;
+  color: var(--selection-text) !important;
+}
+#app-shell .selection-match-dialog .selection-match-options {
+  flex: 0 0 306px;
+  width: 306px;
+  background: var(--selection-toolbar) !important;
+  color: var(--selection-text) !important;
+}
+#app-shell .selection-match-dialog .selection-match-names > div:first-child {background: var(--selection-toolbar) !important; color: var(--selection-text) !important;}
+#app-shell .selection-match-dialog .el-form-item {margin-bottom: 18px !important;}
+#app-shell .selection-match-dialog .el-form-item[class~='!mb-[0px]'] {margin-bottom: 0 !important;}
+#app-shell .selection-match-dialog .el-form-item__label {color: var(--selection-text); line-height: 32px;}
+#app-shell .selection-match-dialog .el-form-item--label-top .el-form-item__label {height: auto; line-height: 22px; margin: 0 0 8px; padding: 0;}
+#app-shell .selection-match-dialog .el-input__wrapper {
+  padding: 1px 11px;
+  background: var(--selection-input) !important;
+  box-shadow: inset 0 0 0 1px var(--selection-input) !important;
+  border: 0 !important;
+}
+#app-shell .selection-match-dialog .el-radio__label {font-weight: 500; color: var(--selection-text) !important;}
+#app-shell .selection-match-dialog .el-radio.is-checked .el-radio__label {color: var(--selection-text) !important;}
+#app-shell .selection-match-dialog .el-radio__inner {background: var(--selection-radio) !important; border-color: #d9d9d9 !important;}
+#app-shell .selection-match-dialog .el-radio__input.is-checked .el-radio__inner {background: var(--selection-radio-checked) !important; border-color: #0067ff !important;}
+#app-shell .selection-match-dialog .el-radio__inner::after,
+#app-shell .selection-match-dialog .el-radio__input.is-checked .el-radio__inner::after {width: 7px; height: 7px; background: #0067ff !important;}
+#app-shell .selection-match-dialog .selection-match-files > div {color: var(--selection-text) !important;}
+#app-shell .selection-match-dialog .selection-match-options .el-form-item:last-child {margin-bottom: 18px !important;}
+
+#app-shell .selection-dialog.element-system-dialog .el-dialog__body > div.p-6 {
+  padding: 24px !important;
+  background: var(--selection-surface) !important;
+}
+#app-shell .selection-dialog.element-system-dialog .el-dialog__body > div[class~='p-20'] {
+  padding: 20px 80px 0 !important;
+  background: var(--selection-surface) !important;
+}
+#app-shell .selection-settings-dialog.element-system-dialog .el-dialog__body > div[class~='h-[500px]'] {height: 500px !important;}
+#app-shell .selection-dialog.element-system-dialog .el-dialog__body > div:last-child[class~='justify-end'] {
+  padding: 20px 24px 16px !important;
+  background: var(--selection-surface) !important;
+  gap: 0;
+  border-top: 0;
+  margin-top: 0;
+}
+#app-shell .selection-dialog.element-system-dialog .el-dialog__body > div:last-child[class~='justify-end'] .el-button {min-width: 0; margin-left: 12px;}
+#app-shell .selection-dialog .el-form-item {margin-bottom: 18px !important;}
+#app-shell .selection-dialog :is(.el-form-item__label, .el-checkbox__label, .el-radio__label) {color: var(--selection-text) !important;}
+#app-shell .selection-dialog :is(.el-input__wrapper, .el-select__wrapper, .el-textarea__inner, .el-input-group__append) {
+  background: var(--selection-input) !important;
+  color: var(--selection-text) !important;
+  border-color: var(--selection-input) !important;
+  box-shadow: inset 0 0 0 1px var(--selection-input) !important;
+}
+#app-shell .selection-dialog :is(.el-input__inner, .el-select__selected-item, .el-input__count, .el-input__count-inner) {color: var(--selection-text) !important; background: transparent !important; box-shadow: none !important;}
+#app-shell .selection-dialog .el-input-group {border: 0; background: var(--selection-input);}
+#app-shell .selection-dialog .el-select__placeholder.is-transparent,
+#app-shell .selection-dialog .el-input__inner::placeholder {color: var(--selection-placeholder) !important;}
+#app-shell .selection-settings-dialog .tabs {margin-top: 40px !important;}
+#app-shell .selection-settings-dialog .tabs .panel {min-height: 0;}
+#app-shell .selection-settings-dialog .tabs .panel .btMargin {padding-bottom: 82px !important; margin-bottom: 0 !important;}
+#app-shell .selection-settings-dialog .tabs .panel textarea {height: 60px; min-height: 60px; max-height: 60px;}
+#app-shell .selection-settings-dialog .el-form .tabs > .app-choice-bar {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-bottom: 30px;
+}
+#app-shell .selection-settings-dialog .tabs .app-choice-bar .el-button {
+  flex: 0 0 70px;
+  width: 70px;
+  min-width: 70px;
+  height: 25px;
+  min-height: 25px;
+  margin: 0;
+  padding: 0;
+  line-height: 25px;
+  font-size: 12px;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 22px;
+  color: var(--selection-text) !important;
+}
+#app-shell .selection-settings-dialog .tabs .app-choice-bar .el-button.current {background: #0067ff33 !important; color: var(--selection-link) !important;}
+
+/* Light uses the verified dark geometry, with semantic surface roles. */
+html[data-theme='light'] #app-shell[data-page='selection-editor'],
+html[data-theme='light'] #app-shell .selection-dialog {
+  --selection-canvas: #f5f7fa;
+  --selection-sidebar: #fff;
+  --selection-header: #fff;
+  --selection-surface: #fff;
+  --selection-well: #f5f7fa;
+  --selection-toolbar: #f0f2f5;
+  --selection-input: #fff;
+  --selection-border: #dcdfe6;
+  --selection-text: #303133;
+  --selection-muted: #606266;
+  --selection-link: #175dc8;
+  --selection-placeholder: #73767a;
+  --selection-radio: #fff;
+  --selection-radio-checked: #fff;
+}
+html[data-theme='light'] #app-shell .selection-modal-mask.app-modal-mask {background: rgb(15 23 42 / 35%) !important;}
+html[data-theme='light'] #app-shell .selection-dialog.element-system-dialog {box-shadow: 0 16px 48px rgb(15 23 42 / 18%) !important;}
+html[data-theme='light'] #app-shell .selection-dialog .el-dialog__header {box-shadow: inset 0 -1px var(--selection-border);}
+html[data-theme='light'] #app-shell .selection-match-dialog .selection-match-columns {opacity: 1;}
+html[data-theme='light'] #app-shell .selection-dialog :is(.el-input__wrapper, .el-select__wrapper, .el-textarea__inner, .el-input-group__append) {
+  box-shadow: inset 0 0 0 1px var(--selection-border) !important;
+}
+html[data-theme='light'] #app-shell .selection-dialog :is(.el-input__wrapper, .el-select__wrapper):focus-within,
+html[data-theme='light'] #app-shell .selection-dialog .el-textarea__inner:focus {box-shadow: inset 0 0 0 1px #0067ff !important;}
+html[data-theme='light'] #app-shell .selection-dialog :is([class~='text-white'], [class~='text-[#FFFFFF]']) {color: var(--selection-text) !important;}
+html[data-theme='light'] #app-shell .selection-dialog :is([class~='text-[#CCCCCC]'], [class~='text-[#808080]'], [class~='text-[#999999]']) {color: var(--selection-muted) !important;}
+html[data-theme='light'] #app-shell .selection-dialog :is([class~='bg-[#17181A]'], [class~='bg-[#17181a]'], [class~='bg-[#121212]']) {background: var(--selection-surface) !important;}
+html[data-theme='light'] #app-shell .selection-dialog :is([class~='bg-[#0E0E0E]'], [class~='bg-[#0e0e0e]'], [class~='bg-[#202023]']) {background: var(--selection-well) !important;}
+html[data-theme='light'] #app-shell .selection-dialog :is([class~='bg-[#282828]'], [class~='bg-[#303030]'], [class~='bg-[#343436]'], [class~='bg-[#232323]']) {background: var(--selection-toolbar) !important;}
+html[data-theme='light'] #app-shell .selection-match-dialog .el-radio__inner {border-color: #909399 !important;}
+html[data-theme='light'] #app-shell .selection-dialog :is(.el-checkbox__label, .el-radio__label) {color: var(--selection-text) !important;}
+html[data-theme='light'] #app-shell .selection-dialog .el-button--primary {color: #fff !important;}
+
+/* The recovered upload component owns its fixed panel and close control. */
+#app-shell .selection-upload-host.element-system-dialog {
+  width: 0 !important;
+  max-width: none;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+#app-shell .selection-upload-host.element-system-dialog .el-dialog__header {display: none;}
+#app-shell .selection-upload-host.element-system-dialog .el-dialog__body {max-height: none; overflow: visible;}
+#app-shell .selection-upload-preview {max-width: calc(100vw - 48px); max-height: calc(100dvh - 48px); overflow: hidden;}
+#app-shell .selection-upload-preview .el-container {min-height: 0; height: 100%;}
+#app-shell .selection-upload-preview .el-main {padding: 20px !important; background: var(--selection-surface) !important;}
+#app-shell .selection-upload-preview .el-scrollbar {height: 100% !important;}
+#app-shell .selection-upload-preview .aside {padding: 20px !important; background: #272727 !important;}
+#app-shell .selection-upload-preview .footer-style .el-button {height: 40px; min-height: 40px;}
+html[data-theme='light'] #app-shell .selection-upload-preview .aside {background: var(--selection-toolbar) !important;}
+html[data-theme='light'] #app-shell .selection-upload-preview :is(.title, .file-stats .item, .tips-item) {color: var(--selection-text) !important;}
+html[data-theme='light'] #app-shell .selection-upload-preview :is(.file-stats .item span:last-child, [class~='text-[#999]']) {color: var(--selection-muted) !important;}
+html[data-theme='light'] #app-shell .selection-upload-preview .close img {filter: brightness(0) opacity(.65);}
+html[data-theme='light'] #app-shell .selection-match-options img,
+html[data-theme='light'] #app-shell .selection-upload-preview .item-icon {filter: brightness(0) opacity(.65);}
+html[data-theme='light'] #app-shell .selection-settings-dialog .tabs .panel :is(.upload-image, .package-card) {background: var(--selection-well); border-color: var(--selection-border);}
+
+/* Upload states use the same 8px spacing scale and controls as work uploads. */
+#app-shell[data-page='selection-editor'] #app .filter-bar {height: 32px; margin-bottom: 16px; gap: 16px;}
+#app-shell[data-page='selection-editor'] #app .filter-bar .filter-row {height: 32px; margin: 0 0 0 auto; gap: 8px;}
+#app-shell[data-page='selection-editor'] #app .filter-bar .el-checkbox {height: 32px;}
+#app-shell[data-page='selection-editor'] #app .filter-bar :is([class~='ml-[20px]'], [class~='ml-[22px]']) {margin-left: 16px;}
+#app-shell[data-page='selection-editor'] #app :is(.work-list-row[data-v-3683b93d], .work-list-row[data-v-d33377cb]) {gap: 16px;}
+#app-shell[data-page='selection-editor'] #app :is(.upload-image[data-v-3683b93d], .upload-image[data-v-d33377cb], .work-card[data-v-3683b93d] .card, .work-card[data-v-d33377cb] .card) {width: 128px; height: 128px;}
+#app-shell[data-page='selection-editor'] #app :is(.work-card[data-v-3683b93d], .work-card[data-v-d33377cb]) {width: 128px; height: 160px;}
+#app-shell[data-page='selection-editor'] #app :is(.work-card[data-v-3683b93d], .work-card[data-v-d33377cb]) > div[class~='h-[30px]'] {position: static; height: 24px; margin-top: 8px;}
+#app-shell[data-page='selection-editor'] #app :is(.work-card[data-v-3683b93d], .work-card[data-v-d33377cb]) > div[class~='h-[30px]'] > div {top: 0; height: 24px; line-height: 24px; max-width: 128px;}
+#app-shell[data-page='selection-editor'] .selection-upload-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+  height: calc(100% - 56px);
+  padding: 24px;
+}
+#app-shell[data-page='selection-editor'] .selection-upload-empty .work-upload-empty {
+  flex: 1;
+  max-width: 560px;
+  min-height: 280px;
+  padding: 32px 24px;
+  border: 1px dashed var(--selection-border);
+  border-radius: 8px;
+  background: var(--selection-canvas);
+}
+#app-shell[data-page='selection-editor'] .selection-upload-empty :is(.work-upload-empty-formats, .work-upload-empty-icon) {color: var(--selection-muted);}

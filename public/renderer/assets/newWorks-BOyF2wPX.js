@@ -98,7 +98,6 @@ import {
   eT as po,
   af as vo,
   X as fo,
-  ae as mo,
   i as go,
   aW as ho,
   aX as yo,
@@ -139,13 +138,7 @@ import { E as zl, a as jl } from "./el-radio-B8vcGEdN.js";
 import { E as Wo, a as Vo } from "./el-select-Dbs4rbt-.js";
 import "./type-edit-CA_FYodf.js";
 import "./index-BcpYX-RA.js";
-const qo =
-    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAKnSURBVHic7ZvhkZswEIV3MymAEijhOghXQa6DXAkugQ6uBJfgdMB1kHQgUoHdwcsP6SZ4DwmBJNZM9M3wA4PE24e0ICETVSqVSqXy38KaFwfwSkTfiOgPM/eaWnYHQI97fgFotXUVB0ALwGCeK4CTtsZiADh5ApecATTaerPh7vo5MvgPDIBOW3syALpAk4/huF0CnxPdB1cAF/HbAJsI5xhwpASJcKIz7vir+P3syr4FTHvRjm0RF9jVE0QvzvtkgDsW6jZveMQEiXCiMxAJLWSAO97ANn1ffU+7BhgC4SZ/xkz/XTJgct4J/halnyARTnRegbEGuHOfAgYPcwYXx911X9Y2S6LWGODObxBOkF3O+BaBv3/2keVXGTAp9wJ/l2hTYlqF565HP6a2GuDKtp4b0G0KZgu4b46Xte6nGDCpYzq2MNj78Qj7vO42lk02wNXTrGl5kq9bCxIRMfN7SvkcMPONiH5uLf8lo5ZDUg3QFqBNNUBbgDbVAG0B2lQDtAVoUw3QFqBNNUBbgDZeA2BnXgyOMh8vcMPt7fpxP+1kCglMng8I1B+lP9QFprMrbTZl+xGlv+YAxWuPYv+mIcKLnG4tdI3e9dXsy2Ni9XsXSclCzKy6oGotsfprDtAWoE3IgLukhEf6HL3ATD4ZfeeGDPgt9g9jABF1Yn/0nbjGgO8bxWjwQ+zLWJaB/SYvabPIK4j7XCfptlZmREXZxwQ5gf1OKNcsDCkVygELkHnQkhPMr1HqSlQ6PFJ3gH+9wCVH5c1MVwDsK2yvaQT+rUybWzFiELFeIOr11gU5kH9YOU62PWgn2xwjET0z85jtioFm9mgMKNkqEV63p4mB/QdKeWDzwgnWbW0zBiQEnjzEhU00rdv2WqQ0EtGNmde/4VUqlcqEvwFnlPKrbFYHAAAAAElFTkSuQmCC",
-  zo =
-    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAFASURBVEiJ7VRRdcMwDDwPQSAYQiAEQhisEMJgLoK8IcgbgkIohIyBy6BjcPuovKfIipf97aP6SSyddGdZNvC0f2MkI8mVD7uSjH/MXZq5JGduLR8hkeLZ5C4esIAGUfEriSm+Si5J3j0wSVL+O9WutUFwVcU7W8clUECtLjn4qajVu2wR3CXWK9+giHWRXvkH0zKSzK3tjsY/2yTVvtlgR9vWFxX/lG+PrZ0B3ABEkkna1YvvbLDR1Nqwn8ocO7FRtaS0cnBwF4lNHkHpaz1ij/iiSC47mOocLSA31OldVAqbd8BRuRh/Z25rNSVqGGYb81TkneS8dzdaZ2NJSoETtodPERDVejKYev4dgh+weQCTwiTtt6KOkKzcmvdUJINx36ywQ9ABeJPlRwihvjhyZgBeAXwBeA8h3A7t4GnavgGVmbLiOVQvbAAAAABJRU5ErkJggg==",
-  jo =
-    "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAADsSURBVEiJ7ZRbEcIwEEXPMgiohEpAQnGAA0ABoICioBKoA3BAJSABCaDg8pPMlADTps0MP9yfPCa5Z5NNFv76tcx3JBVAHm1gVncuklRouKrAK5NUuoCZuvnCtTvgHnGADbBw+7yObg6gmQYbzmZ26+suaQlkrXHbHIBJRLRdsApYAU1ygKQS2AI1sE4NyIE9cA1ykQTg7/8KzM3s7YGMBXjDrJ3slACvHLhIevuoKQA34OAh4UnCfzBIZlZKwiX7lBzwAfIVsJH0iPB9ufNvECTNRhS7bUiVtPIJb5frDJhFRO+jbnos++uHegIMIMjXmPAy4wAAAABJRU5ErkJggg==",
-  Ho = { class: "layout" },
+const Ho = { class: "layout" },
   Zo = { class: "image" },
   Ko = ["src"],
   Qo = { class: "footer" },
@@ -159,6 +152,7 @@ const qo =
         R = h,
         A = U(!0),
         v = U(""),
+        codeError = U(""),
         P = i,
         H = () => {
           R("close");
@@ -173,8 +167,9 @@ const qo =
           }
           R("resetForm");
         };
-      return (
-        pl(async () => {
+      const loadCode = async () => {
+          A.value = !0;
+          codeError.value = "";
           try {
             const N = {
                 bizType: 1,
@@ -183,11 +178,17 @@ const qo =
                 pagePath: "pages/common/detail/index",
               },
               { data: d } = await Ql(N);
-            ((v.value = d), (A.value = !1));
+            if (!d) throw new Error("二维码暂时无法生成，请重试");
+            v.value = d;
           } catch (N) {
-            ((A.value = !1), ne({ message: N.data.msg }));
+            v.value = "";
+            codeError.value = N?.data?.msg || N?.message || "二维码暂时无法生成，请重试";
+          } finally {
+            A.value = !1;
           }
-        }),
+        };
+      return (
+        pl(loadCode),
         (N, d) => {
           const k = nt,
             E = Ht,
@@ -225,12 +226,15 @@ const qo =
                                 ? (C(),
                                   F(
                                     "img",
-                                    { key: 0, src: p(v), alt: "分享码" },
+                                    { key: 0, src: p(v), alt: "分享码", onError: () => {v.value = ""; codeError.value = "二维码加载失败，请重试";} },
                                     null,
                                     8,
                                     Ko,
                                   ))
-                                : Y("", !0),
+                                : (C(), F("div", {key: 1, class: "work-share-placeholder", role: "status"}, [
+                                    n("span", null, p(A) ? "正在生成二维码…" : p(codeError), 1),
+                                    !p(A) ? (C(), _(window.__ONEFOLIO_UI__.Button, {key: 0, class: "work-share-retry", onClick: loadCode}, {default: L(() => ["重新获取二维码"])})) : Y("", !0),
+                                  ])),
                             ])),
                             [[M, p(A)]],
                           ),
@@ -715,9 +719,9 @@ const qo =
     "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAmCAYAAAAycj4zAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAjSSURBVGiB7VtfSBtbGv/mxGTCpNmmNxM3znI1teBeRbckgbYuLXdBVAp3RYIvVcEE6qsJXFrYB1EppVBfjPRpXWp8MAvFjcUKpbXCXhRatuhQuurdPujUi1NtYje70wwzSTOzD5reyVRrJsbubfX3NOf/n9+c7/vOOd/BIA+wLFsqimIlAHyDYRgpyzIJAEQ+dX1B4DEMi0mStIph2CqO40sURa1qrQTLNSPLsoQgCG6EUDNCyGoymdJ6vV7W6/WyTqeTdTqdjBDS2v4XAUmSIJ1OY+l0GpMkCRKJhE4QBCRJ0k8AMG8wGB5QFMXnUldOhCwvL19ACDUTBHHCbDanjUajtK8RHBKkUiksHo8XJRIJEQDunjx58sFeZT5KCMuyZDKZ/BOO419ZLJZ3R0TkhwwxPM+vGQyGIEVRsd3y7koIwzAuWZY7rVar3mw2pw+mq4cL8Xi8KB6PJzEMG3I4HPM75dmRkJcvX57HMOyyzWZLHa2KwkIQBBSNRvWyLP+lrKxsVp3+gRZmGMaFYdhlu92ePCLjZ7AsayhEPUajUbLb7UkMwy4zDONSp2etEJZlSVEUr9nt9qLPjQye5xFBEAXrczgcLhkbG3PMzMw4eJ438DyPAwAQBCHabLa3LpeLbWlpYVpbW1/lU78gCGh9ff0djuPdSp2SRQjDMNeOHz9OWSyWd/sbzqcHTdPHnE7n2/3WEw6HS65fv+5eXFykcslfV1f3or+/f87pdHJa2+I4TvfmzZv/OByO7zNx70XWyspKI0EQv/kcySgUAoFATVtb2x9zJQMAYHp6usLlcl0KBAI1Wtszm81pHMe/Wl5evpCJQwBbmz4AaD7MZHi9XncwGKzdLZ0gCPFj5YPBYK3X63VrbddisbxDCDVvc7BFSDKZbDSZTLher5e1VvglwOv1ukdGRj6YzKqqKnZ0dPTe2tpaKJFIjMiy/Oe1tbVQMBh8WFVVxarzj4yMuPv6+iq0tG00GiWCIE4IguAG2NYhDMNcoyjq158zIfnqEJqmzS6X65IyjiAIcWho6OFeCjsQCNQMDQ25Mgo/U3Z2djaiRacIgoA2Njb+63A4vkcsy5YihL7+nMnYD9rb279VhkmS5GZnZyO5WE8DAwPPI5HIpFKc8TyPX7lyRZPoMhqNEkLIyrJsKRJFsfJzM3ELhXA4XKJW4N3d3Y+1/N2NjY2bnZ2dWbvu6enpCpqmzVr6YjKZ0qIoViJZlktNJtOBHY3QNG32+Xxun8/nDofDJQfVTj4YGxtzKMN1dXUvurq6GHW+wcFBh8fjqfV4PLU7jWFgYOC5WqeMjIyUaenLtoT6pgghVHpQx+aBQKBGabmEQiH37du3//Xo0aMfDqRBjZifn89aHU1NTYw6j8/nc4dCofciaHx8vGZqampueHh4Tpmvvr6eUa62J0+eUADwz1z7otfrZQzDSCTLMqnT6fLWH319fRXV1dXfnTt3rkG5TGmaNu9kRk5PT/9WbYl4PJ7a6urq73w+n2azcT+IRqPHlOGWlpasvzwcDpcoycggFAq51SLp4sWLWTpnfX1dk8jS6XSyLMtkEQAQOp1O0FJY2eHe3t4/ZMINDQ3WaDT6V4CPL9nh4eGanp6eFwBbf+D4+HgNAMDCwgK1nT63W9lCQmkdAQBQFJVUhtUiTYmJiYkSpa4pLi7OKptIJDSdfW0vCmJfsmpqaiprycdiMXPmz1ldXd31D1F29unTp1kyWR3+f6K0tFTzcch+gQCAT6fTOV/lKuF0OjeVYYIgxMxfc/r06c2dSwGcOnXqfVpJSUnW3qGiomLXcoUGSZJZE64WQx0dHS93KkcQhNjZ2cko45aWlrLEX3FxsSYytzngEYZhsXwJ6erqYvx+/2OCIMSysrLNSCQymUnr6el5oR6wotzzzPfNmzfnMhbK2bNnmVu3bn0ScQXw4aSpxazT6eQy48vEkSTJ3bhx4we1eFNLC7PZnJW+F9LpNIZhWAxbWVnxW63WmoO4FaRp2tze3v5txvogSZLr7u5+vJNpWYC2NO/U1RZUVVUVu7CwMKnOx7KsYWhoyHHixInkhQsXNnfap9hstkuxWOz9Cuvt7f17Rk/mAp7n0cbGxj+KAODHVCr1Oy0DyRVOp5NbWFiYZFnWsLGxgedzRH2QqK+vZ5WELC4uUoFAoGZgYOC5Mh9FUcmPTa7X63UryQAAaGpq0nRPkkgkdBiGrSIcx5cSiYROS2GtoCgq+UsjAwCgtbX1VV1dXdZEB4PB2sHBQUeudQQCgRr1wWRHR4fm+xFBEBCO40uIoqhVSZI2BUE4lE5V/f39c+qjdb/f37DXUTrLsgaPx1Or3muRJMn5/f6cRRXAlleKJEk/URS1igFs+V0dO3bMZ7PZUloq+iVhPzeGg4ODDr/f36COJ0mSa2tre37mzJnNysrKtwAAMzMzVpqmrXfu3KlW72PyOekFAIhGo3qe5+85HI7xIgAAo9E4x/N8syAIvzqMB41dXV3M/Pz8nFr0xGIxczAY/H0udRAEIV69elXTwSTA1upIJBIijuMPALYvqCiK4iVJuhuPx4u0VPYlIRQKzY2Ojt7bzVT/GEiS5CKRyKQWqyqD7Tm/m3E1fa83ysvLZ0RRfMNx3IEq+INCIVZ2a2vrq4cPH06qFf1uIAhC9Hq9c8+ePftbY2Oj5g1txptR6WL6xbgBFRo0TZsnJiZK7t+/7+A4zvD69WszwNZmkqKot+fPn2c7OzsZ9QYxV+TkBgSw5SiHEOqy2+3Jw3qLeNBIpVLY+vq6QZKkQbVL6ZEr6SfGXq6kezpbWywWw2F2DyokOI7TbW5upjQ7W2ew/RzBn3GgOxJh+UEQBBSPx4tEUXxjMBhu5PUcQYmVlZVGAGg2mUz4ETG5QxAExHGcjuf5f0uSdLe8vHxmrzKanrQlk8lGAHAhhL42Go2SyWRKI4Tg6Enbz0/aUqkUtr3Z00mStClJ0l2j0ThX0CdtamQefcqyXIoQKj169AkA248+ZVmOAcCP+T76/B9nlTDj44Ma6gAAAABJRU5ErkJggg==",
   cs = {
     class:
-      "h-[540px] w-[250px] rounded-[12px] !bg-[#fff] pt-[14px] overflow-hidden",
+      "program-preview flex flex-col h-[540px] w-[250px] rounded-[12px] !bg-[#fff] pt-[14px] overflow-hidden",
   },
-  us = { class: "pl-[12px] pr-[12px]" },
+  us = { class: "shrink-0 pl-[12px] pr-[12px]" },
   ds = {
     key: 0,
     class: "text-[8px] font-bold flex gap-[18px] pl-[2px] mt-[20px]",
@@ -729,6 +733,7 @@ const qo =
       tabs: { type: Array, default: () => [] },
       title: { type: String, default: "" },
       coverImage: { type: String, default: "" },
+      scrollable: { type: Boolean, default: !0 },
     },
     setup(i) {
       return (h, w) => (
@@ -737,7 +742,7 @@ const qo =
           w[0] ||
             (w[0] = n(
               "img",
-              { src: rs, class: "w-[50px] h-[19px] ml-auto mb-[4px] pr-[6px]" },
+              { src: rs, class: "shrink-0 w-[50px] h-[19px] ml-auto mb-[4px] pr-[6px]" },
               null,
               -1,
             )),
@@ -774,7 +779,13 @@ const qo =
                 ]))
               : Y("", !0),
           ]),
-          Yl(h.$slots, "content"),
+          i.scrollable
+            ? _(
+                ml,
+                { class: "preview-list-scroll flex-1 min-h-0" },
+                { default: L(() => [Yl(h.$slots, "content")]), _: 3 },
+              )
+            : Yl(h.$slots, "content"),
         ])
       );
     },
@@ -3290,7 +3301,7 @@ const Ma = { class: "bg-[#fff]" },
             F("div", null, [
               _(
                 Lt,
-                { class: "!bg-[#EBEBEB]" },
+                { class: "!bg-[#EBEBEB]", scrollable: !1 },
                 {
                   content: L(() => [
                     _(
@@ -3886,7 +3897,7 @@ const Ma = { class: "bg-[#fff]" },
   yn = { class: "flex justify-center" },
   wn = {
     class:
-      "w-[112px] h-[30px] rounded-[6px] bg-[#000] flex items-center mt-[15px] p-[2px]",
+      "work-preview-tabs w-[112px] h-[30px] rounded-[6px] bg-[#000] flex items-center mt-[15px] p-[2px]",
   },
   Cn = Ae({
     __name: "programPreView",
@@ -4135,26 +4146,12 @@ const Ma = { class: "bg-[#fff]" },
               [[Be, p(A) === 1]],
             ),
             n("div", yn, [
-              n("div", wn, [
-                n(
-                  "div",
-                  {
-                    class: Re(["default", p(A) === 1 ? "current" : ""]),
-                    onClick: V[2] || (V[2] = (I) => f(1)),
-                  },
-                  "详情",
-                  2,
-                ),
-                n(
-                  "div",
-                  {
-                    class: Re(["default", p(A) === 0 ? "current" : ""]),
-                    onClick: V[3] || (V[3] = (I) => f(0)),
-                  },
-                  "列表",
-                  2,
-                ),
-              ]),
+              _(window.__ONEFOLIO_UI__.ChoiceBar, {
+                class: "work-preview-tabs", label: "作品预览",
+                modelValue: p(A),
+                options: [{label: "详情", value: 1}, {label: "列表", value: 0}],
+                onChange: f,
+              }, null, 8, ["modelValue"]),
             ]),
             ke(
               _(ua, { visible: p(P), onClose: E, onConfirm: M }, null, 8, [
@@ -4190,7 +4187,7 @@ const Ma = { class: "bg-[#fff]" },
     "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACwAAAAsCAYAAAAehFoBAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAALESURBVFiF7ZfNSxRhGMB/s+lujl/opBC4G7mlXqxNvax0qYWIKAgF96iXNfoHIqpjSNCtS7gQFIK1lzoUBJWHCPIiJgbCLkntB1TKGH7N6m45HZbBZdhVZ3fHHNrfbZ535n1/vDzP874j8Ewd5iChkkJlkwq+kSTCoCBnD9v+lVdeBOzYqGWLThz0M656s4cPnrAeG52Mq/3bj1bAhqTttDWEIbPTj9Ra6wgDiHRbS1hFspawgMVSQsBesd9rnqhBPCZSFVVIfllDMfp90Tus+hlV/Yzu9f0bHZx+d46RB92cL2Q9a6UEFhQ2nMPLfYzsFv+eJN7xmofFiOXDlKJT/qD4mpH8Ltr0Y90NtAO0ijiDPXgBhqeY3OvcQrHXS63ghBDXsuPBHrwBN0N7ktB9uxOmtbUPiyRaqnmpj7eKONvr8ETXicytEjY6r2nCY1HiY1Hi+niwB297HZ65VcKX3vPK6LyGhKcvMOiuyeSgHn0x3p3j8fQSst9Fm5Ec3Q1DwuIhRH1sJY2c692fGyhPe7ne5MAZihGZWMj9nlEMCedqVTtV+tkjTATcDN33cLnrDU8K19ym6IMj4GYoXzcYnmJyJY18poFeXzNSsWvBPpx0oVimU+TqyYVgykkHUP+cWwChGJGAG/wurpSi+Ey/Xk4sIH/6xUfIXC2Lnc+wsLZzGtpJp49nU6qCg//htrYbvmakrkYkyY54c5aZUs9vWFgTOlmD1FK93aoWrnKnyYFTe44lCecSrq8sLo8NCS/3MVJXmbufNjlwLm4ST26hyBvIU0tEAO6dwtNopwpgKUXy4lF8AKspkqYLz68Rlg4jRddJrP1Gmf1FQk6hvEiQyPdDebwaacDFQHZsJY18+3NhLc6QcCHVHpxnZjmNoqXC13Xktz+IF/LHDCW4wO83lmtrZWGzKQubTVnYbMrCZlMWNpu/sgvX/QqHVvwAAAAASUVORK5CYII=",
   Un = {
     class:
-      "fixed left-1/2 top-1/2 z-[999999] flex h-[645px] w-[983px] translate-x-[-50%] translate-y-[-50%] flex-col rounded-[8px] br-2 bg-[#121212]",
+      "work-upload-preview",
   },
   bn = { key: 0, class: "over-limit-tip" },
   _n = ["innerHTML"],
@@ -4201,7 +4198,6 @@ const Ma = { class: "bg-[#fff]" },
   Dn = { class: "image-stacked" },
   Rn = { class: "file-stats" },
   Nn = { class: "item" },
-  Fn = { class: "tips-item" },
   Tn = { class: "footer-style" },
   Bn = Ae({
     __name: "uploadPreview",
@@ -4216,7 +4212,7 @@ const Ma = { class: "bg-[#fff]" },
         D = U([]),
         R = h,
         A = U(""),
-        v = U(`${Vl}px`),
+        uploadMode = U("compressed"),
         P = Je();
       gl().then((y) => (A.value = y));
       const H = (y) => {
@@ -4310,23 +4306,21 @@ const Ma = { class: "bg-[#fff]" },
                 },
               );
             }),
-            R("fileUpload", f),
+            R("fileUpload", f.map((file) => ({
+                ...file,
+                compress: uploadMode.value === "compressed",
+              }))),
             window.ipcRenderer.send("cancel-all-thumbnails"));
-        },
-        M = () => {
-          (R("close"), window.ipcRenderer.send("cancel-all-thumbnails"));
         };
       return (
         pl(async () => {
-          const y = await window.ipcRenderer.invoke("platform"),
-            f = w.works.filter((S) => S.type !== "uploader").length;
+          const f = w.works.filter((S) => S.type !== "uploader").length;
           D.value = w.previewList.map((S, q) => {
-            const Q =
-              y === "darwin"
-                ? S.path.split("/").pop() || ""
-                : S.path.split("\\").pop() || "";
+            const Q = S.name || S.path.split(/[\\/]/).pop() || "";
             return {
-              fileUrl: window.__YINGJI_FILE_URL__(S.path),
+              fileUrl: window.__ONEFOLIO_RAW__.isRawFile(Q) ? "" : window.__YINGJI_FILE_URL__(S.path),
+              raw: window.__ONEFOLIO_RAW__.isRawFile(Q),
+              previewError: "",
               imageUrl: "",
               name: Q,
               uniqueKey: Me(q + "_" + Q),
@@ -4341,6 +4335,12 @@ const Ma = { class: "bg-[#fff]" },
               file: S.path,
             };
           });
+          for (const file of D.value.filter(file => file.raw)) {
+            if (file.size > 100 * 1024 * 1024) {file.previewError = "RAW 文件不能超过 100 MB"; continue;}
+            window.ipcRenderer.invoke("generate-thumbnail", file.file)
+              .then(url => {file.fileUrl = url;})
+              .catch(() => {file.previewError = "RAW 预览失败，上传时将重试解码";});
+          }
         }),
         Zt(() => {
           Qe(() => {
@@ -4355,8 +4355,6 @@ const Ma = { class: "bg-[#fff]" },
             q = Ht,
             Q = Ol,
             g = hl,
-            z = vl,
-            x = fl,
             b = nt,
             V = Wl;
           return (
@@ -4413,15 +4411,19 @@ const Ma = { class: "bg-[#fff]" },
                                           F(
                                             "div",
                                             {
-                                              class: "card",
+                                              class: I.raw ? "card raw-preview-card" : "card",
+                                              title: I.raw ? I.name : "",
                                               key: I.uniqueKey,
                                               "data-path": I.file,
                                             },
                                             [
+                                              I.raw && n("span", {class: "raw-format-badge"}, "RAW"),
+                                              I.raw && n("span", {class: "raw-file-name"}, I.name),
+                                              I.raw && n("span", {class: "raw-preview-state", style: {display: I.fileUrl ? "none" : "flex"}}, I.previewError || "正在生成预览…", 5),
                                               n(
                                                 "img",
                                                 {
-                                                  src: I.fileUrl,
+                                                  src: I.fileUrl || "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'/%3E",
                                                   class:
                                                     "object-cover h-[100%] w-[100%]",
                                                   loading: "lazy",
@@ -4473,17 +4475,6 @@ const Ma = { class: "bg-[#fff]" },
                     { class: "aside" },
                     {
                       default: L(() => [
-                        n("div", { class: "close", onClick: M }, [
-                          ...(f[2] ||
-                            (f[2] = [
-                              n(
-                                "img",
-                                { src: Oo, class: "h-3 w-3", alt: "" },
-                                null,
-                                -1,
-                              ),
-                            ])),
-                        ]),
                         n("div", Dn, [
                           D.value.length > 0
                             ? (C(),
@@ -4527,45 +4518,24 @@ const Ma = { class: "bg-[#fff]" },
                             null,
                             -1,
                           )),
-                        n("div", Fn, [
-                          f[6] || (f[6] = re("照片尺寸 ", -1)),
-                          _(
-                            z,
-                            {
-                              content: `照片上传后短边将压缩至${v.value}`,
-                              placement: "top",
-                            },
-                            {
-                              default: L(() => [
-                                ...(f[5] ||
-                                  (f[5] = [
-                                    n(
-                                      "img",
-                                      { class: "item-icon", src: Ul },
-                                      null,
-                                      -1,
-                                    ),
-                                  ])),
-                              ]),
-                              _: 1,
-                            },
-                            8,
-                            ["content"],
+                        n("div", { class: "upload-compression-choice" }, [
+                          n("div", { class: "upload-compression-label" }, "上传方式"),
+                          _(window.__ONEFOLIO_UI__.ChoiceBar, {
+                            modelValue: uploadMode.value,
+                            "onUpdate:modelValue": (mode) => (uploadMode.value = mode),
+                            label: "图片上传方式",
+                            options: [
+                              { label: "压缩上传", value: "compressed" },
+                              { label: "原图上传", value: "original" },
+                            ],
+                          }, null, 8, ["modelValue"]),
+                          n("p", { class: "upload-compression-hint" },
+                            uploadMode.value === "compressed"
+                              ? `短边最多 ${Vl} px，JPEG 质量 90%；RAW 先转 PNG 再压缩`
+                              : "JPG、PNG、WebP 保留原文件；RAW 转为全尺寸 PNG 上传，单张不超过 100 MB",
+                            1,
                           ),
                         ]),
-                        _(
-                          x,
-                          {
-                            modelValue: v.value,
-                            "onUpdate:modelValue":
-                              f[0] || (f[0] = (I) => (v.value = I)),
-                            class: "reset-el-style",
-                            readonly: "",
-                          },
-                          null,
-                          8,
-                          ["modelValue"],
-                        ),
                         n("div", Tn, [
                           _(
                             b,
@@ -4771,7 +4741,7 @@ const Ma = { class: "bg-[#fff]" },
   }),
   Dl = Ie(Hn, [["__scopeId", "data-v-b94e7ff6"]]),
   Zn = { class: "filter-bar" },
-  Kn = { class: "filter-row" },
+  Kn = { class: "filter-row work-upload-toolbar" },
   Qn = { key: 0, class: "upload-image" },
   Jn = { key: 0, class: "placeholder" },
   Xn = ["src", "onLoad"],
@@ -4790,8 +4760,13 @@ const Ma = { class: "bg-[#fff]" },
   ui = 50 * 60 * 1e3,
   di = Ae({
     __name: "main",
-    props: { compress: {}, autoSetCover: { type: Boolean } },
-    emits: ["updateCoverUrl"],
+    props: {
+      compress: {},
+      autoSetCover: { type: Boolean },
+      saving: { type: Boolean },
+      saveDisabled: { type: Boolean },
+    },
+    emits: ["updateCoverUrl", "save"],
     setup(i, { expose: h, emit: w }) {
       const D = i;
       it();
@@ -4856,6 +4831,13 @@ const Ma = { class: "bg-[#fff]" },
           co(e);
         },
         ge = new bo({
+          onProgress: (e) => {
+            for (const files of [I.value, V.value, x.value, y.value]) {
+              for (const file of files) {
+                if (ue(file, e.originFile)) file.progress = e.progress;
+              }
+            }
+          },
           onSuccess: (e) => {
             (J.value++,
               e.originFile.timestamp || (e.originFile.timestamp = Date.now()));
@@ -5260,7 +5242,7 @@ const Ma = { class: "bg-[#fff]" },
         Ge = async () => {
           try {
             (await Vt(), await Ee());
-            const e = await window.ipcRenderer.invoke("open-folder-dialog");
+            const e = await window.ipcRenderer.invoke("open-work-folder-dialog");
             if (e.length === 0) return;
             ((b.value = e), (E.uploadPreview = !0));
           } catch (e) {
@@ -5273,7 +5255,7 @@ const Ma = { class: "bg-[#fff]" },
               ));
           }
         },
-        Rt = (e) => e > 31457280,
+        Rt = (e) => e > 100 * 1024 * 1024,
         wt = [
           ".jpg",
           ".jpeg",
@@ -5284,7 +5266,7 @@ const Ma = { class: "bg-[#fff]" },
           ".tif",
           ".tiff",
           ".svg",
-          ".raw",
+          ...window.__ONEFOLIO_RAW__.accept.split(","),
         ],
         Ct = (e) => {
           if (
@@ -5312,7 +5294,7 @@ const Ma = { class: "bg-[#fff]" },
         ze = async () => {
           try {
             (await Vt(), await Ee());
-            const e = await window.ipcRenderer.invoke("open-file-dialog");
+            const e = await window.ipcRenderer.invoke("open-work-file-dialog");
             if (e.length === 0) return;
             ((b.value = e), (E.uploadPreview = !0));
           } catch (e) {
@@ -5495,21 +5477,26 @@ const Ma = { class: "bg-[#fff]" },
           var l, o, c;
           try {
             if (e.isCanceled) return;
+            e.processingStage = window.__ONEFOLIO_RAW__.isRawFile(e.name) ? "正在转换 RAW" : "";
             const a = await xt(e),
               u = Rt(a.size);
+            e.processingStage = "";
+            if (e.isCanceled) return;
             ((e.isBig = u),
               (e.size = a.size),
               (e.width = a.width),
               (e.height = a.height),
               (e.aspectRatio = a.width && a.height ? a.width / a.height : 1));
-            const s = Me(e.name);
+            const s = Me(a.name || e.name);
             if (u) {
               (J.value++, (e.isLoading = !1), (e.error = !0), (e.isCover = 0));
               const T = x.value.find((j) => !j.error && !j.type);
               (T && (T.isCover = 1),
                 me(
                   e.name || "",
-                  "文件超过大小限制",
+                  window.__ONEFOLIO_RAW__.isRawFile(e.name) && e.compress === false
+                    ? "RAW 转换后的 PNG 超过 100 MB，请选择压缩上传。"
+                    : "单张图片不能超过 100 MB",
                   String(e.size || ""),
                   "大小校验",
                 ));
@@ -5521,11 +5508,13 @@ const Ma = { class: "bg-[#fff]" },
                   size: ro(a.size),
                   isBig: u,
                   file: a,
+                  purpose: "work-image",
                   Key: `/${O.userInfo.id}/${Ke.opusPic}/${s}`,
                 },
                 e,
               );
           } catch (a) {
+            e.processingStage = "";
             return (
               ((l = a == null ? void 0 : a.message) == null
                 ? void 0
@@ -5551,8 +5540,28 @@ const Ma = { class: "bg-[#fff]" },
             );
           }
         },
-        xt = async (e) =>
-          await window.ipcRenderer.invoke("compress-image", e.file, Vl, 90),
+        xt = async (e) => {
+          const raw = window.__ONEFOLIO_RAW__.isRawFile(e.name);
+          if (raw && e.size > 100 * 1024 * 1024) throw new Error("RAW 文件不能超过 100 MB。");
+          if (e.compress !== false) {
+            const image = await window.ipcRenderer.invoke("compress-image", e.file, Vl, 90);
+            return {
+              ...image,
+              name: e.name.replace(/\.[^.]+$/, "") + ".jpg",
+              type: "image/jpeg",
+            };
+          }
+          const extension = raw ? "png" : e.name.split(".").pop().toLowerCase();
+          const type = {
+            jpg: "image/jpeg",
+            jpeg: "image/jpeg",
+            png: "image/png",
+            webp: "image/webp",
+          }[extension];
+          if (!type) throw new Error("原图上传支持 JPG、PNG、WebP，请切换压缩上传。");
+          const image = await window.ipcRenderer.invoke("get-image-info", e.file);
+          return { ...image, name: raw ? e.name.replace(/\.[^.]+$/, "") + ".png" : e.name, type };
+        },
         Ut = async (e) => {
           const t = x.value.filter((u) => !u.type),
             l = Array.isArray(t) && e.newIndex != null ? t[e.newIndex] : null;
@@ -5732,6 +5741,7 @@ const Ma = { class: "bg-[#fff]" },
         },
         Bt = () => {
           E.uploadPreview = !1;
+          window.ipcRenderer.send("cancel-all-thumbnails");
         },
         pt = () => {
           E.sortDialog = !0;
@@ -5819,6 +5829,19 @@ const Ma = { class: "bg-[#fff]" },
                   n("div", Kn, [
                     _(
                       l,
+                      {
+                        type: "primary",
+                        class: "w-[100px] work-save-button",
+                        loading: D.saving,
+                        disabled: D.saveDisabled,
+                        onClick: () => k("save"),
+                      },
+                      { default: L(() => ["保存"]) },
+                      8,
+                      ["loading", "disabled"],
+                    ),
+                    _(
+                      l,
                       { class: "sort-btn", disabled: p(Q), onClick: pt },
                       {
                         default: L(() => [
@@ -5860,7 +5883,7 @@ const Ma = { class: "bg-[#fff]" },
                       {
                         key: 0,
                         class:
-                          "absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 select-none z-10 cursor-pointer",
+                          "work-upload-empty-position",
                         onDragover: t[0] || (t[0] = mt(() => {}, ["prevent"])),
                         onDragenter: t[1] || (t[1] = mt(() => {}, ["prevent"])),
                         onDrop: mt(It, ["prevent"]),
@@ -5916,27 +5939,7 @@ const Ma = { class: "bg-[#fff]" },
                               }),
                             ]),
                             default: L(() => [
-                              t[10] ||
-                                (t[10] = n(
-                                  "span",
-                                  { class: "el-dropdown-link" },
-                                  [
-                                    n("img", {
-                                      class: "w-[228px] h-[228px]",
-                                      src: _o,
-                                      draggable: "false",
-                                    }),
-                                    n(
-                                      "div",
-                                      {
-                                        class:
-                                          "text-[#ccc] text-[14px] text-center mt-[18px] select-none",
-                                      },
-                                      "点击或拖拽图片/文件夹到此处上传",
-                                    ),
-                                  ],
-                                  -1,
-                                )),
+                              _(window.__ONEFOLIO_UI__.WorkUploadEmpty, {onImages: ze, onFolder: Ge}),
                             ]),
                             _: 1,
                           },
@@ -6034,7 +6037,7 @@ const Ma = { class: "bg-[#fff]" },
                                 webkitdirectory: "",
                                 directory: "",
                                 style: { display: "none" },
-                                accept: "image/*",
+                                accept: window.__ONEFOLIO_RAW__.accept,
                                 ref_key: "fileInput",
                                 ref: P,
                               },
@@ -6046,7 +6049,7 @@ const Ma = { class: "bg-[#fff]" },
                               {
                                 type: "file",
                                 style: { display: "none" },
-                                accept: "image/*",
+                                accept: window.__ONEFOLIO_RAW__.accept,
                                 ref_key: "imageInput",
                                 ref: H,
                                 multiple: "",
@@ -6110,6 +6113,12 @@ const Ma = { class: "bg-[#fff]" },
                                                 _: 1,
                                               },
                                             ),
+                                          ]))
+                                        : Y("", !0),
+                                      m.progress !== undefined && m.progress !== 100
+                                        ? (C(), F("div", {class: "image-upload-progress", "data-filename": m.name}, [
+                                            n("progress", {max: 100, value: typeof m.progress === "number" ? m.progress : 0, "aria-label": `${m.name || "图片"}上传进度`}, null, 8, ["value", "aria-label"]),
+                                            n("span", null, typeof m.progress !== "number" ? "上传失败" : m.processingStage ? m.processingStage : m.progress === 0 ? "等待上传" : m.progress >= 99 ? "正在确认 99%" : `上传中 ${m.progress}%`, 1),
                                           ]))
                                         : Y("", !0),
                                       m.progress === "上传失败"
@@ -6338,7 +6347,7 @@ const Ma = { class: "bg-[#fff]" },
                 ke(
                   _(
                     ht,
-                    { visible: p(E).fileuploadDialog, hideClose: !0 },
+                    { visible: p(E).fileuploadDialog, title: "上传任务", "class-name": "w-[960px] upload-task-dialog", onClose: Tt },
                     {
                       default: L(() => [
                         _(
@@ -6371,8 +6380,9 @@ const Ma = { class: "bg-[#fff]" },
                   ? (C(),
                     pe(
                       ht,
-                      { key: 1, visible: p(E).uploadPreview, hideClose: !0 },
+                      { key: 1, visible: p(E).uploadPreview, "class-name": "w-[960px] work-upload-preview-dialog", onClose: Bt },
                       {
+                        title: L(() => ["上传作品图片"]),
                         default: L(() => [
                           _(
                             Mn,
@@ -6434,9 +6444,7 @@ async function fi(i) {
     ne({ message: "网络异常，请重试！" });
   }
 }
-const mi = { class: "upload-menu-wrapper" },
-  gi = { class: "custom-upload-menu" },
-  hi = { class: "upladList" },
+const hi = { class: "upladList" },
   yi = { class: "top" },
   wi = ["onClick"],
   Ci = ["onClick", "src"],
@@ -6545,13 +6553,7 @@ const mi = { class: "upload-menu-wrapper" },
         me = U(null),
         fe = U(null),
         ge = U({ form: {}, imgList: [], videoList: [] }),
-        we = U(!1),
-        _e = U(null),
-        Pe = () => {
-          we.value = !we.value;
-        },
         Ne = async () => {
-          we.value = !1;
           const r = v.vipInfo;
           if (r === le.UNOPEN || r === le.DATELINE) {
             await St(
@@ -6563,22 +6565,9 @@ const mi = { class: "upload-menu-wrapper" },
           }
           tt();
         },
-        Se = () => {
-          ((we.value = !1), It());
-        },
-        ue = (r) => {
-          _e.value && !_e.value.contains(r.target) && (we.value = !1);
-        };
-      (ie(we, (r) => {
-        r
-          ? document.addEventListener("click", ue)
-          : document.removeEventListener("click", ue);
-      }),
-        ql(() => {
-          (document.removeEventListener("click", ue),
-            N.value &&
-              N.value.startsWith("blob:") &&
-              URL.revokeObjectURL(N.value));
+        Se = () => It();
+      (ql(() => {
+          N.value && N.value.startsWith("blob:") && URL.revokeObjectURL(N.value);
         }),
         ie(
           () => f.value.isShowCreateTime,
@@ -7052,7 +7041,7 @@ const mi = { class: "upload-menu-wrapper" },
         },
         Le = () => {
           var r;
-          (wo.go(-1),
+          (window.__ONEFOLIO_BACK__(),
             (r = g.value) == null || r.delImageToCos(),
             b.value.forEach((e) => {
               e.id || Wt(e.url);
@@ -7727,7 +7716,6 @@ const mi = { class: "upload-menu-wrapper" },
         }),
         (r, e) => {
           const t = hl,
-            l = nt,
             o = uo,
             c = fl,
             a = fo,
@@ -7746,24 +7734,16 @@ const mi = { class: "upload-menu-wrapper" },
               [
                 _(
                   $,
-                  { class: "flex h-screen w-screen" },
+                  { class: "work-editor-root flex h-screen w-screen" },
                   {
                     default: L(() => [
                       _(
                         o,
-                        { class: "header" },
+                        { class: "header work-editor-header" },
                         {
                           default: L(() => [
-                            n("div", { class: "goBack", onClick: dt }, [
-                              _(
-                                t,
-                                { class: "home-icon", src: p(po), fit: "fill" },
-                                null,
-                                8,
-                                ["src"],
-                              ),
-                              e[8] || (e[8] = re("返回 ", -1)),
-                            ]),
+                            _(window.__ONEFOLIO_UI__.BackButton, {onClick: dt}),
+                            n("h1", {class: "ui-editor-title"}, "作品编辑"),
                             e[10] ||
                               (e[10] = n(
                                 "div",
@@ -7771,24 +7751,6 @@ const mi = { class: "upload-menu-wrapper" },
                                 null,
                                 -1,
                               )),
-                            _(
-                              l,
-                              {
-                                type: "primary",
-                                class: "w-[100px] h-[32px]",
-                                loading: p(B),
-                                disabled: p(O),
-                                onClick: e[0] || (e[0] = (Z) => bt(p(H))),
-                              },
-                              {
-                                default: L(() => [
-                                  ...(e[9] || (e[9] = [re("保存", -1)])),
-                                ]),
-                                _: 1,
-                              },
-                              8,
-                              ["loading", "disabled"],
-                            ),
                           ]),
                           _: 1,
                         },
@@ -7799,7 +7761,7 @@ const mi = { class: "upload-menu-wrapper" },
                             default: L(() => [
                               _(
                                 te,
-                                { class: "w-[278px] bg-[#1B1B1C] p-[24px]" },
+                                { class: "work-editor-settings w-[278px] bg-[#1B1B1C] p-[24px]" },
                                 {
                                   default: L(() => [
                                     _(
@@ -8018,142 +7980,13 @@ const mi = { class: "upload-menu-wrapper" },
                                           ),
                                           n(
                                             "div",
-                                            {
-                                              class: "upload",
-                                              ref_key: "uploadMenuRef",
-                                              ref: _e,
-                                            },
+                                            {class: "upload"},
                                             [
-                                              n("div", mi, [
-                                                _(
-                                                  l,
-                                                  {
-                                                    class: Re([
-                                                      "w-full upload-btn",
-                                                      {
-                                                        "upload-btn-disabled":
-                                                          p(b).length >= 1,
-                                                      },
-                                                    ]),
-                                                    onClick: Pe,
-                                                    disabled: p(b).length >= 1,
-                                                  },
-                                                  {
-                                                    default: L(() => [
-                                                      ...(e[11] ||
-                                                        (e[11] = [
-                                                          n(
-                                                            "img",
-                                                            {
-                                                              class:
-                                                                "w-[16px] mr-[5px]",
-                                                              src: qo,
-                                                            },
-                                                            null,
-                                                            -1,
-                                                          ),
-                                                          re(" 上传视频 ", -1),
-                                                        ])),
-                                                    ]),
-                                                    _: 1,
-                                                  },
-                                                  8,
-                                                  ["class", "disabled"],
-                                                ),
-                                                _(
-                                                  mo,
-                                                  { name: "menu-fade" },
-                                                  {
-                                                    default: L(() => [
-                                                      ke(
-                                                        n(
-                                                          "div",
-                                                          gi,
-                                                          [
-                                                            e[14] ||
-                                                              (e[14] = n(
-                                                                "div",
-                                                                {
-                                                                  class:
-                                                                    "menu-arrow",
-                                                                },
-                                                                null,
-                                                                -1,
-                                                              )),
-                                                            n(
-                                                              "div",
-                                                              {
-                                                                class:
-                                                                  "menu-item",
-                                                                onClick: Ne,
-                                                              },
-                                                              [
-                                                                ...(e[12] ||
-                                                                  (e[12] = [
-                                                                    n(
-                                                                      "img",
-                                                                      {
-                                                                        src: zo,
-                                                                        class:
-                                                                          "menu-icon",
-                                                                      },
-                                                                      null,
-                                                                      -1,
-                                                                    ),
-                                                                    n(
-                                                                      "span",
-                                                                      {
-                                                                        class:
-                                                                          "menu-text",
-                                                                      },
-                                                                      "视频号视频",
-                                                                      -1,
-                                                                    ),
-                                                                  ])),
-                                                              ],
-                                                            ),
-                                                            n(
-                                                              "div",
-                                                              {
-                                                                class:
-                                                                  "menu-item",
-                                                                onClick: Se,
-                                                              },
-                                                              [
-                                                                ...(e[13] ||
-                                                                  (e[13] = [
-                                                                    n(
-                                                                      "img",
-                                                                      {
-                                                                        src: jo,
-                                                                        class:
-                                                                          "menu-icon",
-                                                                      },
-                                                                      null,
-                                                                      -1,
-                                                                    ),
-                                                                    n(
-                                                                      "span",
-                                                                      {
-                                                                        class:
-                                                                          "menu-text",
-                                                                      },
-                                                                      "本地视频",
-                                                                      -1,
-                                                                    ),
-                                                                  ])),
-                                                              ],
-                                                            ),
-                                                          ],
-                                                          512,
-                                                        ),
-                                                        [[Be, p(we)]],
-                                                      ),
-                                                    ]),
-                                                    _: 1,
-                                                  },
-                                                ),
-                                              ]),
+                                              _(window.__ONEFOLIO_UI__.VideoUploadMenu, {
+                                                disabled: p(b).length >= 1,
+                                                onChannel: Ne,
+                                                onLocal: Se,
+                                              }, null, 8, ["disabled"]),
                                               n(
                                                 "input",
                                                 {
@@ -8323,7 +8156,7 @@ const mi = { class: "upload-menu-wrapper" },
                               ),
                               _(
                                 m,
-                                { class: "bg-[#121212]" },
+                                { class: "work-editor-images bg-[#121212]" },
                                 {
                                   default: L(() => [
                                     _(
@@ -8333,9 +8166,13 @@ const mi = { class: "upload-menu-wrapper" },
                                         ref: g,
                                         onUpdateCoverUrl: Ft,
                                         autoSetCover: !0,
+                                        saving: p(B),
+                                        saveDisabled: p(O),
+                                        onSave: e[0] || (e[0] = (Z) => bt(p(H))),
                                       },
                                       null,
-                                      512,
+                                      520,
+                                      ["saving", "saveDisabled"],
                                     ),
                                   ]),
                                   _: 1,
@@ -8345,7 +8182,7 @@ const mi = { class: "upload-menu-wrapper" },
                                 _(
                                   te,
                                   {
-                                    class: "bg-[#121212] !w-[270px] pr-[20px]",
+                                    class: "work-editor-preview bg-[#121212] !w-[270px] pr-[20px]",
                                   },
                                   {
                                     default: L(() => [
