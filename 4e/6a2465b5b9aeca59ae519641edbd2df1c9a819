@@ -1,0 +1,63 @@
+src/ui/membership.ts
+  s_1c12ba80bab43e::t_f38d2d3dd23746 27-34,83,85-86,96-97
+src/adapters/server.ts
+  s_1c12ba80bab43e::t_775ad4233df74d 8,14
+src/ui/element-system.ts
+  s_1c12ba80bab43e::t_e29a8165743274 415-420
+src/main.ts
+  s_1c12ba80bab43e::t_775ad4233df74d 38-48
+  s_1c12ba80bab43e::t_c8b455b6bbba05 12,54-56
+scripts/deploy-web.mjs
+  s_1c12ba80bab43e::t_775ad4233df74d 83,85
+src/shell.css
+  s_1c12ba80bab43e::t_e29a8165743274 25-26
+  s_1c12ba80bab43e::t_775ad4233df74d 2-8
+public/renderer/assets/index-H5P69xwE.js
+  s_1c12ba80bab43e::t_e29a8165743274 31172-31179,31280-31285,31297,31306
+public/renderer/assets/useWatermarkUpload-BzVHlI6e.js
+  s_1c12ba80bab43e::t_a50b44196d300c 417-422
+  s_1c12ba80bab43e::t_6e13a6bfb5f9cf 372
+src/ui/membership.css
+  s_1c12ba80bab43e::t_f38d2d3dd23746 214-225
+CHANGELOG.md
+  s_1c12ba80bab43e::t_7600fe208df39c 1-27
+README.md
+  s_1c12ba80bab43e::t_963711531eea37 83,85,87
+deploy/cos-cors.xml
+  s_1c12ba80bab43e::t_b6982cf9360e7d 4-5
+deploy/web-nginx.conf
+  s_1c12ba80bab43e::t_de2752a1095411 28
+package-lock.json
+  s_1c12ba80bab43e::t_0dcc66a0e5167f 3,9
+package.json
+  s_1c12ba80bab43e::t_411c7bdc9e248d 4
+public/renderer/assets/statusPopover.vue_vue_type_script_setup_true_lang-DcxG4xa1.js
+  s_1c12ba80bab43e::t_b0dc6215c63e80 254
+src-tauri/tauri.conf.json
+  s_1c12ba80bab43e::t_9a6989838b0340 27
+src/global.d.ts
+  s_1c12ba80bab43e::t_6a2098291dd05f 13
+tests/server-base.test.ts
+  s_1c12ba80bab43e::t_48126547f0b619 23-27,30-33,37
+vite.config.ts
+  s_1c12ba80bab43e::t_c0450df04c1e68 4,8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "4e6a2465b5b9aeca59ae519641edbd2df1c9a819",
+  "prompts": {},
+  "logical_commit_id": "4e6a2465b5b9aeca59ae519641edbd2df1c9a819",
+  "sessions": {
+    "s_1c12ba80bab43e": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1e329-2fc0-79d2-bc50-c731fa2a41b6",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "masongzhi <angel001ma@gmail.com>",
+      "total_additions": 97,
+      "total_deletions": 33
+    }
+  }
+}
