@@ -1,4 +1,6 @@
 import {serverRequest} from '../adapters/server';
+import {imageUrl} from '../adapters/image-url';
+import {createAdminSettings} from './admin-settings';
 import './admin.css';
 
 type Row = Record<string, any>;
@@ -8,6 +10,7 @@ export const adminPages = [
   {key: 'referrals', name: '拉新信息', endpoint: '/v1/admin/referrals'},
   {key: 'resources', name: '云资源', endpoint: '/v1/admin/resources'},
   {key: 'feedback', name: '反馈信息', endpoint: '/v1/admin/feedback'},
+  {key: 'settings', name: '平台设置', endpoint: '/v1/admin/settings'},
 ];
 const plans: Row = {basic: '初级版', advanced: '高级版', professional: '专业版', team: '团队版'};
 const labels: Row = {pending: '待支付', delivered: '已到账', refunded: '已退款', closed: '已关闭',
@@ -42,12 +45,16 @@ export function createAdminSystem(runtime: Record<string, any>) {
     children: adminPages.map(page => ({name: page.name, path: '/home/admin/' + page.key}))}).value;
 
   for (const definition of adminPages) {
+    if (definition.key === 'settings') {
+      runtime.router.addRoute('Home', {path: 'admin/settings', name: 'Adminsettings', component: createAdminSettings(runtime), meta: {login: true, admin: true}});
+      continue;
+    }
     const Component = defineComponent({
       name: 'Admin' + definition.key,
       setup() {
         const loading = ref(false), error = ref(''), result = ref(null as Row | null);
         const keyword = ref(''), status = ref(''), page = ref(1), ready = ref(false);
-        const detail = ref(null as Row | null);
+        const previewUrl = ref(''), previewOpen = ref(false);
         let components: Row, controller: AbortController | undefined, sequence = 0, disposed = false;
         onUnmounted(() => {disposed = true; sequence++; controller?.abort();});
         const resource = definition.key === 'resources';
@@ -55,7 +62,7 @@ export function createAdminSystem(runtime: Record<string, any>) {
           if (reset) page.value = 1;
           controller?.abort(); controller = new AbortController();
           const request = ++sequence;
-          loading.value = true; error.value = ''; detail.value = null;
+          loading.value = true; error.value = '';
           try {
             const suffix = resource ? '' : '?' + new URLSearchParams({page: String(page.value), keyword: keyword.value.trim(), status: status.value});
             let data: Row;
@@ -82,10 +89,20 @@ export function createAdminSystem(runtime: Record<string, any>) {
         const column = (label: string, prop: string, width?: number, format?: (row: Row) => any) =>
           h(components.Column, {key: prop, label, prop, minWidth: width || 120, showOverflowTooltip: true},
             format ? {default: ({row}: {row: Row}) => format(row)} : undefined);
-        const identity = (row: Row, id: string, name: string) => h('div', {class: 'admin-account-cell'}, [
-          h('strong', row[name] || '未命名账号'), h('small', row[id]),
-          row[id] === account.value?.home?.id && h('span', {class: 'admin-current-account'}, '当前账号'),
-        ]);
+        const identity = (row: Row, id: string, name: string, avatar = 'avatarUrl') => {
+          const nickname = row[name] && row[name] !== '我的主页' && row[name] !== '未命名账号' ? row[name] : '未设置昵称';
+          const fallback = () => h('span', {class: 'admin-account-avatar admin-account-avatar-placeholder', role: 'img', 'aria-label': '暂无头像'}, [
+            h('svg', {viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.5, 'aria-hidden': 'true'}, [
+              h('circle', {cx: 12, cy: 8, r: 4}), h('path', {d: 'M4 21v-2a8 8 0 0 1 16 0v2'}),
+            ]),
+          ]);
+          return h('div', {class: 'admin-account-identity'}, [
+            row[avatar] ? h(runtime.Image, {class: 'admin-account-avatar', src: imageUrl(row[avatar], 80), fit: 'cover', alt: nickname + '的头像'}, {error: fallback}) : fallback(),
+            h('div', {class: 'admin-account-cell'}, [h('strong', nickname), h('small', {title: row[id]}, row[id]),
+              row[id] === account.value?.home?.id && h('span', {class: 'admin-current-account'}, '当前账号'),
+            ]),
+          ]);
+        };
         function columns() {
           switch (definition.key) {
             case 'accounts': return [column('账号', 'id', 230, row => identity(row,'id','name')),
@@ -102,13 +119,26 @@ export function createAdminSystem(runtime: Record<string, any>) {
               column('状态', 'status', 100, row => labels[row.status] || row.status),
               column('创建时间', 'createdAt', 180, row => date(row.createdAt)),
               column('支付时间', 'paidAt', 180, row => date(row.paidAt))];
-            case 'referrals': return [column('邀请人', 'inviterId', 230, row => identity(row,'inviterId','inviterName')),
-              column('新账号', 'inviteeId', 230, row => identity(row,'inviteeId','inviteeName')),
+            case 'referrals': return [column('邀请人', 'inviterId', 230, row => identity(row,'inviterId','inviterName','inviterAvatarUrl')),
+              column('新账号', 'inviteeId', 230, row => identity(row,'inviteeId','inviteeName','inviteeAvatarUrl')),
               column('注册时间', 'createdAt', 180, row => date(row.createdAt)),
               column('付费次数', 'purchaseCount', 100), column('已到账奖励', 'appliedDays', 120, row => row.appliedDays + ' 天'),
               column('待领取奖励', 'pendingDays', 120, row => row.pendingDays + ' 天')];
             case 'feedback': return [column('账号', 'accountId', 200, row => identity(row,'accountId','accountName')),
-              column('反馈内容', 'content', 340, row => h(Button, {text: true, class: 'admin-feedback-link', onClick: () => {detail.value = row;}}, {default: () => row.content})),
+              h(components.Column, {key: 'content', prop: 'content', label: '文案', minWidth: 300, showOverflowTooltip: false, className: 'admin-feedback-column'}, {
+                default: ({row}: {row: Row}) => h('div', {class: 'admin-feedback-cell'}, [
+                  h('p', {class: 'admin-feedback-content'}, row.content),
+                  row.page && h('small', {class: 'admin-muted'}, '页面 ' + row.page),
+                ]),
+              }),
+              h(components.Column, {key: 'imageUrls', prop: 'imageUrls', label: '图片', minWidth: 240, showOverflowTooltip: false}, {
+                default: ({row}: {row: Row}) => row.imageUrls?.length > 0
+                  ? h('div', {class: 'admin-feedback-images'}, row.imageUrls.map((url: string, index: number) =>
+                    h('button', {key: url, type: 'button', class: 'admin-feedback-thumbnail', 'aria-label': `预览反馈图片 ${index + 1}`,
+                      onClick: (event: Event) => {event.stopPropagation(); previewUrl.value = url; previewOpen.value = true;}},
+                    [h(runtime.Image, {src: url, alt: `反馈图片 ${index + 1}`, fit: 'contain'})])))
+                  : h('span', {class: 'admin-muted'}, '—'),
+              }),
               column('状态', 'status', 100, row => labels[row.status] || row.status),
               column('图片数量', 'imageCount', 100), column('版本', 'appVersion', 100),
               column('反馈时间', 'createdAt', 180, row => date(row.createdAt))];
@@ -200,6 +230,7 @@ export function createAdminSystem(runtime: Record<string, any>) {
           ]),
           resource && loading.value && !result.value && h('p', {role: 'status', class: 'admin-muted'}, '正在加载云资源…'),
           result.value && (resource ? ['cos', 'cdn'].map(kind => resourcePanel(kind as 'cos' | 'cdn')) : summary(summaries())),
+          definition.key === 'payments' && h('p', {class: 'admin-payment-note admin-muted'}, '此表包含待支付订单；“正式”表示支付环境，只有已到账订单计入金额。'),
           ready.value && !resource && h('section', {class: 'admin-list-panel'}, [
             filters(),
             h(components.Table, {
@@ -231,11 +262,10 @@ export function createAdminSystem(runtime: Record<string, any>) {
               }),
             ]),
           ]),
-          detail.value && h(runtime.Dialog, {visible: true, className: 'w-[640px]', onClose: () => {detail.value = null;}},
-            {title: () => '反馈详情', default: () => [h('p', {class: 'admin-muted'}, detail.value!.accountName + ' · ' + date(detail.value!.createdAt)),
-              h('p', {class: 'admin-feedback-content'}, detail.value!.content),
-              h('div', {class: 'admin-feedback-images'}, (detail.value!.imageUrls || []).map((url: string) => h(runtime.Image, {src: url, previewSrcList: detail.value!.imageUrls, previewTeleported: true, fit: 'cover'}))),
-              h('p', {class: 'admin-muted'}, '页面 ' + (detail.value!.page || '—'))]}),
+          definition.key === 'feedback' && h(runtime.Dialog, {visible: previewOpen.value, className: 'w-[960px]', onClose: () => {previewOpen.value = false;}}, {
+            title: () => '反馈图片', default: () => previewUrl.value
+              ? h('img', {'data-onefolio-original': '', src: previewUrl.value, class: 'admin-feedback-preview', alt: '反馈图片原图'}) : null,
+          }),
         ]);
       },
     });

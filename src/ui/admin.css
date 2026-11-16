@@ -60,6 +60,12 @@
 #app-shell .admin-data-table .el-table__empty-block {min-height: 240px;}
 #app-shell .admin-data-table .el-table__empty-text {color: var(--el-text-color-secondary);}
 #app-shell .admin-account-cell {display: flex; flex-direction: column; line-height: 1.6;}
+#app-shell .admin-account-identity {display: flex; align-items: center; gap: 10px;}
+#app-shell .admin-account-identity .admin-account-cell {min-width: 0;}
+#app-shell .admin-account-avatar {width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;}
+#app-shell .admin-account-avatar-placeholder {display: flex; align-items: center; justify-content: center; background: var(--app-subtle); color: var(--app-muted);}
+#app-shell .admin-account-avatar-placeholder svg {width: 24px; height: 24px;}
+#app-shell .admin-account-cell small {overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
 #app-shell .admin-account-cell strong {font-weight: 500;}
 #app-shell .admin-account-cell small {font-size: 12px; color: var(--app-muted);}
 #app-shell .admin-current-account {color: var(--app-accent-text); font-size: 12px;}
@@ -67,9 +73,18 @@
 #app-shell .admin-resource-note {padding: 20px 24px; margin-bottom: 20px; border: 1px solid var(--el-border-color-lighter); border-radius: var(--el-border-radius-base); background: var(--app-panel);}
 #app-shell .admin-resource-note p {margin: 0 0 12px;}
 #app-shell .admin-resource-note a {margin-left: 20px; color: var(--app-accent-text);}
-#app-shell .admin-feedback-link {max-width: 100%; padding: 0; height: auto;}
-#app-shell .admin-feedback-link > span {display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
 #app-shell .admin-feedback-content {white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8;}
+#app-shell .admin-feedback-cell {display: flex; flex-direction: column; gap: 8px;}
+#app-shell .admin-feedback-cell .admin-feedback-content {margin: 0;}
+#app-shell .admin-feedback-column .cell {white-space: normal;}
+#app-shell .admin-payment-note {margin-bottom: 16px;}
+#app-shell .admin-settings-panel {max-width: 760px; padding: 24px; background: var(--app-panel); border: 1px solid var(--app-border); border-radius: 6px;}
+#app-shell .admin-settings-panel h2 {margin: 0 0 12px; font-size: 16px; font-weight: 500;}
+#app-shell .admin-settings-form {margin-top: 24px;}
+#app-shell .admin-settings-form .el-form-item {margin-bottom: 12px;}
+#app-shell .admin-settings-form .el-button {margin-top: 20px;}
+#app-shell .admin-settings-error {color: var(--el-color-danger);}
+#app-shell .admin-settings-success {color: var(--el-color-success);}
 #app-shell #app .app-nav-symbol {
   width: 16px;
   height: 16px;
@@ -83,8 +98,11 @@
   #app-shell .admin-stat {min-width: 120px; margin: 8px 0;}
 }
 
-#app-shell .admin-feedback-images {display: flex; gap: 12px; flex-wrap: wrap; margin: 16px 0;}
+#app-shell .admin-feedback-images {display: flex; gap: 12px; flex-wrap: wrap; margin: 0;}
 #app-shell .admin-feedback-images .el-image {width: 100px; height: 100px; border-radius: 6px;}
+#app-shell .admin-feedback-thumbnail {padding: 0; border: 0; background: transparent; cursor: zoom-in; border-radius: 6px;}
+#app-shell .admin-feedback-thumbnail:focus-visible {outline: 2px solid var(--app-accent-text); outline-offset: 3px;}
+#app-shell .admin-feedback-preview {display: block; width: 100%; max-height: 70vh; object-fit: contain;}
 
 #app-shell .admin-resource-section {margin-bottom: 32px;}
 #app-shell .admin-resource-section h2 {font-size: 16px; font-weight: 600; margin: 0 0 16px;}
