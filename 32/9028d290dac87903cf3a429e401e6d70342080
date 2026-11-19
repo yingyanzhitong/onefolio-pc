@@ -1,0 +1,62 @@
+src/adapters/social.ts
+  s_aa7a0383067576::t_1c9db17b2e2b4f 1-56,58-73
+  s_aa7a0383067576::t_b58ff789ca3a1f 57
+public/renderer/assets/index-H5P69xwE.js
+  s_aa7a0383067576::t_cb6c051d781551 29812,36214
+  s_aa7a0383067576::t_8206642b1af088 30535-30537
+package.json
+  s_aa7a0383067576::t_d0ce58ed835ca0 4
+src/ui/element-system.ts
+  s_aa7a0383067576::t_cb6c051d781551 9-11,51-52,387-393,405-406,415,528
+  s_aa7a0383067576::t_bf7943ffe60031 529
+scripts/test-web-social.ts
+  s_aa7a0383067576::t_bf7943ffe60031 77
+  s_aa7a0383067576::t_5c26a1fdcd9e54 2,5-18,25-76,78-83,91,93-98,100,102-103,106-113,115-121,127-132
+  s_aa7a0383067576::t_8206642b1af088 84-87,89-90,92,99
+  s_aa7a0383067576::t_43e9d7a224de08 88
+  s_aa7a0383067576::t_a78f80f283ded7 1,3-4,19-24,114,122-126
+  s_aa7a0383067576::t_c402a100aeefec 101,104-105
+public/renderer/assets/index-DlmJSvAP.js
+  s_aa7a0383067576::t_cb6c051d781551 32
+src/ui/social.css
+  s_aa7a0383067576::t_cb6c051d781551 1-22,34-186
+  s_aa7a0383067576::t_8206642b1af088 23-33
+src/ui/public-portfolio.ts
+  s_aa7a0383067576::t_d536c7d399961a 1-44,50-51,53-111,114-222,225-236
+  s_aa7a0383067576::t_b58ff789ca3a1f 45-49,52,112-113
+  s_aa7a0383067576::t_cb6c051d781551 223-224
+CHANGELOG.md
+  s_aa7a0383067576::t_90171a210874b8 3-5
+  s_aa7a0383067576::t_c7ab2afefe29bf 1-2,6
+src/ui/social.ts
+  s_aa7a0383067576::t_1c9db17b2e2b4f 1-22,24-59,64-83,87,89-91,107-254,256
+  s_aa7a0383067576::t_8206642b1af088 23,60-63,84-86,88,92-106,255
+public/renderer/assets/index-DeECViec.js
+  s_aa7a0383067576::t_cb6c051d781551 11689-11690,11692
+  s_aa7a0383067576::t_8206642b1af088 11688
+  s_aa7a0383067576::t_a78f80f283ded7 11691
+src/adapters/server.ts
+  s_aa7a0383067576::t_5c26a1fdcd9e54 86
+  s_aa7a0383067576::t_388247760d4aa6 30,46,53,55,85,94
+package-lock.json
+  s_aa7a0383067576::t_8387139101cc43 3,9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "329028d290dac87903cf3a429e401e6d70342080",
+  "prompts": {},
+  "logical_commit_id": "329028d290dac87903cf3a429e401e6d70342080",
+  "sessions": {
+    "s_aa7a0383067576": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1f286-f5c5-7b03-9dab-89866ab09d0f",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "masongzhi <angel001ma@gmail.com>",
+      "total_additions": 957,
+      "total_deletions": 40
+    }
+  }
+}
