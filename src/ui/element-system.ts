@@ -6,6 +6,9 @@ import {createUploadQueuePanel, createImageUploadProgress} from './upload-queue'
 import {activeUploadProgress} from '../domain/upload-progress';
 import {createMembershipPlans} from './membership';
 import {createMembershipCheckout} from './membership-checkout';
+import {createSocialPanels, type SocialRuntime} from './social';
+import {createPublicPortfolio} from './public-portfolio';
+import {portfolioAfterLogin, webSocialEnabled} from '../adapters/social';
 
 interface NavigationItem {
   name: string;
@@ -45,7 +48,8 @@ interface ElementRuntime {
   MessageBox: {
     confirm: (message: string, title: string, options: Record<string, any>) => Promise<unknown>;
   };
-  useRoute: () => { path: string };
+  useRoute: SocialRuntime['useRoute'];
+  watch: SocialRuntime['watch'];
   useRouter: () => { push: (path: string) => Promise<unknown> };
   router: any;
   onUnmounted: any;
@@ -380,6 +384,13 @@ export function installElementSystem(runtime: ElementRuntime) {
 
   const admin = createAdminSystem({...runtime, Dialog});
   runtime.router.addRoute({path: '/selection/:key', component: createCustomerSelection(runtime), meta: {login: false}});
+  const socialRuntime = {...runtime, ChoiceBar};
+  const Social = createSocialPanels(socialRuntime);
+  if (webSocialEnabled()) {
+    const component = createPublicPortfolio(socialRuntime);
+    runtime.router.addRoute({path: '/portfolio/:homeId/work/:workId', component, meta: {login: false}});
+    runtime.router.addRoute({path: '/portfolio/:homeId', component, meta: {login: false}});
+  }
   const LocationTrail = defineComponent({
     name: 'AppLocationTrail',
     setup() {
@@ -391,7 +402,8 @@ export function installElementSystem(runtime: ElementRuntime) {
         const current = group?.children?.find(item => route.path.startsWith(item.path))
           || groups.filter(item => route.path.startsWith(item.path))
             .sort((a, b) => b.path.length - a.path.length)[0];
-        const nested = route.path.startsWith('/home/schedule/set') ? {parent: '档期管理', path: '/home/schedule', name: '档期设置'}
+        const nested = route.path === '/home/follows' ? {parent: '主页管理', path: '/home/home-manage', name: '关注与粉丝'}
+          : route.path.startsWith('/home/schedule/set') ? {parent: '档期管理', path: '/home/schedule', name: '档期设置'}
           : route.path.startsWith('/home/schedule/order') ? {parent: '档期管理', path: '/home/schedule', name: '预约订单'}
           : route.path.startsWith('/home/customer-manage/detail/') ? {parent: '客户管理', path: '/home/customer-manage', name: '客户详情'} : undefined;
         const parentName = nested?.parent || group?.name;
@@ -400,7 +412,7 @@ export function installElementSystem(runtime: ElementRuntime) {
           parentName && parentPath && h('a', {class: 'app-location-parent', href: '#' + parentPath,
             onClick: (event: Event) => {event.preventDefault(); void router.push(parentPath);}}, parentName),
           parentName && h('span', {class: 'app-location-separator', 'aria-hidden': true}, '/'),
-          h('span', {'aria-current': 'page'}, nested?.name || (route.path === '/home/strong' ? '存储空间' : current?.name) || '片刻留光'),
+          h('span', {'aria-current': 'page'}, nested?.name || (route.path === '/home/notifications' ? '通知' : route.path === '/home/strong' ? '存储空间' : current?.name) || '片刻留光'),
         ]);
       };
     },
@@ -513,6 +525,8 @@ export function installElementSystem(runtime: ElementRuntime) {
     LocationTrail,
     ChoiceBar,
     MembershipPlans,
+    Social,
+    portfolioAfterLogin: (path: unknown) => webSocialEnabled() ? portfolioAfterLogin(path) : '/',
     MembershipCheckout: createMembershipCheckout({...runtime, MembershipPlans}),
     WorkUploadEmpty,
     UploadQueuePanel: createUploadQueuePanel(runtime),

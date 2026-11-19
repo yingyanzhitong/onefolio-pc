@@ -29809,6 +29809,7 @@ const jB = L({
                             ])),
                         ],
                       )),
+                  W(window.__ONEFOLIO_UI__.Social.Bell),
                   _("div", { class: "app-header-theme", ref: window.__ONEFOLIO_THEME_MOUNT__ }),
                   P.value === "win32"
                     ? (C(),
@@ -30531,6 +30532,9 @@ const jB = L({
                     _: 1,
                   },
                 ),
+                W(window.__ONEFOLIO_UI__.Social.AccountLinks, {
+                  home: A(t).indexInfo?.id == null ? undefined : String(A(t).indexInfo.id),
+                }),
                 [
                   A(Gn).SELF,
                   A(Gn).SELFPRO,
@@ -36207,7 +36211,7 @@ async function yF() {
           messagebox: {title: "提示", confirm: "确定", cancel: "取消", close: "关闭弹窗", error: "输入有误"},
         }};
   const elementUI = window.__ONEFOLIO_INSTALL_UI__({
-    h: Yn, defineComponent: ie, ref: L, render: Ga,
+    h: Yn, defineComponent: ie, ref: L, render: Ga, watch: _e,
     ConfigProvider: t9, locale: elementLocale,
     Button: so, ButtonGroup: g8, Icon: st,
     ArrowLeft: O3, ArrowDown: T3, User: bx, Setting: QF, Calendar: M3, Picture: ax, Form: kv, FormItem: Bv, Dialog: D6,

@@ -27,6 +27,7 @@ export class ServerError extends Error {
   constructor(
     public status: number,
     message: string,
+    public code?: string,
   ) {
     super(message);
     this.msg = message;
@@ -42,15 +43,16 @@ function collectMedia(value: unknown): void {
 }
 export const approvedServerMedia = (url: string) => mediaUrls.has(url);
 
-export async function serverRequest(
+export async function serverRequest<T = any>(
   path: string,
   options: {
     method?: string;
     data?: unknown;
     signal?: AbortSignal;
     token?: string;
+    redirectOnUnauthorized?: boolean;
   } = {},
-) {
+): Promise<T> {
   const token = options.token ?? localStorage.getItem("LOGIN_TOKEN") ?? "";
   if (token && token !== "yingji-local-session" && token !== session) {
     window.onefolioSelectionShares = {};
@@ -80,7 +82,8 @@ export async function serverRequest(
   }
   const body = await response.json().catch(() => null);
   if (!response.ok || !body) {
-    if (response.status === 401 && !path.endsWith("/user/login")) {
+    if (response.status === 401 && options.redirectOnUnauthorized !== false &&
+        token === (localStorage.getItem("LOGIN_TOKEN") || "") && !path.endsWith("/user/login")) {
       localStorage.removeItem("LOGIN_TOKEN");
       session = "";
       location.hash = "#/login";
@@ -88,6 +91,7 @@ export async function serverRequest(
     throw new ServerError(
       response.status,
       body?.error?.message || "后端响应无效，请稍后重试",
+      body?.error?.code,
     );
   }
   collectMedia(body);

@@ -29,7 +29,7 @@ export default defineComponent({
         account.setStaffInfo(result.staffInfo || null);
         localStorage.setItem(tokenKey, result.token);
         account.setUserInfo(result.userBaseInfo);
-        await router.replace("/");
+        await router.replace(window.__ONEFOLIO_UI__.portfolioAfterLogin(router.currentRoute.value.query.returnTo));
         await window.ipcRenderer?.setLoginStatus?.(true, result.token);
         await window.ipcRenderer?.invoke("show-main-window");
         try {

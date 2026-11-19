@@ -11685,6 +11685,11 @@ modelValue: e.name}, null, 8, ["modelValue"]),
                                 ),
                               ]),
                             ]),
+                            w(window.__ONEFOLIO_UI__.Social.ProfileStats, {
+                              home: h.value?.id == null ? undefined : String(h.value.id),
+                              published: Boolean(h.value?.isOpen),
+                              visits: h.value?.homeChild1?.allPageView,
+                            }),
                             l("div", tb, [
                               l("div", null, [
                                 o[8] ||

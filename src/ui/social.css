@@ -1,0 +1,186 @@
+.social-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 20px;
+  min-height: 32px;
+  margin-top: 4px;
+  color: var(--app-text);
+  font-size: 13px;
+}
+.social-stat-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  color: inherit;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.social-stat-link strong, .social-stat-link:hover, .social-web-link {color: var(--app-accent-text);}
+.social-stat-link span {color: var(--app-muted);}
+.social-visits {color: var(--app-muted); white-space: nowrap;}
+.social-account-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 6px;
+  color: var(--app-text);
+  font-size: 12px;
+}
+.social-account-links .social-stat-link {min-height: 30px; padding: 0 6px; border-radius: 4px;}
+.social-account-links .social-stat-link:hover {background: var(--app-subtle);}
+.social-account-links strong {min-width: 0; overflow: hidden; text-overflow: ellipsis;}
+.social-bell {
+  position: relative;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  margin-left: 14px;
+  border-radius: 6px;
+  color: var(--app-text);
+  text-decoration: none;
+}
+.social-bell:hover {background: var(--app-subtle);}
+.social-bell svg {width: 18px; height: 18px;}
+.social-badge {
+  position: absolute;
+  top: 0;
+  right: -6px;
+  min-width: 15px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background: #d63345;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
+.social-panel {
+  box-sizing: border-box;
+  width: min(880px, calc(100% - 48px));
+  margin: 24px auto;
+  padding: 22px 24px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-panel);
+  color: var(--app-text);
+}
+.social-panel h1 {margin: 0 0 14px; font-size: 20px; font-weight: 600;}
+.social-panel-head {display: flex; align-items: center; justify-content: space-between; gap: 12px;}
+.social-panel-head p {margin: -6px 0 12px; color: var(--app-muted); font-size: 13px;}
+.social-list, .portfolio-grid {list-style: none; margin: 0; padding: 0;}
+.social-list-row {display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--app-border);}
+.social-list-row:first-child {border-top: 1px solid var(--app-border);}
+.social-person {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  padding: 8px 4px;
+  color: var(--app-text);
+  text-decoration: none;
+}
+a.social-person:hover strong {color: var(--app-accent-text);}
+.social-person strong, .social-person small {display: block;}
+.social-person small, .social-person-arrow {color: var(--app-muted);}
+.social-person-arrow {margin-left: auto;}
+.social-avatar {flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; object-fit: cover;}
+.social-avatar-fallback {display: grid; place-items: center; background: var(--app-subtle); color: var(--app-muted);}
+.social-state {display: flex; justify-content: center; align-items: center; gap: 12px; padding: 32px 12px; color: var(--app-muted);}
+.social-error {margin: 12px 0; color: var(--el-color-danger);}
+.social-more {display: flex; margin: 20px auto 0;}
+.social-notice {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  padding: 12px 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--app-text);
+  text-align: left;
+  cursor: pointer;
+}
+.social-notice:hover {background: var(--app-subtle);}
+.social-notice-title {display: flex; gap: 9px; align-items: center;}
+.social-notice-dot {width: 7px; height: 7px; border-radius: 50%; background: var(--app-accent);}
+.social-notice time {color: var(--app-muted); font-size: 12px;}
+.social-notice-action {color: var(--app-accent-text); font-size: 13px;}
+.social-notice-body {overflow-wrap: anywhere;}
+.web-portfolio {
+  min-height: calc(100dvh - 28px);
+  padding-bottom: 60px;
+  background: var(--app-canvas);
+  color: var(--app-text);
+}
+.portfolio-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px max(24px, calc((100% - 1120px) / 2));
+  border-bottom: 1px solid var(--app-border);
+  background: var(--app-panel);
+}
+.portfolio-brand, .portfolio-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--app-accent-text);
+  text-decoration: none;
+}
+.portfolio-brand {color: var(--app-text); font-weight: 600; font-size: 16px;}
+.portfolio-brand img {width: 24px; height: 24px; border-radius: 5px;}
+.portfolio-login-link {border: 0; background: transparent; cursor: pointer;}
+.portfolio-inner {width: min(1120px, calc(100% - 48px)); margin: 28px auto;}
+.portfolio-profile {
+  overflow: hidden;
+  border: 1px solid var(--app-border);
+  border-radius: 9px;
+  background: var(--app-panel);
+}
+.portfolio-cover {height: clamp(160px, 27vw, 320px); background: var(--app-subtle);}
+.portfolio-cover img, .portfolio-avatar img {display: block; width: 100%; height: 100%; object-fit: cover;}
+.portfolio-profile-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px;
+}
+.portfolio-avatar {width: 64px; height: 64px; border-radius: 50%; overflow: hidden; font-size: 23px;}
+.portfolio-profile-name {flex: 1; min-width: min(180px, 100%); overflow-wrap: anywhere;}
+.portfolio-profile-name h1, .portfolio-profile-name > p:first-child {margin: 0; font-size: 24px; font-weight: 600;}
+.portfolio-summary {margin: 6px 0 0; color: var(--app-muted); white-space: pre-wrap;}
+.portfolio-actions {display: flex; flex-wrap: wrap; gap: 8px;}
+.portfolio-actions .el-button {margin: 0;}
+.portfolio-profile > .social-error {margin: 0 20px 16px;}
+.portfolio-works, .portfolio-work {margin-top: 28px;}
+.portfolio-works h2 {margin: 0 0 12px; font-size: 18px; font-weight: 600;}
+.portfolio-grid {display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 16px;}
+.portfolio-card {display: block; overflow: hidden; border: 1px solid var(--app-border); border-radius: 8px; background: var(--app-panel); color: var(--app-text); text-decoration: none;}
+.portfolio-card:hover strong {color: var(--app-accent-text);}
+.portfolio-card-media {display: grid; place-items: center; aspect-ratio: 4 / 3; overflow: hidden; background: var(--app-subtle); color: var(--app-muted);}
+.portfolio-card-media img {width: 100%; height: 100%; object-fit: cover;}
+.portfolio-card strong {display: block; padding: 12px; font-weight: 500; overflow-wrap: anywhere;}
+.portfolio-work {width: min(900px, 100%); margin-inline: auto;}
+.portfolio-work h1 {margin: 10px 0; font-size: 28px; font-weight: 600; overflow-wrap: anywhere;}
+.portfolio-description {color: var(--app-muted); white-space: pre-wrap; overflow-wrap: anywhere;}
+.portfolio-work-media {display: grid; gap: 16px; margin-top: 16px;}
+.portfolio-work-media figure {margin: 0;}
+.portfolio-work-media img, .portfolio-work-media video {display: block; max-width: 100%; height: auto; margin: 0 auto;}
+.portfolio-password {display: grid; justify-items: start; gap: 10px; margin-top: 16px;}
+.portfolio-password div {display: flex; align-items: center; gap: 8px;}
+.portfolio-password input {width: 130px; height: 32px; padding: 4px 8px; border: 1px solid var(--app-border); border-radius: 4px; background: var(--app-panel); color: var(--app-text);}
+@media (max-width: 640px) {
+  .social-panel, .portfolio-inner {width: calc(100% - 24px); margin-top: 12px;}
+  .portfolio-topbar {padding-inline: 12px;}
+  .portfolio-profile-info {padding: 14px;}
+}
