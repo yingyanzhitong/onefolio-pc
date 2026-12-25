@@ -3,7 +3,7 @@ body { margin: 0; background: var(--app-canvas); color: var(--app-text); }
 .site-filing a { color: var(--app-muted); text-decoration: none; }
 .site-filing a:hover { color: var(--app-text); text-decoration: underline; }
 .site-filing a:focus-visible { outline: 2px solid var(--app-accent-text); outline-offset: 2px; }
-html[data-runtime=browser] #app > .h-screen { height: calc(100dvh - 28px); }
+html[data-runtime=browser] #app .h-screen { height: calc(100dvh - 28px); }
 html[data-runtime=browser] .wechat-login-panel { min-height: calc(100dvh - 28px); }
 html[data-runtime=browser] #app-shell .customer-selection-footer { bottom: 28px; }
 html[data-runtime=browser] .barIcon { visibility: hidden; }

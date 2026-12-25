@@ -52,6 +52,12 @@ try {
     checks.push(`${width}px：主页、作品、套餐、档期、选片、客户和存储页面可用且无页面横向溢出`);
 
     await go('/home/home-manage');
+    const filing = await page.locator('.site-filing').boundingBox();
+    const progress = await page.locator('.sidebar-storage .el-progress').boundingBox();
+    const main = await page.locator('.app-business-main').boundingBox();
+    assert(filing && progress && main);
+    assert(filing.y - (progress.y + progress.height) >= 20, '存储进度条与备案栏之间至少保留 20px');
+    assert(main.y + main.height <= filing.y, '备案栏不能遮挡主内容区');
     await page.locator('.homepage-profile img').first().click();
     await dialogFits();
     const name = page.getByPlaceholder('请输入主页名称');
