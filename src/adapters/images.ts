@@ -1,10 +1,22 @@
 import {imageUrl, originalImageUrl} from "./image-url";
+import {workPreview} from "./work-thumbnail";
 
 // Install before the restored renderer creates its first image, avoiding an
 // original-size request followed by a second thumbnail request.
 export function installSizedImages() {
   const attribute = Element.prototype.setAttribute;
   const descriptor = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, "src")!;
+  // Waterfall layout remounts images as their dimensions become available.
+  const previews = new Map<string, Promise<string>>();
+  window.addEventListener("hashchange", () => previews.clear());
+  // COS rejects oversized originals even for a 150px resize. Retry only the failed editor image.
+  document.addEventListener("error", async event => {
+    const image = event.target;
+    if (!(image instanceof HTMLImageElement) || document.body.dataset.page !== "work-editor") return;
+    const failed = image.src;
+    const fallback = await workPreview(failed, previews);
+    if (fallback && image.isConnected && image.src === failed) descriptor.set!.call(image, fallback);
+  }, true);
   function source(image: HTMLImageElement, value: string) {
     if (image.hasAttribute("data-onefolio-original")) return originalImageUrl(value);
     const inlineWidth = image.style.width.endsWith("px") ? Number.parseFloat(image.style.width) : 0;

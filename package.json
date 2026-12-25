@@ -1,7 +1,7 @@
 {
   "name": "onefolio-pc",
   "private": true,
-  "version": "0.1.26",
+  "version": "0.1.27",
   "type": "module",
   "description": "片刻留光桌面影像工作区",
   "scripts": {
