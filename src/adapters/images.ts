@@ -14,10 +14,10 @@ export function installSizedImages() {
     if (image instanceof HTMLImageElement && image.dataset.workPending !== undefined)
       delete image.dataset.workPending;
   }, true);
-  // COS rejects oversized originals even for a 150px resize. Retry only the failed editor image.
+  // COS rejects oversized originals even for a 150px resize. Retry only the marked work images.
   document.addEventListener("error", async event => {
     const image = event.target;
-    if (!(image instanceof HTMLImageElement) || document.body.dataset.page !== "work-editor") return;
+    if (!(image instanceof HTMLImageElement) || image.dataset.workPending === undefined) return;
     const failed = image.src;
     const fallback = await workPreview(failed, previews);
     if (fallback && image.isConnected && image.src === failed) descriptor.set!.call(image, fallback);
@@ -25,7 +25,8 @@ export function installSizedImages() {
   function source(image: HTMLImageElement, value: string) {
     if (image.hasAttribute("data-onefolio-original")) return originalImageUrl(value);
     // Hide before assigning src so even a cached error cannot paint a broken image.
-    if (document.body.dataset.page === "work-editor" && value.startsWith("https://media.one-folio.cloud/yingji/published/"))
+    if ((document.body.dataset.page === "work-editor" || image.dataset.workCover !== undefined) &&
+        value.startsWith("https://media.one-folio.cloud/yingji/published/"))
       image.dataset.workPending = "";
     const inlineWidth = image.style.width.endsWith("px") ? Number.parseFloat(image.style.width) : 0;
     const width = Number(image.getAttribute("width")) || inlineWidth ||

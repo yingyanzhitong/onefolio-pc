@@ -46,9 +46,9 @@ async function readPreview(original: string) {
   return preview.src;
 }
 
-// Only plain, signed editor thumbnails can use the original. Never strip a watermark or effect.
+// Only plain, signed work thumbnails can use the original. Never strip a watermark or effect.
 export function workPreview(failed: string, previews: Map<string, Promise<string>>) {
-  const match = failed.match(/^(https:\/\/media\.one-folio\.cloud\/yingji\/published\/[^?#]+\?sign=[\w-]+&t=\d+)&imageView2\/2\/w\/(\d+)\/q\/\d+$/i);
+  const match = failed.match(/^(https:\/\/media\.one-folio\.cloud\/yingji\/published\/[^?#]+\?sign=[\w-]+&t=\d+)(?:&format=webp)?&imageView2\/2\/w\/(\d+)\/q\/\d+$/i);
   if (!match) return;
   const [, original, width] = match;
   if (Number(width) > 400 || !/\.jpe?g\?/i.test(original)) return Promise.resolve(original);

@@ -30,7 +30,7 @@ function setup() {
     Vl: 2000,
     window: {__ONEFOLIO_RAW__: {isRawFile}, ipcRenderer: {async invoke(...args: unknown[]) {
       calls.push(args);
-      const compressed = args[0] === 'compress-image';
+      const compressed = args[0] === 'compress-image' || args[0] === 'compress-image-to-size';
       return {
         buffer: compressed ? encoded : original,
         size: compressed ? encoded.length : original.length,
@@ -95,11 +95,11 @@ test('确认上传时为每张图片记录本批选择，后续切换不影响�
   assert.equal(Object.hasOwn(file, 'compress'), false);
 });
 
-test('作品图片允许恰好 100 MB，超过 1 字节即拒绝', () => {
+test('作品图片允许恰好 32 MB，超过 1 字节即拒绝', () => {
   const tooLarge = vm.runInNewContext(initializer('Rt', initializer('di')).getText(source));
   assert.equal(tooLarge(30_720_001), false);
-  assert.equal(tooLarge(100 * 1024 * 1024), false);
-  assert.equal(tooLarge(100 * 1024 * 1024 + 1), true);
+  assert.equal(tooLarge(32 * 1024 * 1024), false);
+  assert.equal(tooLarge(32 * 1024 * 1024 + 1), true);
 });
 
 test('RAW 原图上传使用转换后的 PNG，压缩上传使用 JPEG，保留原文件名主干', async () => {
@@ -120,4 +120,63 @@ test('RAW 输入超过 100 MB 时不解码或上传', async () => {
   const s = setup();
   await assert.rejects(s.process({file: '/camera.NEF', name: 'camera.NEF', size: 100 * 1024 * 1024 + 1}), /100 MB/);
   assert.equal(s.calls.length, 0);
+});
+
+test('同批超限只询问一次，跳过后不上传，确认重试只压缩超限照片', async () => {
+  const editor = initializer('di');
+  const Rt = vm.runInNewContext(initializer('Rt', editor).getText(source));
+  let accepted = false;
+  const messages: string[] = [];
+  const confirm = vm.runInNewContext(initializer('confirmCompression', editor).getText(source), {
+    Rt, window: {__ONEFOLIO_UI__: {confirm: async ({message}: {message: string}) => {
+      messages.push(message);
+      if (!accepted) throw false;
+      return true;
+    }}},
+  });
+  const small = {size: 32 * 1024 ** 2, compress: false};
+  const large = {...small, size: small.size + 1, name: 'large.png', file: '/large.png', isCover: 1};
+  const other = {...large, compress: true};
+  await confirm([small]);
+  assert.equal(messages.length, 0);
+  await confirm([large, small, other]);
+  assert.equal(messages.length, 1);
+  assert.match(messages[0], /2 张图片超过 32 MB/);
+  assert.equal(large.isCover, 0);
+  assert.equal(small.compress, false);
+  const s = setup();
+  const upload = vm.runInNewContext(initializer('tt', editor).getText(source), {
+    xt: s.process, Rt, J: {value: 0}, me() {}, setCardProgress() {}, console:{error() {}},
+  });
+  await upload(large);
+  assert.equal(Reflect.get(large, 'progress'), '上传失败');
+  assert.equal(s.calls.length, 0);
+  accepted = true;
+  await confirm([large, other]);
+  assert.equal(Reflect.get(large, 'sizeRejected'), false);
+  const output = await s.process(large);
+  assert.equal(output.name, 'large.jpg');
+  assert.deepEqual(s.calls.at(-1), ['compress-image-to-size', '/large.png', 30]);
+  await s.process(other);
+  assert.deepEqual(s.calls.at(-1), ['compress-image', '/large.png', 2000, 90]);
+});
+
+test('全部重试只确认一次，取消不重传，确认后按顺序重试', async () => {
+  const editor = initializer('di');
+  const prompts: number[] = [], sent: number[] = [];
+  const context: any = {
+    rejectedRetries: new Set(), J: {value: 2}, setCardProgress() {},
+    $e: async () => ({data: {}}), tt: async (file: any) => sent.push(file.id),
+    confirmCompression: async (files: any[]) => {
+      prompts.push(files.length);
+      if (prompts.length === 2) files.forEach(file => file.sizeRejected = false);
+    },
+  };
+  context.Dt = vm.runInNewContext(initializer('Dt', editor).getText(source), context);
+  const files = [1, 2].map(id => ({id, sizeRejected: true, progress: '上传失败'}));
+  await Promise.all(files.map(context.Dt));
+  assert.deepEqual(sent, []);
+  await Promise.all(files.map(context.Dt));
+  assert.deepEqual(prompts, [2, 2]);
+  assert.deepEqual(sent, [1, 2]);
 });

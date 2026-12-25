@@ -1081,6 +1081,7 @@ const as =
                                           u(
                                             "img",
                                             {
+                                              "data-work-cover": "",
                                               src:
                                                 a.coverUrl +
                                                 "?imageView2/2/w/400/q/85&format=webp",

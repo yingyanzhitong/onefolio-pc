@@ -19,6 +19,7 @@ const __vite__mapDeps = (
     ]),
 ) => i.map((i) => d[i]);
 import {
+  f3 as WorkImageViewer,
   d as Ae,
   u as Je,
   am as Nl,
@@ -4532,7 +4533,7 @@ const Ma = { class: "bg-[#fff]" },
                           n("p", { class: "upload-compression-hint" },
                             uploadMode.value === "compressed"
                               ? `短边最多 ${Vl} px，JPEG 质量 90%；RAW 先转 PNG 再压缩`
-                              : "JPG、PNG、WebP 保留原文件；RAW 转为全尺寸 PNG 上传，单张不超过 100 MB",
+                              : "JPG、PNG、WebP 保留原文件，RAW 转为 PNG。超过 32 MB 需确认压缩后上传。",
                             1,
                           ),
                         ]),
@@ -4744,7 +4745,7 @@ const Ma = { class: "bg-[#fff]" },
   Kn = { class: "filter-row work-upload-toolbar" },
   Qn = { key: 0, class: "upload-image" },
   Jn = { key: 0, class: "placeholder" },
-  Xn = ["src", "onLoad"],
+  Xn = ["src", "onLoad", "onClick", "onKeydown"],
   Yn = { key: 3, class: "placeholder h-full w-full" },
   Gn = ["src"],
   ei = { key: 5, class: "work-meta hover" },
@@ -4794,6 +4795,17 @@ const Ma = { class: "bg-[#fff]" },
         I = U([]),
         B = U(""),
         J = U(0);
+      const viewer = U(null);
+      function viewPhoto(photo) {
+        const photos = [...x.value, ...y.value].filter(
+          (item) => !item.type && item.progress !== "上传失败" && (item.imageUrl || item._imageUrl),
+        );
+        const index = photos.indexOf(photo);
+        if (index >= 0) viewer.value = {
+          urls: photos.map((item) => item.imageUrl || item._imageUrl),
+          index,
+        };
+      }
       ie(
         () => V.value,
         (e) => {
@@ -5186,7 +5198,30 @@ const Ma = { class: "bg-[#fff]" },
             oe.value.push(...t.map((l) => l.toCosName).filter(Boolean)),
             ne({ message: `已移除${e.length}个失败任务` }));
         },
+        setCardProgress = (file, progress) => {
+          for (const items of [x.value, y.value]) {
+            const card = items.find(item => ue(item, file));
+            if (card) {
+              card.progress = progress;
+              card.isLoading = progress === 0;
+            }
+          }
+        },
+        rejectedRetries = new Set(),
         Dt = async (e) => {
+          if (e.sizeRejected) {
+            // “全部重试” synchronously emits one event per file.
+            rejectedRetries.add(e);
+            if (rejectedRetries.size > 1) return;
+            await Promise.resolve();
+            const batch = [...rejectedRetries];
+            rejectedRetries.clear();
+            await confirmCompression(batch);
+            for (const file of batch) if (!file.sizeRejected && !file.isCanceled) await Dt(file);
+            return;
+          }
+          e.error = null;
+          setCardProgress(e, 0);
           (J.value--,
             (e.progress = 0),
             (e.isLoading = !0),
@@ -5195,7 +5230,7 @@ const Ma = { class: "bg-[#fff]" },
             (e.taskId = ""),
             (e.isRestart = !0));
           const { data: t } = await $e();
-          tt(e, t);
+          await tt(e, t);
         },
         Ee = async () => {
           const e = O.vipInfo,
@@ -5255,7 +5290,25 @@ const Ma = { class: "bg-[#fff]" },
               ));
           }
         },
-        Rt = (e) => e > 100 * 1024 * 1024,
+        Rt = (size) => size > 32 * 1024 ** 2,
+        confirmCompression = async (files) => {
+          const large = files.filter(file => (file.sizeRejected || Rt(file.size)) && !(file.raw && file.size > 100 * 1024 ** 2));
+          if (!large.length) return;
+          const accepted = await window.__ONEFOLIO_UI__.confirm({
+            title: "图片上传失败",
+            message: `${large.length} 张图片超过 32 MB，是否压缩后上传？仅上传压缩版，本地原图保留。` +
+              (large.length < files.length ? "其他图片将正常上传。" : ""),
+            confirmButtonText: "压缩上传",
+            cancelButtonText: large.length < files.length ? "跳过" : "取消",
+          }).catch(() => false);
+          for (const file of large) {
+            file.sizeRejected = !accepted;
+            if (accepted) {
+              file.compressToSize = !file.raw && file.compress === false;
+              file.compress = true;
+            } else file.isCover = 0;
+          }
+        },
         wt = [
           ".jpg",
           ".jpeg",
@@ -5356,7 +5409,8 @@ const Ma = { class: "bg-[#fff]" },
           (await Ee(), (b.value = c), (E.uploadPreview = !0));
         },
         et = async (e) => {
-          Array.isArray(e) && e.length > 0 && ce("上传图片", e.length);
+          if (!e.length) return ne({ message: "没有可上传的图片" });
+          ce("上传图片", e.length);
           const t = O.vipInfo,
             l = ul[t];
           let o = 0;
@@ -5397,11 +5451,14 @@ const Ma = { class: "bg-[#fff]" },
               return;
             }
           }
-          (await Vt(),
-            ge.reset(),
-            (E.uploadPreview = !1),
-            e.find((j) => j.isCover === 1) &&
-              (k("updateCoverUrl", "none"), (q.value = !0)));
+          await Vt();
+          ge.reset();
+          E.uploadPreview = false;
+          await confirmCompression(e);
+          if (e.some((j) => j.isCover === 1)) {
+            k("updateCoverUrl", "none");
+            q.value = true;
+          }
           const s = `batch_${Date.now()}_${Math.random().toString(36).slice(2, 9)}`;
           x.value.length === 0 &&
             (x.value = [
@@ -5429,7 +5486,7 @@ const Ma = { class: "bg-[#fff]" },
             console.log("待上传列表", I.value),
             console.log("待上传列表数据", y.value));
           try {
-            await Nt(e);
+            await Nt(V.value.slice(-e.length));
           } catch (j) {
             console.error("上传失败:", j);
           } finally {
@@ -5477,42 +5534,38 @@ const Ma = { class: "bg-[#fff]" },
           var l, o, c;
           try {
             if (e.isCanceled) return;
-            e.processingStage = window.__ONEFOLIO_RAW__.isRawFile(e.name) ? "正在转换 RAW" : "";
-            const a = await xt(e),
-              u = Rt(a.size);
+            if (e.sizeRejected) throw new Error("图片超过 32 MB，未同意压缩上传");
+            e.processingStage = e.compress ? "正在压缩" : e.raw ? "正在转换 RAW" : "";
+            let a = await xt(e);
+            if (e.isCanceled) return;
+            // A small RAW file can decode into a PNG larger than the upload limit.
+            if (Rt(a.size) && !e.compress) {
+              e.sizeRejected = true;
+              await confirmCompression([e]);
+              if (e.isCanceled) return;
+              if (!e.compress) throw new Error("转换后的图片超过 32 MB，请压缩上传");
+              a = await xt(e);
+            }
             e.processingStage = "";
             if (e.isCanceled) return;
-            ((e.isBig = u),
-              (e.size = a.size),
-              (e.width = a.width),
-              (e.height = a.height),
-              (e.aspectRatio = a.width && a.height ? a.width / a.height : 1));
+            if (Rt(a.size)) throw new Error("压缩后图片仍超过 32 MB，请手动缩小后重试");
+            e.size = a.size;
+            e.width = a.width;
+            e.height = a.height;
+            e.aspectRatio = a.width && a.height ? a.width / a.height : 1;
             const s = Me(a.name || e.name);
-            if (u) {
-              (J.value++, (e.isLoading = !1), (e.error = !0), (e.isCover = 0));
-              const T = x.value.find((j) => !j.error && !j.type);
-              (T && (T.isCover = 1),
-                me(
-                  e.name || "",
-                  window.__ONEFOLIO_RAW__.isRawFile(e.name) && e.compress === false
-                    ? "RAW 转换后的 PNG 超过 100 MB，请选择压缩上传。"
-                    : "单张图片不能超过 100 MB",
-                  String(e.size || ""),
-                  "大小校验",
-                ));
-            } else
-              return ge.startUpload(
-                {
-                  ...t,
-                  name: s,
-                  size: ro(a.size),
-                  isBig: u,
-                  file: a,
-                  purpose: "work-image",
-                  Key: `/${O.userInfo.id}/${Ke.opusPic}/${s}`,
-                },
-                e,
-              );
+            return ge.startUpload(
+              {
+                ...t,
+                name: s,
+                size: ro(a.size),
+                isBig: false,
+                file: a,
+                purpose: "work-image",
+                Key: `/${O.userInfo.id}/${Ke.opusPic}/${s}`,
+              },
+              e,
+            );
           } catch (a) {
             e.processingStage = "";
             return (
@@ -5527,6 +5580,7 @@ const Ma = { class: "bg-[#fff]" },
                   : c.includes("当前任务已取消")) ||
                 (console.error(`文件${e.name}处理失败:`, a),
                 (e.progress = "上传失败"),
+                setCardProgress(e, "上传失败"),
                 (e.isLoading = !1),
                 (e.error = a),
                 J.value++,
@@ -5544,7 +5598,9 @@ const Ma = { class: "bg-[#fff]" },
           const raw = window.__ONEFOLIO_RAW__.isRawFile(e.name);
           if (raw && e.size > 100 * 1024 * 1024) throw new Error("RAW 文件不能超过 100 MB。");
           if (e.compress !== false) {
-            const image = await window.ipcRenderer.invoke("compress-image", e.file, Vl, 90);
+            const image = e.compressToSize
+              ? await window.ipcRenderer.invoke("compress-image-to-size", e.file, 30)
+              : await window.ipcRenderer.invoke("compress-image", e.file, Vl, 90);
             return {
               ...image,
               name: e.name.replace(/\.[^.]+$/, "") + ".jpg",
@@ -6156,6 +6212,16 @@ const Ma = { class: "bg-[#fff]" },
                                                 loading: "lazy",
                                                 class:
                                                   "object-contain h-[100%] w-[100%]",
+                                                role: "button",
+                                                tabindex: 0,
+                                                "aria-label": "查看大图",
+                                                onClick: () => viewPhoto(m),
+                                                onKeydown: (event) => {
+                                                  if (event.key === "Enter" || event.key === " ") {
+                                                    event.preventDefault();
+                                                    viewPhoto(m);
+                                                  }
+                                                },
                                                 onLoad: (Z) => We(m, $),
                                                 style: {
                                                   transition:
@@ -6376,6 +6442,17 @@ const Ma = { class: "bg-[#fff]" },
                   ),
                   [[Be, p(E).fileuploadDialog]],
                 ),
+                p(viewer)
+                  ? (C(), pe(WorkImageViewer, {
+                      key: "viewer",
+                      urlList: p(viewer).urls,
+                      initialIndex: p(viewer).index,
+                      teleported: true,
+                      hideOnClickModal: true,
+                      showProgress: true,
+                      onClose: () => { viewer.value = null; },
+                    }, null, 8, ["urlList", "initialIndex"]))
+                  : Y("", !0),
                 p(E).uploadPreview
                   ? (C(),
                     pe(

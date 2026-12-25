@@ -222,7 +222,7 @@ export function installElementSystem(runtime: ElementRuntime) {
     name: 'WorkUploadEmpty',
     props: {
       title: {type: String, default: '上传作品图片'},
-      formats: {type: String, default: '支持 JPG、PNG、WebP 和 RAW，单张不超过 100 MB'},
+      formats: {type: String, default: '支持 JPG、PNG、WebP 和 RAW，超过 32 MB 需确认压缩上传'},
     },
     emits: ['images', 'folder'],
     setup(props: {title: string; formats: string}, {emit}: ComponentContext) {

@@ -99,7 +99,13 @@
 
 /* Work editor: metadata, image workspace and phone preview have explicit roles. */
 #app-shell .work-editor-root {overflow: hidden;}
-#app-shell .work-editor-root img[data-work-pending] {visibility: hidden;}
+#app-shell img[data-work-pending] {visibility: hidden;}
+html[data-theme="light"] body[data-page="work-editor"] .loading-overlay .loading-content {
+  background: var(--app-panel); border: 1px solid var(--app-border); box-shadow: 0 4px 16px #00000014;
+}
+html[data-theme="light"] body[data-page="work-editor"] .loading-overlay .loading-text {color: var(--app-text) !important;}
+html[data-theme="light"] body[data-page="work-editor"] .loading-overlay .loading-icon {color: var(--app-accent) !important;}
+#app-shell .work-card img[role="button"] {cursor: zoom-in;}
 #app-shell .work-editor-header {gap: 0;}
 #app-shell .work-editor-settings.el-aside {width: 280px !important; padding: 24px !important; background: var(--app-panel) !important; overflow-y: auto;}
 #app-shell .work-editor-settings .el-form {width: 100%;}

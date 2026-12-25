@@ -1,5 +1,6 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
+import {imageUrl} from "../src/adapters/image-url";
 import {embeddedJpeg, workPreview} from "../src/adapters/work-thumbnail";
 
 const original = "https://media.one-folio.cloud/yingji/published/owner/photo.jpg?sign=fixture&t=123";
@@ -10,6 +11,14 @@ test("只处理指定域名的缩略图，不绕过水印或其他效果", () =>
     original + small + "%7Cwatermark%2F2%2Ftext%2Ftest", original + "&watermark/2/text/test" + small,
     original.replace("media.one-folio.cloud", "example.com") + small, original + "&imageMogr2/blur/50x200" + small])
     assert.equal(workPreview(url, new Map()), undefined);
+});
+
+test("作品列表封面从带 WebP 参数的缩略图回退至带签名原图，不跳过水印", async t => {
+  const request = t.mock.method(globalThis, "fetch", async () => new Response(null, {status: 206}));
+  const cover = imageUrl(original + "?imageView2/2/w/400/q/85&format=webp");
+  assert.equal(await workPreview(cover, new Map()), original);
+  assert.equal(request.mock.calls[0].arguments[0], original);
+  assert.equal(workPreview(cover + "|watermark/2/text/test", new Map()), undefined);
 });
 
 test("网格与右侧预览共用一次范围请求，无内嵌缩略图时保留原图签名", async t => {
@@ -72,7 +81,7 @@ test("编辑器重排时丢弃过期结果，原图加载失败不会循环请�
   }
   class ImageMock extends ElementMock {
     style = {width: ""};
-    dataset: {workPending?: string} = {};
+    dataset: {workPending?: string; workCover?: string} = {};
     isConnected = true;
     value = "";
     get src() {return this.value;}
@@ -121,6 +130,14 @@ test("编辑器重排时丢弃过期结果，原图加载失败不会循环请�
   assert.equal(requests.mock.callCount(), 2);
   assert.equal(target.dataset.workPending, "", "原图失败后也不会露出裂图");
   dom.body.dataset.page = "works";
+  const cover = new ImageMock();
+  cover.dataset.workCover = "";
+  cover.src = original + "?imageView2/2/w/400/q/85&format=webp";
+  assert.equal(cover.dataset.workPending, "");
+  await events.error({target: cover});
+  assert.match(cover.src, /^data:image\/jpeg;base64,/);
+  await events.load({target: cover});
+  assert.equal(cover.dataset.workPending, undefined);
   const other = new ImageMock();
   other.src = original + small;
   assert.equal(other.dataset.workPending, undefined);
