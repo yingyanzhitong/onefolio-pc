@@ -19489,6 +19489,7 @@ const sy = Gt(y8, { DropdownItem: oy, DropdownMenu: ry }),
   },
   P8 = ze({
     urlList: { type: he(Array), default: () => Hl([]) },
+    preparedUrls: Boolean,
     zIndex: { type: Number },
     initialIndex: { type: Number, default: 0 },
     infinite: { type: Boolean, default: !0 },
@@ -19759,6 +19760,7 @@ var B8 = ie({
           },
         ),
         _e(R, () => {
+          if (r.preparedUrls) h.value = false;
           Qe(() => {
             var z;
             ((z = f.value) != null && z.complete) || (g.value = !0);
@@ -20020,7 +20022,7 @@ var B8 = ie({
                                           ref_key: "imgRef",
                                           ref: f,
                                           key: R.value,
-                                          "data-onefolio-original": "",
+                                          "data-onefolio-original": e.preparedUrls ? "prepared" : "",
                                           src: R.value,
                                           style: Ue(x.value),
                                           class: oe(A(l).e("img")),
@@ -36217,7 +36219,7 @@ async function yF() {
     ArrowLeft: O3, ArrowDown: T3, User: bx, Setting: QF, Calendar: M3, Picture: ax, Form: kv, FormItem: Bv, Dialog: D6,
     Dropdown: sy, DropdownMenu: ay, DropdownItem: iy, Link: tx,
     Message: Pr, MessageBox: DO, useRoute: Yy, useRouter: t5,
-    navigation: UM, permissions: VM, router: eo, Input: zl, Image: U8, onUnmounted: Es,
+    navigation: UM, permissions: VM, router: eo, Input: zl, Image: U8, ImageViewer: N8, onUnmounted: Es,
     async loadAdminComponents() {
       const styles = ["el-table-column-N5leTd2B.css", "el-select-Di9SzCnt.css"];
       await Promise.all(styles.map(name => new Promise((resolve, reject) => {

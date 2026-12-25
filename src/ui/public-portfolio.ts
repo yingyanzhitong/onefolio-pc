@@ -8,7 +8,7 @@ interface Work {
   id: string; name: string; cover: string; cutCover?: string; locked?: boolean;
   description?: string; images: string[]; videoUrl?: string; detail?: {media: Media[]};
 }
-interface Portfolio {id: string; name: string; synopsis?: string; logo?: string; covers: string[]}
+interface Portfolio {id: string; name: string; synopsis?: string; logo?: string; covers: string[]; watermarkSuffix?: string}
 interface WorksPage {items: Work[]; nextCursor: string}
 type FollowStatus = 'guest' | 'loading' | 'own' | 'following' | 'unfollowed' | 'failed';
 const homePattern = /^[a-zA-Z0-9_-]{1,80}$/;
@@ -16,7 +16,7 @@ const workPattern = /^[a-zA-Z0-9_-]{1,100}$/;
 const homeEndpoint = (id: string) => '/v1/public/homes/' + encodeURIComponent(id);
 const errorText = (error: unknown) => error instanceof Error ? error.message : '暂时无法加载，请重试';
 
-export function createPublicPortfolio(runtime: SocialRuntime) {
+export function createPublicPortfolio(runtime: SocialRuntime, WorkPhotoViewer: any) {
   const {h, defineComponent, watch, ref, onUnmounted, router, Button} = runtime;
   const button = (label: string, onClick: () => void, props = {}) => h(Button, {onClick, ...props}, {default: () => label});
   const displayImage = (src: string, alt = '', width = 1000) => h('img', {src: imageUrl(src, width), alt, loading: 'lazy'});
@@ -24,6 +24,7 @@ export function createPublicPortfolio(runtime: SocialRuntime) {
     name: 'PublicPortfolio',
     setup() {
       const route = runtime.useRoute();
+      const previewIndex = ref<number | null>(null);
       const home = ref<Portfolio | null>(null), work = ref<Work | null>(null), works = ref<Work[]>([]);
       const loading = ref(false), error = ref(''), needsLogin = ref(false), nextCursor = ref('');
       const follow = ref<FollowStatus>('guest'), updating = ref(false), followError = ref('');
@@ -79,6 +80,7 @@ export function createPublicPortfolio(runtime: SocialRuntime) {
         request = current;
         const id = homeId(), selected = workId(), token = socialToken();
         const resumeFollow = consumePortfolioFollow(currentPath());
+        previewIndex.value = null;
         home.value = null; work.value = null; works.value = []; nextCursor.value = '';
         error.value = ''; followError.value = ''; moreError.value = ''; unlockError.value = '';
         password.value = ''; needsLogin.value = false; loadingMore.value = false;
@@ -195,6 +197,8 @@ export function createPublicPortfolio(runtime: SocialRuntime) {
       const workDetail = (item: Work) => {
         const raw = item.detail?.media?.length ? item.detail.media
           : [...item.images.map((url, i) => ({id: String(i), type: 0, url} as Media)), ...(item.videoUrl ? [{id: 'video', type: 1, url: item.videoUrl} as Media] : [])];
+        const photos = raw.filter(media => media.type === 0 && media.url);
+        const marked = (url: string) => home.value?.watermarkSuffix ? imageUrl(url, home.value.watermarkSuffix) : url;
         return h('article', {class: 'portfolio-work'}, [
           h('a', {class: 'portfolio-back', href: '#' + portfolioPath(homeId())}, '← 返回主页'),
           h('h1', item.name),
@@ -207,9 +211,12 @@ export function createPublicPortfolio(runtime: SocialRuntime) {
             ]),
             unlockError.value && h('p', {class: 'social-error', role: 'alert'}, unlockError.value),
           ]) : [
+            previewIndex.value !== null && h(WorkPhotoViewer, {urls: photos.map(photo => marked(photo.url)),
+              initialIndex: previewIndex.value, onClose: () => {previewIndex.value = null;}}),
             item.description && h('p', {class: 'portfolio-description'}, item.description),
             h('div', {class: 'portfolio-work-media'}, raw.map(media => media.type === 0 && media.url
-              ? h('figure', {key: media.id}, [displayImage(media.url, item.name, 1600)])
+              ? h('figure', {key: media.id}, [h('button', {class: 'portfolio-view-photo', type: 'button', 'aria-label': '查看大图',
+                onClick: () => {previewIndex.value = photos.indexOf(media);}}, [displayImage(marked(media.url), item.name, 1600)])])
               : media.type === 1 && media.url ? h('video', {key: media.id, src: media.url, poster: media.poster, controls: true, preload: 'metadata'})
               : h('p', {key: media.id}, '视频号内容请在微信小程序查看'))),
           ],

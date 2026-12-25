@@ -7,6 +7,7 @@ import {activeUploadProgress} from '../domain/upload-progress';
 import {createMembershipPlans} from './membership';
 import {createMembershipCheckout} from './membership-checkout';
 import {createSocialPanels, type SocialRuntime} from './social';
+import {createWorkPhotoViewer} from './work-photo-viewer';
 import {createPublicPortfolio} from './public-portfolio';
 import {portfolioAfterLogin, webSocialEnabled} from '../adapters/social';
 
@@ -55,6 +56,7 @@ interface ElementRuntime {
   onUnmounted: any;
   Input: any;
   Image: any;
+  ImageViewer: any;
   loadAdminComponents: () => Promise<any>;
   navigation: NavigationItem[];
   permissions: () => {
@@ -384,10 +386,11 @@ export function installElementSystem(runtime: ElementRuntime) {
 
   const admin = createAdminSystem({...runtime, Dialog});
   runtime.router.addRoute({path: '/selection/:key', component: createCustomerSelection(runtime), meta: {login: false}});
+  const WorkPhotoViewer = createWorkPhotoViewer(runtime);
   const socialRuntime = {...runtime, ChoiceBar};
   const Social = createSocialPanels(socialRuntime);
   if (webSocialEnabled()) {
-    const component = createPublicPortfolio(socialRuntime);
+    const component = createPublicPortfolio(socialRuntime, WorkPhotoViewer);
     runtime.router.addRoute({path: '/portfolio/:homeId/work/:workId', component, meta: {login: false}});
     runtime.router.addRoute({path: '/portfolio/:homeId', component, meta: {login: false}});
   }
@@ -528,6 +531,7 @@ export function installElementSystem(runtime: ElementRuntime) {
     Social,
     portfolioAfterLogin: (path: unknown) => webSocialEnabled() ? portfolioAfterLogin(path) : '/',
     MembershipCheckout: createMembershipCheckout({...runtime, MembershipPlans}),
+    WorkPhotoViewer,
     WorkUploadEmpty,
     UploadQueuePanel: createUploadQueuePanel(runtime),
     ImageUploadProgress: createImageUploadProgress(runtime),

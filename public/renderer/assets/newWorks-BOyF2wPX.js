@@ -19,7 +19,6 @@ const __vite__mapDeps = (
     ]),
 ) => i.map((i) => d[i]);
 import {
-  f3 as WorkImageViewer,
   d as Ae,
   u as Je,
   am as Nl,
@@ -6443,15 +6442,12 @@ const Ma = { class: "bg-[#fff]" },
                   [[Be, p(E).fileuploadDialog]],
                 ),
                 p(viewer)
-                  ? (C(), pe(WorkImageViewer, {
+                  ? (C(), pe(window.__ONEFOLIO_UI__.WorkPhotoViewer, {
                       key: "viewer",
-                      urlList: p(viewer).urls,
+                      urls: p(viewer).urls,
                       initialIndex: p(viewer).index,
-                      teleported: true,
-                      hideOnClickModal: true,
-                      showProgress: true,
                       onClose: () => { viewer.value = null; },
-                    }, null, 8, ["urlList", "initialIndex"]))
+                    }, null, 8, ["urls", "initialIndex"]))
                   : Y("", !0),
                 p(E).uploadPreview
                   ? (C(),

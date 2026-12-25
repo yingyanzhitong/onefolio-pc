@@ -250,3 +250,14 @@ html[data-theme='light'] #app-shell[data-page='calendar'] .el-calendar-table :is
 #app-shell[data-page='works'] .app-business-main > .app-container > .el-scrollbar {flex: 1; min-height: 0; height: auto !important;}
 #app-shell[data-page='customers'] .business-list-panel {overflow-x: auto;}
 #app-shell .app-business-main .filter-bar > .filter-row {margin-block: 0;}
+
+.portfolio-view-photo {display: block; width: 100%; padding: 0; background: transparent; border: 0; cursor: zoom-in;}
+.el-image-viewer__wrapper .work-original-button {
+  position: absolute; z-index: 2; bottom: max(16px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  padding: 8px 18px; border: 1px solid #ffffff70; border-radius: 20px; background: #16191dcc;
+  color: #fff !important; font-size: 14px; line-height: 20px; cursor: pointer; white-space: nowrap;
+}
+.el-image-viewer__wrapper:has(.work-original-button) .el-image-viewer__actions {bottom: 72px;}
+.el-image-viewer__wrapper .work-original-button:disabled {cursor: default;}
+.el-image-viewer__wrapper .work-original-button:hover:not(:disabled) {background: #16191d;}
+.el-image-viewer__wrapper .work-preview-error {color: #fff !important;}

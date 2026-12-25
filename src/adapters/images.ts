@@ -23,7 +23,8 @@ export function installSizedImages() {
     if (fallback && image.isConnected && image.src === failed) descriptor.set!.call(image, fallback);
   }, true);
   function source(image: HTMLImageElement, value: string) {
-    if (image.hasAttribute("data-onefolio-original")) return originalImageUrl(value);
+    if (image.hasAttribute("data-onefolio-original"))
+      return image.dataset.onefolioOriginal === "prepared" ? value : originalImageUrl(value);
     // Hide before assigning src so even a cached error cannot paint a broken image.
     if ((document.body.dataset.page === "work-editor" || image.dataset.workCover !== undefined) &&
         value.startsWith("https://media.one-folio.cloud/yingji/published/"))
