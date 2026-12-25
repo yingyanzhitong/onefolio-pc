@@ -99,6 +99,7 @@
 
 /* Work editor: metadata, image workspace and phone preview have explicit roles. */
 #app-shell .work-editor-root {overflow: hidden;}
+#app-shell .work-editor-root img[data-work-pending] {visibility: hidden;}
 #app-shell .work-editor-header {gap: 0;}
 #app-shell .work-editor-settings.el-aside {width: 280px !important; padding: 24px !important; background: var(--app-panel) !important; overflow-y: auto;}
 #app-shell .work-editor-settings .el-form {width: 100%;}

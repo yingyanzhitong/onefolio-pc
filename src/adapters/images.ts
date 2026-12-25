@@ -9,6 +9,11 @@ export function installSizedImages() {
   // Waterfall layout remounts images as their dimensions become available.
   const previews = new Map<string, Promise<string>>();
   window.addEventListener("hashchange", () => previews.clear());
+  document.addEventListener("load", event => {
+    const image = event.target;
+    if (image instanceof HTMLImageElement && image.dataset.workPending !== undefined)
+      delete image.dataset.workPending;
+  }, true);
   // COS rejects oversized originals even for a 150px resize. Retry only the failed editor image.
   document.addEventListener("error", async event => {
     const image = event.target;
@@ -19,6 +24,9 @@ export function installSizedImages() {
   }, true);
   function source(image: HTMLImageElement, value: string) {
     if (image.hasAttribute("data-onefolio-original")) return originalImageUrl(value);
+    // Hide before assigning src so even a cached error cannot paint a broken image.
+    if (document.body.dataset.page === "work-editor" && value.startsWith("https://media.one-folio.cloud/yingji/published/"))
+      image.dataset.workPending = "";
     const inlineWidth = image.style.width.endsWith("px") ? Number.parseFloat(image.style.width) : 0;
     const width = Number(image.getAttribute("width")) || inlineWidth ||
       (/avatar|logo|icon/i.test(image.className) ? 100 : 600);

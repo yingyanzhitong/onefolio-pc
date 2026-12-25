@@ -72,6 +72,7 @@ test("编辑器重排时丢弃过期结果，原图加载失败不会循环请�
   }
   class ImageMock extends ElementMock {
     style = {width: ""};
+    dataset: {workPending?: string} = {};
     isConnected = true;
     value = "";
     get src() {return this.value;}
@@ -93,13 +94,20 @@ test("编辑器重排时丢弃过期结果，原图加载失败不会循环请�
   installSizedImages();
   const target = new ImageMock();
   target.src = original + small;
+  assert.equal(target.dataset.workPending, "", "发起请求前隐藏未加载的图片");
   const loading = events.error({target});
+  assert.equal(target.dataset.workPending, "", "等待备用图片时保持隐藏");
   target.src = "blob:replacement";
   await loading;
   assert.equal(target.src, "blob:replacement");
+  await events.load({target});
+  assert.equal(target.dataset.workPending, undefined);
   target.src = original + small;
   await events.error({target});
   assert.match(target.src, /^data:image\/jpeg;base64,/);
+  assert.equal(target.dataset.workPending, "", "备用地址写入后继续等待加载完成");
+  await events.load({target});
+  assert.equal(target.dataset.workPending, undefined);
   assert.equal(requests.mock.callCount(), 1);
   events.hashchange({target});
   target.src = original + small;
@@ -111,4 +119,9 @@ test("编辑器重排时丢弃过期结果，原图加载失败不会循环请�
   await events.error({target});
   assert.equal(target.src, original.replace(".jpg", ".png"));
   assert.equal(requests.mock.callCount(), 2);
+  assert.equal(target.dataset.workPending, "", "原图失败后也不会露出裂图");
+  dom.body.dataset.page = "works";
+  const other = new ImageMock();
+  other.src = original + small;
+  assert.equal(other.dataset.workPending, undefined);
 });
