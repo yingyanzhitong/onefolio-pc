@@ -123,7 +123,7 @@ export function createMembershipCheckout(runtime: Record<string, any>) {
         return phase.value === 'plans'
         ? h(MembershipPlans, {list: props.list, currentLevel, currentName,
           inactive: membership ? !membership.active : props.inactive,
-          expiry: membership ? membership.expiresAt?.slice(0, 10) : props.expiry,
+          expiry: membership ? membership.expiresAt?.slice(0, 10) ?? '' : props.expiry,
           currentVipIndex: selected.value, quote: quote.value,
           quoteLoading: loading.value, quoteError: error.value,
           onSelectPlan: (index: number) => void loadQuote(index),

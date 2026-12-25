@@ -257,7 +257,20 @@ html[data-theme='light'] #app-shell[data-page='calendar'] .el-calendar-table :is
   padding: 8px 18px; border: 1px solid #ffffff70; border-radius: 20px; background: #16191dcc;
   color: #fff !important; font-size: 14px; line-height: 20px; cursor: pointer; white-space: nowrap;
 }
+.el-image-viewer__wrapper:has(.work-original-button) .el-image-viewer__progress {
+  top: max(24px, env(safe-area-inset-top)); bottom: auto; padding: 4px 12px;
+  background: #16191dcc; border-radius: 16px; color: #fff !important; opacity: 1;
+}
 .el-image-viewer__wrapper:has(.work-original-button) .el-image-viewer__actions {bottom: 72px;}
 .el-image-viewer__wrapper .work-original-button:disabled {cursor: default;}
 .el-image-viewer__wrapper .work-original-button:hover:not(:disabled) {background: #16191d;}
-.el-image-viewer__wrapper .work-preview-error {color: #fff !important;}
+.el-image-viewer__wrapper .work-preview-status {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2;
+  padding: 10px 18px; border: 0; border-radius: 22px; background: #101216d9; color: #fff !important;
+  font-size: 14px; line-height: 22px; font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.el-image-viewer__wrapper div.work-preview-status {pointer-events: none;}
+.el-image-viewer__wrapper button.work-preview-status {cursor: pointer;}
+.el-image-viewer__wrapper:has(.work-preview-status) .el-image-viewer__img {
+  width: 100%; height: 100%; object-fit: contain;
+}

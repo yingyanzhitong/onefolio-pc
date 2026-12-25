@@ -30554,8 +30554,9 @@ const jB = L({
                       },
                       [
                         $e(
-                          (window.__ONEFOLIO_SERVER__ ? " 有效期：" : " 运行模式：") +
-                            Oe(A(t).vipDetailInfo.endTime.split(/[ T]/)[0]),
+                          window.__ONEFOLIO_SERVER__
+                            ? " 有效期：" + (A(t).vipDetailInfo.endTime?.split(/[ T]/)[0] || "长期有效")
+                            : " 运行模式：" + Oe(A(t).vipDetailInfo.endTime),
                           1,
                         ),
                         d[9] ||

@@ -106,7 +106,8 @@ export function createMembershipPlans(runtime: Record<string, any>) {
         return h('section', {class: 'membership-plans'}, [
           h('div', {class: 'membership-account'}, props.inactive ? '选择会员套餐' : [
             h('span', '当前版本'), h('strong', current?.name || props.currentName || '会员'),
-            props.expiry && /^\d{4}-\d{2}-\d{2}$/.test(props.expiry) && h('span', `有效期至 ${props.expiry}`),
+            props.expiry === '' ? h('span', '长期有效')
+              : /^\d{4}-\d{2}-\d{2}$/.test(props.expiry) && h('span', `有效期至 ${props.expiry}`),
           ]),
           h('p', {class: 'membership-scroll-hint'}, '左右滑动对比套餐'),
           h('div', {class: 'membership-comparison', tabindex: 0, role: 'region', 'aria-label': '会员套餐权益对比'}, [
